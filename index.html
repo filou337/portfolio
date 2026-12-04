@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Philippe Roumbo · Analytics Engineer</title>
 <meta name="description" content="Philippe Roumbo, Analytics Engineer et consultant data : missions chez Colas, Yaka Farm et DrNIKO expliquées en schémas, projets publics en data engineering, BI et machine learning." data-en="Philippe Roumbo, Analytics Engineer and data consultant: missions at Colas, Yaka Farm and DrNIKO explained as diagrams, public projects in data engineering, BI and machine learning.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src https://cdn.fontshare.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src https://cdn.fontshare.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Philippe Roumbo · Analytics Engineer">
@@ -381,6 +381,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cv-form .btn{justify-content:center;margin-top:4px}
 .cv-form .btn[disabled],.cv-again-btns .btn[disabled]{opacity:.65;cursor:progress}
 .cv-legal{font-size:.76rem!important;margin-top:2px}
+.cv-captcha:empty{display:none}
+.cv-captcha{margin:4px 0}
 .cv-msg{font-size:.9rem;font-weight:600;min-height:1.2em}
 .cv-msg.err{color:#B23A2A}
 :root[data-theme="dark"] .cv-msg.err{color:#FF8A75}
@@ -1255,6 +1257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <label><input type="radio" name="doclang" value="en"><span class="mono">EN</span> English</label>
         </fieldset>
         <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cv-captcha" id="cvCaptcha"></div>
         <div class="cv-msg" id="cvMsg" role="status" aria-live="polite"></div>
         <button class="btn btn-primary" type="submit" id="cvSubmit" data-en="Send me the documents">Valider et recevoir les documents</button>
         <p class="cv-legal" data-en="Your address is only used to send you this email.">Votre adresse sert uniquement à vous envoyer ce message.</p>

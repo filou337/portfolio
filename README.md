@@ -75,6 +75,18 @@ var CV_ENDPOINT = 'COLLE_ICI_L_URL_DE_TON_APPLICATION_WEB_APPS_SCRIPT';
 
 par ton URL `/exec`, puis commit et push. Fais un test complet sur le site avec une autre adresse, en FR puis en EN.
 
+### 4. Anti-robot (Cloudflare Turnstile, facultatif)
+
+1. Sur https://dash.cloudflare.com (compte gratuit), menu **Turnstile** → **Add widget** :
+   nom « Portfolio », hostname `filou337.github.io`, mode **Managed**.
+2. Colle la **clé de site** (publique) dans `main.js` : `var TURNSTILE_SITEKEY = '…';`, puis pousse sur `main`.
+   Attends la mise en ligne (une minute environ).
+3. Copie la **clé secrète** dans Apps Script : **Paramètres du projet** → **Propriétés du script** →
+   `TURNSTILE_SECRET`. Puis **Déployer** → **Gérer les déploiements** → crayon → **Nouvelle version**.
+
+Respecte cet ordre : tant que la clé secrète est absente, le script accepte les envois avec ou sans jeton.
+Dans l'ordre inverse, il exigerait un jeton que le portfolio n'envoie pas encore, et tous les envois échoueraient.
+
 ### Bon à savoir
 
 - **Modifier le message** : textes `TEXT.fr` / `TEXT.en` dans `Code.gs`, puis **Déployer** → **Gérer les déploiements** → crayon → **Nouvelle version** (un *nouveau* déploiement changerait l'URL).

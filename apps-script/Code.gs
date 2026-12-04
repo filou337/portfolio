@@ -12,6 +12,10 @@
 // Le numéro de téléphone n'est pas écrit ici (ce fichier est public sur GitHub Pages).
 // Ajoute-le dans l'éditeur Apps Script : Paramètres du projet > Propriétés du script > PHONE.
 const PHONE = PropertiesService.getScriptProperties().getProperty('PHONE') || '';
+// Clé secrète Cloudflare Turnstile (anti-robot), même endroit : propriété TURNSTILE_SECRET.
+// Tant qu'elle est absente, la vérification est désactivée et le formulaire marche comme avant.
+const TURNSTILE_SECRET = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET') || '';
+const TURNSTILE_HOSTS = ['filou337.github.io'];
 
 const CONFIG = {
   // PDF publiés sur GitHub Pages (les fichiers sont à la racine du dépôt portfolio)
@@ -50,6 +54,18 @@ function doPost(e) {
       return json_({ ok: false, error: 'invalid_email' });
     }
 
+    // Anti-robot : jeton Turnstile vérifié auprès de Cloudflare. Un jeton ne sert qu'une fois :
+    // le renvoi confirmé juste après (« Oui, renvoyer ») est accepté sans nouveau jeton pendant 10 min.
+    const vkey = 'verified_' + lang + '_' + Utilities.base64EncodeWebSafe(email);
+    if (TURNSTILE_SECRET) {
+      const vcache = CacheService.getScriptCache();
+      const human = body.turnstile
+        ? verifyTurnstile_(String(body.turnstile))
+        : (resend && vcache.get(vkey) === '1');
+      if (!human) return json_({ ok: false, error: 'captcha' });
+      if (resend) vcache.remove(vkey);
+    }
+
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
@@ -58,7 +74,10 @@ function doPost(e) {
       const key = 'sent_' + lang + '_' + Utilities.base64EncodeWebSafe(email);
       // Déjà envoyé récemment : le portfolio demande confirmation, puis rappelle avec resend: true.
       const sent = Number(cache.get(key) || 0);
-      if (sent && !resend) return json_({ ok: true, already: true });
+      if (sent && !resend) {
+        if (TURNSTILE_SECRET) cache.put(vkey, '1', 600);
+        return json_({ ok: true, already: true });
+      }
       if (sent > CONFIG.MAX_RESENDS) return json_({ ok: false, error: 'too_many' });
 
       const props = PropertiesService.getScriptProperties();
@@ -87,6 +106,22 @@ function doPost(e) {
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'server' });
+  }
+}
+
+function verifyTurnstile_(token) {
+  if (!token || token.length > 2048) return false;
+  try {
+    const r = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post',
+      payload: { secret: TURNSTILE_SECRET, response: token },
+      muteHttpExceptions: true
+    });
+    const res = JSON.parse(r.getContentText());
+    return res.success === true && TURNSTILE_HOSTS.indexOf(res.hostname) > -1;
+  } catch (err) {
+    console.error(err);
+    return false;
   }
 }
 

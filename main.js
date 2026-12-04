@@ -117,6 +117,8 @@
   });
 
   // Recevoir CV + lettre de motivation par e-mail, en FR ou EN (envoi via Google Apps Script, voir apps-script/)
+  // Clé de site Cloudflare Turnstile (publique). Vide = pas de vérification anti-robot.
+  var TURNSTILE_SITEKEY = '0x4AAAAAAGgRQMUzBUqBDE1G';
   var CV_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztQM_mOCR4I2Y28ETYCmuTdprCDw4CEwaN_vvxtrgEaplS8fx7TmKuYOqlV_KoZLdJ/exec';
   var dlg = document.getElementById('cvDialog');
   var form = document.getElementById('cvForm');
@@ -131,8 +133,38 @@
   function show(id){
     ['cvStep', 'cvDone', 'cvAgain'].forEach(function(s){ document.getElementById(s).hidden = s !== id; });
   }
+  // Anti-robot Cloudflare Turnstile : chargé à la première ouverture, visible seulement si une interaction est nécessaire.
+  var ts = { id: null, token: '', loading: false };
+  function renderCaptcha(){
+    if (!window.turnstile || ts.id !== null) return;
+    ts.id = turnstile.render('#cvCaptcha', {
+      sitekey: TURNSTILE_SITEKEY,
+      appearance: 'interaction-only',
+      language: lang,
+      theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+      callback: function(tok){ ts.token = tok; },
+      'expired-callback': function(){ ts.token = ''; },
+      'error-callback': function(){ ts.token = ''; }
+    });
+  }
+  function loadCaptcha(){
+    if (!TURNSTILE_SITEKEY) return;
+    if (window.turnstile) { renderCaptcha(); return; }
+    if (ts.loading) return;
+    ts.loading = true;
+    window.onTurnstileLoad = renderCaptcha;
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
+  function resetCaptcha(){
+    ts.token = '';
+    if (window.turnstile && ts.id !== null) turnstile.reset(ts.id);
+  }
   function openCv(){
     show('cvStep');
+    loadCaptcha();
     msg.textContent = ''; msg.className = 'cv-msg';
     form.doclang.value = lang;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
@@ -151,7 +183,13 @@
       input.focus(); return;
     }
     msg.textContent = '';
-    send({ email: email, lang: form.doclang.value, website: form.website.value }, submit, msg);
+    if (TURNSTILE_SITEKEY && !ts.token) {
+      msg.className = 'cv-msg err';
+      msg.textContent = t('Vérification anti-robot en cours, réessayez dans un instant.', 'Bot check in progress, please try again in a moment.');
+      loadCaptcha();
+      return;
+    }
+    send({ email: email, lang: form.doclang.value, website: form.website.value, turnstile: ts.token }, submit, msg);
   });
   // Renvoi confirmé depuis la fenêtre « Déjà envoyé »
   resendBtn.addEventListener('click', function(){
@@ -186,12 +224,14 @@
       form.reset();
     }).catch(function(err){
       out.className = 'cv-msg err';
-      out.textContent = err.message === 'invalid_email'
+      out.textContent = err.message === 'captcha'
+        ? t("La vérification anti-robot n'a pas abouti. Réessayez, ou écrivez-moi à roumbop@gmail.com.", "The bot check failed. Please try again, or email me at roumbop@gmail.com.")
+        : err.message === 'invalid_email'
         ? t('Cette adresse e-mail ne semble pas valide.', 'This email address does not look valid.')
         : err.message === 'too_many'
         ? t("Les documents ont déjà été renvoyés plusieurs fois à cette adresse. Réessayez plus tard ou écrivez-moi à roumbop@gmail.com.", 'The documents have already been resent several times to this address. Please try again later or email me at roumbop@gmail.com.')
         : t("L'envoi n'a pas abouti. Vous pouvez télécharger le CV ou m'écrire à roumbop@gmail.com.", 'Sending failed. You can download the resume or email me at roumbop@gmail.com.');
-    }).finally(function(){ button.disabled = false; button.innerHTML = label; });
+    }).finally(function(){ button.disabled = false; button.innerHTML = label; resetCaptcha(); });
   }
 })();
 
