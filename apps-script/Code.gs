@@ -9,6 +9,10 @@
  *   3. te prévient (adresse de notification) qu'un CV vient d'être envoyé.
  */
 
+// Le numéro de téléphone n'est pas écrit ici (ce fichier est public sur GitHub Pages).
+// Ajoute-le dans l'éditeur Apps Script : Paramètres du projet > Propriétés du script > PHONE.
+const PHONE = PropertiesService.getScriptProperties().getProperty('PHONE') || '';
+
 const CONFIG = {
   // PDF publiés sur GitHub Pages (les fichiers sont à la racine du dépôt portfolio)
   BASE_URL: 'https://filou337.github.io/portfolio/',
@@ -27,7 +31,6 @@ const CONFIG = {
   NOTIFY_TO: 'roumbop@gmail.com',      // mets '' pour ne pas être notifié
   PORTFOLIO_URL: 'https://filou337.github.io/portfolio/',
   LINKEDIN_URL: 'https://www.linkedin.com/in/philippe-roumbo-69b42a2ab/',
-  PHONE: '+33 7 49 23 33 72',
   MAX_PER_DAY: 40,                     // plafond global d'envois par jour
   SAME_EMAIL_COOLDOWN_H: 12,           // une même adresse ne reçoit le CV qu'une fois / 12 h…
   MAX_RESENDS: 2                       // …sauf renvoi confirmé par le visiteur, au plus 2 fois sur cette période
@@ -112,56 +115,56 @@ const TEXT = {
     subject: 'Ma candidature — Philippe Roumbo, Analytics Engineer junior',
     hello: 'Bonjour,',
     p1: 'Merci d\'avoir pris le temps de parcourir mon portfolio. Comme promis, vous trouverez en pièces jointes mon CV et ma lettre de motivation.',
-    p2: 'Je recherche un poste d\'<b>Analytics Engineer junior en CDI</b>, en Île-de-France, en hybride ou sur site. Je construis des pipelines sur Databricks et Azure Data Factory en architecture Bronze / Silver / Gold, je fiabilise les données et je les valorise dans Power BI.',
+    p2: 'Je recherche un poste d\'<b>Analytics Engineer junior en CDI ou en CDD</b>, en Île-de-France d\'abord puis en Guadeloupe, en hybride ou sur site. Je construis des pipelines sur Databricks et Azure Data Factory en architecture Bronze / Silver / Gold, je fiabilise les données et je les valorise dans Power BI.',
     p3: 'Si mon profil correspond à l\'un de vos besoins, je serais ravi d\'en discuter avec vous. Il vous suffit de répondre à ce message ou de m\'appeler.',
     bye: 'Bien cordialement,',
     cta: 'Revoir le portfolio',
     phone: 'Téléphone',
     plain: 'Bonjour,\n\nMerci d\'avoir pris le temps de parcourir mon portfolio. Comme promis, vous trouverez en pièces jointes mon CV et ma lettre de motivation.\n\n'
-         + 'Je recherche un poste d\'Analytics Engineer junior en CDI, en Île-de-France, en hybride ou sur site.\n\n'
+         + 'Je recherche un poste d\'Analytics Engineer junior en CDI ou en CDD, en Île-de-France d\'abord puis en Guadeloupe, en hybride ou sur site.\n\n'
          + 'Si mon profil correspond à l\'un de vos besoins, je serais ravi d\'en discuter avec vous : il vous suffit de répondre à ce message.\n\n'
-         + 'Bien cordialement,\nPhilippe Roumbo\n+33 7 49 23 33 72\nhttps://filou337.github.io/portfolio/'
+         + 'Bien cordialement,\nPhilippe Roumbo\n' + (PHONE ? PHONE + '\n' : '') + 'https://filou337.github.io/portfolio/'
   },
   en: {
     subject: 'My application — Philippe Roumbo, Junior Analytics Engineer',
     hello: 'Hello,',
     p1: 'Thank you for taking the time to visit my portfolio. As promised, my resume and cover letter are attached to this email.',
-    p2: 'I am looking for a <b>permanent Junior Analytics Engineer role</b> in the Paris area, hybrid or on-site. I build pipelines on Databricks and Azure Data Factory with a Bronze / Silver / Gold architecture, make data reliable and turn it into Power BI insights.',
+    p2: 'I am looking for a <b>Junior Analytics Engineer role (permanent or fixed-term)</b>, first in the Paris area and later in Guadeloupe, hybrid or on-site. I build pipelines on Databricks and Azure Data Factory with a Bronze / Silver / Gold architecture, make data reliable and turn it into Power BI insights.',
     p3: 'If my profile matches one of your needs, I would be glad to talk. Simply reply to this email or give me a call.',
     bye: 'Best regards,',
     cta: 'Back to the portfolio',
     phone: 'Phone',
     plain: 'Hello,\n\nThank you for taking the time to visit my portfolio. As promised, my resume and cover letter are attached to this email.\n\n'
-         + 'I am looking for a permanent Junior Analytics Engineer role in the Paris area, hybrid or on-site.\n\n'
+         + 'I am looking for a Junior Analytics Engineer role (permanent or fixed-term), first in the Paris area and later in Guadeloupe, hybrid or on-site.\n\n'
          + 'If my profile matches one of your needs, I would be glad to talk: simply reply to this email.\n\n'
-         + 'Best regards,\nPhilippe Roumbo\n+33 7 49 23 33 72\nhttps://filou337.github.io/portfolio/'
+         + 'Best regards,\nPhilippe Roumbo\n' + (PHONE ? PHONE + '\n' : '') + 'https://filou337.github.io/portfolio/'
   }
 };
 
-// E-mail aux couleurs du portfolio ("sables nocturnes"), en tableaux pour Gmail/Outlook.
+// E-mail aux couleurs du portfolio (papier, encre, abricot, caramel, sauge, sable), en tableaux pour Gmail/Outlook.
 function html_(t) {
-  const strata = ['#C99A2E', '#A8A491', '#9C6630', '#4A3F22']
+  const strata = ['#F0BE86', '#C18845', '#5D7052', '#E3CD8B']
     .map(c => '<td style="height:6px;background:' + c + ';"></td>').join('');
   return ''
-  + '<div style="background:#F4E8C1;padding:28px 12px;font-family:Segoe UI,Helvetica,Arial,sans-serif;">'
-  + '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background:#FCF5DF;border:1px solid #E2D4A8;border-radius:14px;overflow:hidden;">'
+  + '<div style="background:#F1ECE1;padding:28px 12px;font-family:Helvetica,Arial,sans-serif;">'
+  + '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background:#F9F6EF;border:1px solid #2A2620;">'
   + '<tr><td style="padding:0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' + strata + '</tr></table></td></tr>'
   + '<tr><td style="padding:28px 30px 8px;">'
-  +   '<div style="font-size:22px;font-weight:800;color:#2E2712;">Philippe Roumbo<span style="color:#C99A2E;">.</span></div>'
-  +   '<div style="font-size:14px;font-weight:600;color:#574A24;margin-top:2px;">Analytics Engineer junior · Databricks · Azure · Power BI</div>'
+  +   '<div style="font-family:Menlo,Consolas,monospace;font-size:22px;font-weight:700;color:#2A2620;">Philippe Roumbo</div>'
+  +   '<div style="font-family:Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6A645A;margin-top:6px;">Analytics Engineer · Databricks · Azure · Power BI</div>'
   + '</td></tr>'
-  + '<tr><td style="padding:16px 30px 6px;font-size:15px;line-height:1.6;color:#2E2712;">'
+  + '<tr><td style="padding:16px 30px 6px;font-size:15px;line-height:1.6;color:#2A2620;">'
   +   '<p style="margin:0 0 14px;">' + t.hello + '</p>'
   +   '<p style="margin:0 0 14px;">' + t.p1 + '</p>'
   +   '<p style="margin:0 0 14px;">' + t.p2 + '</p>'
   +   '<p style="margin:0 0 18px;">' + t.p3 + '</p>'
   +   '<p style="margin:0 0 22px;">' + t.bye + '<br><b>Philippe Roumbo</b></p>'
-  +   '<a href="' + CONFIG.PORTFOLIO_URL + '" style="display:inline-block;background:#574A24;color:#FAE8B4;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:9px;">' + t.cta + ' →</a>'
+  +   '<a href="' + CONFIG.PORTFOLIO_URL + '" style="display:inline-block;background:#2A2620;color:#F9F6EF;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;">' + t.cta + '</a>'
   + '</td></tr>'
-  + '<tr><td style="padding:22px 30px 26px;font-size:13px;color:#6F6650;border-top:1px solid #E2D4A8;">'
-  +   'Email : <a href="mailto:' + CONFIG.REPLY_TO + '" style="color:#574A24;">' + CONFIG.REPLY_TO + '</a><br>'
-  +   t.phone + ' : ' + CONFIG.PHONE + '<br>'
-  +   'LinkedIn : <a href="' + CONFIG.LINKEDIN_URL + '" style="color:#574A24;">in/philippe-roumbo</a>'
+  + '<tr><td style="padding:22px 30px 26px;font-size:13px;color:#6A645A;border-top:1px solid #D9D2C3;">'
+  +   'Email : <a href="mailto:' + CONFIG.REPLY_TO + '" style="color:#5D7052;">' + CONFIG.REPLY_TO + '</a><br>'
+  +   (PHONE ? t.phone + ' : ' + PHONE + '<br>' : '')
+  +   'LinkedIn : <a href="' + CONFIG.LINKEDIN_URL + '" style="color:#5D7052;">in/philippe-roumbo</a>'
   + '</td></tr>'
   + '</table></div>';
 }

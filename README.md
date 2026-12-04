@@ -46,6 +46,7 @@ et les réponses te reviennent directement.
 1. Va sur https://script.google.com, connecté avec le compte Gmail qui doit envoyer les mails, puis **Nouveau projet**.
 2. Remplace le contenu de `Code.gs` par celui de [`apps-script/Code.gs`](apps-script/Code.gs).
 3. Renomme le projet, par exemple « Portfolio – envoi CV ».
+   Puis **Paramètres du projet** (roue dentée) → **Propriétés du script** → ajoute `PHONE` avec ton numéro. Il n'est pas écrit dans `Code.gs`, car ce fichier est public. Sans cette propriété, les e-mails partent sans numéro.
 4. Choisis la fonction `testEnvoi` en haut et clique sur **Exécuter**. Accepte les autorisations demandées.
    - Si « Google n'a pas validé cette application » s'affiche : **Paramètres avancés** → **Accéder à … (non sécurisé)**. C'est normal pour un script personnel.
    - Tu reçois deux e-mails de test (FR et EN) avec leurs pièces jointes.

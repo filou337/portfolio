@@ -3,250 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Philippe Roumbo</title>
-<meta name="description" content="Projets de Philippe Roumbo en analytics engineering, gouvernance Power BI, data engineering, SQL, BI et machine learning. Code, réalisations et compétences.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Philippe Roumbo · Analytics Engineer</title>
+<meta name="description" content="Philippe Roumbo, Analytics Engineer et consultant data : missions chez Colas, Yaka Farm et DrNIKO expliquées en schémas, projets publics en data engineering, BI et machine learning." data-en="Philippe Roumbo, Analytics Engineer and data consultant: missions at Colas, Yaka Farm and DrNIKO explained as diagrams, public projects in data engineering, BI and machine learning.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src https://cdn.fontshare.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Philippe Roumbo · Analytics Engineer">
+<meta property="og:description" content="Missions et projets data expliqués en schémas : Power BI, Databricks, Azure, Python.">
+<meta property="og:url" content="https://filou337.github.io/portfolio/">
+<meta name="theme-color" content="#F1ECE1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%235D7052'/%3E%3Crect x='6' y='6' width='20' height='5' fill='%23C18845'/%3E%3Crect x='6' y='13' width='20' height='5' fill='%23F0BE86'/%3E%3Crect x='6' y='20' width='20' height='6' fill='%23E3CD8B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tabular@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=rx-100@400&display=swap">
 <style>
-/* Layout : une page en bandes de sable ; le hero montre une coupe stratigraphique = architecture Bronze / Silver / Gold */
+/* Direction : carnet technique. Papier grainé + grille fine, encre, un seul accent (validations, flux). */
 :root{
-  --bg:#F4E8C1;
-  --surface:#FCF5DF;
-  --sand:#CBBD93;
-  --muted:#6F6650;
-  --accent:#574A24;
-  --ink:#2E2712;
-  --on-accent:#FAE8B4;
-  --line:rgba(87,74,36,.22);
-  --bedrock:#4A3F22;
-  --bronze:#9C6630;
-  --silver:#A8A491;
-  --gold:#C99A2E;
-  --strata-fg:#FDF6E2;
-  --dark-band:#2E2712;
-  --dark-band-fg:#FAE8B4;
-  --dark-band-muted:#CBBD93;
-  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',sans-serif;
-  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-  --radius:12px;
+  /* Palette : abricot #F0BE86, caramel #C18845, sauge #5D7052, sable #E3CD8B, taupe #6A645A */
+  --paper:#F1ECE1;
+  --sheet:#F9F6EF;
+  --ink:#2A2620;
+  --muted:#6A645A;
+  --trait:#9A9284;
+  --line:rgba(42,38,32,.16);
+  --grid:rgba(42,38,32,.045);
+  --accent:#F0BE86;
+  --on-accent:#2A2620;
+  --ok:#5D7052;
+  --on-ok:#F9F6EF;
+  --bronze:#C18845;
+  --gold:#E3CD8B;
+  --band:#5D7052;
+  --band-fg:#F9F6EF;
+  --band-muted:#F1ECE1;
+  --grain:.22;
+  --display:'Tabular','Helvetica Neue',Arial,sans-serif;
+  --body:'Switzer',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'RX100',ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#1D190D;--surface:#28220F;--sand:#4A4129;--muted:#BBAE86;--accent:#E3C878;--ink:#F5E9C4;--on-accent:#1D190D;
-    --line:rgba(227,200,120,.2);--bedrock:#3A321B;--bronze:#8E5A27;--silver:#7F7B6A;--gold:#B88B22;--strata-fg:#FDF6E2;
-    --dark-band:#120F07;--dark-band-fg:#F5E9C4;--dark-band-muted:#BBAE86;color-scheme:dark;
+  :root{
+    --paper:#1A1815;--sheet:#23201B;--ink:#F1ECE1;--muted:#B5AE9F;--trait:#7E776B;
+    --line:rgba(241,236,225,.15);--grid:rgba(241,236,225,.035);--band:#3E4B36;--band-fg:#F1ECE1;--grain:.5;
+    color-scheme:dark;
   }
-}
-:root[data-theme="dark"]{
-  --bg:#1D190D;--surface:#28220F;--sand:#4A4129;--muted:#BBAE86;--accent:#E3C878;--ink:#F5E9C4;--on-accent:#1D190D;
-  --line:rgba(227,200,120,.2);--bedrock:#3A321B;--bronze:#8E5A27;--silver:#7F7B6A;--gold:#B88B22;--strata-fg:#FDF6E2;
-  --dark-band:#120F07;--dark-band-fg:#F5E9C4;--dark-band-muted:#BBAE86;color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{margin:0;font-family:var(--body);font-size:16px;line-height:1.6;background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.6;color:var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,
+    var(--paper)}
+/* Grain papier par-dessus toute la page */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:var(--grain);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){body::after{mix-blend-mode:screen;filter:invert(1)}}
 ::selection{background:var(--accent);color:var(--on-accent)}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
 p{margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--mono)}
-.label{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono,.label{font-family:var(--mono)}
+.label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
 
-/* Header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none}
-.brand span{color:var(--gold)}
-.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;align-items:center}
-.nav ul a{text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted)}
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+.brand{font-family:var(--display);font-weight:600;font-size:1.05rem;text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{text-decoration:none;font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .nav ul a:hover{color:var(--ink)}
-.lang{font-family:var(--mono);font-weight:600;font-size:.78rem;letter-spacing:.08em;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:5px 13px;cursor:pointer}
-.lang:hover{background:var(--accent);color:var(--on-accent)}
-@media(max-width:820px){.nav ul li.l{display:none}}
+.lang{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:3px;padding:4px 10px;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:820px){
+  .nav{height:auto;flex-wrap:wrap;gap:6px 16px;padding-block:10px}
+  .nav ul{width:100%;overflow-x:auto;gap:18px;padding-bottom:4px;scrollbar-width:none;white-space:nowrap}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav{position:relative}
+  .nav ul li:last-child{position:absolute;top:8px;right:max(20px,env(safe-area-inset-right,0px))}
+  section,.mission{scroll-margin-top:100px}
+}
 
 /* Hero */
-.hero{padding-block:64px 72px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.hero{padding-block:64px 80px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero-grid > *{min-width:0}
-.status{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 15px 7px 12px;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--accent)}
-.status i{width:9px;height:9px;border-radius:50%;background:#3E8E4E;box-shadow:0 0 0 4px rgba(62,142,78,.18);animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(62,142,78,.05)}}
-.hero h1{font-size:clamp(2.7rem,7vw,4.8rem);font-weight:800;letter-spacing:-.025em;margin:22px 0 10px}
-.role{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.65rem);font-weight:500;color:var(--accent)}
-.pitch{margin-top:18px;max-width:58ch;font-size:1.06rem;color:var(--ink)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;text-decoration:none;border-radius:10px;padding:12px 20px;border:1.5px solid var(--accent);transition:transform .15s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-ghost{color:var(--accent);background:transparent}
-.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:24px;font-size:.88rem;color:var(--muted)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+.hero h1{font-size:clamp(3rem,7.4vw,5.4rem);font-weight:500;letter-spacing:-.03em}
+.role{font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.55rem);margin-top:10px;color:var(--muted)}
+.pitch{margin-top:22px;max-width:56ch;font-size:1.06rem}
+.facts{margin-top:28px;border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts dt{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.facts dd{margin:0}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:600;font-size:.95rem;text-decoration:none;border-radius:4px;padding:12px 18px;border:1px solid var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:transparent;color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:.84rem;letter-spacing:.04em}
+.links a{text-decoration:none;display:inline-flex;align-items:center;gap:5px;border-bottom:1px solid var(--line)}
+.links a:hover{border-color:var(--ink)}
 
-/* Strata */
-.strata{display:flex;flex-direction:column;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.strata-head{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.layer{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;color:var(--strata-fg)}
-.layer b{font-family:var(--display);font-size:1.05rem;font-weight:700;display:block;line-height:1.2}
-.layer small{font-size:.8rem;opacity:.9;display:block}
-.layer .mono{font-size:.72rem;opacity:.9;text-align:right;flex:none}
-.layer.gold{background:var(--gold)}
-.layer.silver{background:var(--silver)}
-.layer.bronze{background:var(--bronze)}
-.layer.src{background:var(--bedrock)}
-.layer + .layer::before{content:"";position:absolute;left:0;right:0;top:-7px;height:8px;background:inherit;
-  -webkit-mask:radial-gradient(12px 8px at 12px 8px,#000 98%,transparent) 0 0/24px 8px repeat-x;
-  mask:radial-gradient(12px 8px at 12px 8px,#000 98%,transparent) 0 0/24px 8px repeat-x}
-.layer.out{background:var(--surface);color:var(--ink);border-top:1px dashed var(--line)}
-.layer.out .mono{color:var(--muted)}
+/* Planches (figures) */
+.fig{margin:0;position:relative;background:var(--sheet);border:1px solid var(--line);padding:12px 16px 14px;
+  background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-size:5px 5px;background-repeat:no-repeat;background-position:-1px -1px,calc(100% + 1px) -1px,-1px calc(100% + 1px),calc(100% + 1px) calc(100% + 1px)}
+.fig-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:600px){
+  .fig{margin-inline:-20px;border-inline:0;padding-inline:10px}
+  .mission .fig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mission .fig svg{min-width:520px}
+  .mission .fig-top span:first-child::after{content:" · faire glisser"}
+  html[lang="en"] .mission .fig-top span:first-child::after{content:" · swipe"}
+  .hero .fig-top span:last-child{display:none}
+}
+.fig .s{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fig .t{fill:none;stroke:var(--trait);stroke-width:1;stroke-linecap:round}
+.fig .d{stroke-dasharray:3 4}
+.fig .f{fill:var(--sheet)}
+.fig .k{fill:var(--ink)}
+.fig .g{fill:var(--trait)}
+.fig .a{fill:var(--accent)}
+.fig .ok{fill:var(--ok)}
+.fig .br{fill:var(--bronze)}
+.fig .au{fill:var(--gold)}
+.fig .tk{color:var(--on-ok)!important}
+.fig text.on-ok{fill:var(--on-ok);font-size:8.5px}
+.fig .ar{marker-end:url(#arr)}
+.fig use{color:var(--ink)}
+.fig text{font-family:var(--mono);font-size:10px;letter-spacing:.06em;fill:var(--ink)}
+.fig text.m{fill:var(--muted);font-size:9.5px}
+.fig text.h{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.02em}
+.fig text.oa{fill:var(--on-accent);font-size:8.5px}
+.fig text.on-k{fill:var(--sheet);font-size:8.5px}
+/* Animations déclenchées à l'arrivée à l'écran (.on) */
+.fig .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+.fig.on .draw{stroke-dashoffset:0}
+.fig .pop{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .35s ease var(--d,0s),transform .5s cubic-bezier(.3,1.5,.5,1) var(--d,0s)}
+.fig.on .pop{opacity:1;transform:none}
+.fig .grow{transform:scaleX(0);transform-box:fill-box;transform-origin:left center;transition:transform 1s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+.fig .growy{transform:scaleY(0);transform-box:fill-box;transform-origin:center bottom;transition:transform .9s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+.fig.on .grow,.fig.on .growy{transform:none}
+.fig .fade{transition:opacity 1.2s ease var(--d,0s)}
+.fig.on .fade{opacity:.28}
+.fig .slide{opacity:0;transform:translateX(24px);transition:opacity .6s ease var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.fig.on .slide{opacity:1;transform:none}
+.fig .mem{fill:var(--sheet);transition:fill .3s ease calc(var(--i) * 70ms + 1s)}
+.fig.on .mem{fill:var(--ok)}
 
 /* Sections */
-section{padding-block:76px}
-.band{background:var(--surface);border-block:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:36px}
-.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.015em;margin-top:6px}
-.sec-head p{max-width:52ch;color:var(--muted)}
+section{padding-block:80px}
+.sec-head{border-top:1px solid var(--ink);padding-top:12px;margin-bottom:40px;display:grid;grid-template-columns:1fr minmax(0,46ch);gap:12px 40px;align-items:end}
+@media(max-width:820px){.sec-head{grid-template-columns:1fr}}
+.sec-head .label{display:block;margin-bottom:22px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.02em}
+.sec-head p{color:var(--muted)}
 
-/* Timeline */
-.timeline{display:grid;gap:22px}
-.job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
-.job:first-child{border-top:none;padding-top:0}
-.job > *{min-width:0}
-@media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
-.job .when{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--muted);line-height:1.5}
-.job h3{font-size:1.4rem;font-weight:700}
-.job .title{font-weight:700;color:var(--accent);margin:2px 0 12px}
-.job ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-.job li{position:relative;padding-left:22px}
-.job li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:3px;border-radius:2px;background:var(--gold)}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
-.edu div{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;background:var(--bg)}
-.edu b{font-family:var(--display);font-size:1.08rem;display:block;line-height:1.25;margin:4px 0}
+/* Parcours */
+.rows-list{border-top:1px solid var(--line)}
+.xp{display:grid;grid-template-columns:170px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:8px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.xp{grid-template-columns:1fr}}
+.xp .when{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+.xp h3{font-size:1.3rem}
+.xp .role-l{font-size:.9rem;color:var(--muted);margin-top:4px}
+.xp p{font-size:.95rem}
+.xp a.to{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--line)}
+.xp a.to:hover{border-color:var(--ink)}
+.now{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);padding:1px 7px;margin-left:8px;vertical-align:3px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px;margin-top:28px}
+.edu div{padding:14px 0;border-bottom:1px solid var(--line)}
+.edu b{font-family:var(--display);font-weight:500;font-size:1.1rem;display:block;margin:2px 0}
 .edu span{color:var(--muted);font-size:.9rem}
 
+/* Missions */
+.org{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 0;margin-top:40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.org:first-of-type{margin-top:0}
+.org b{font-weight:400;color:var(--ink)}
+.org span{color:var(--muted)}
+.mission{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;align-items:start;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+@media(max-width:940px){.mission{grid-template-columns:1fr;gap:26px}}
+.m-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.idx{font-family:var(--mono);font-size:.9rem;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--ink)}
+.mission h3{font-size:clamp(1.4rem,2.4vw,1.75rem)}
+.goal{margin-top:12px;font-size:1.02rem}
+.goal b{font-family:var(--mono);font-weight:400;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.did{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:.94rem;counter-reset:d}
+.did li{position:relative;padding-left:34px;counter-increment:d}
+.did li::before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:.15em;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.stack{margin-top:20px;font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+
 /* Projets */
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{font-family:var(--mono);font-size:.78rem;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:26px}
-.card{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
-.card .kind{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.pill{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
-.pill.pro{background:var(--gold);color:#2E2712}
-.pill.perso{background:var(--sand);color:var(--ink)}
-.card h3{font-size:1.18rem;font-weight:700;line-height:1.25}
-.card p{font-size:.92rem;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--accent);background:var(--bg)}
-.card a.repo{font-weight:700;font-size:.88rem;text-decoration:none}
-.card a.repo:hover{text-decoration:underline}
-.card .proof{font-size:.88rem;color:var(--ink);line-height:1.55}
-.card .proof strong{color:var(--accent)}
-.pill.progress{background:color-mix(in srgb,var(--gold) 28%,var(--surface));color:var(--ink);border:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;border:1px solid var(--line);background:var(--sheet);color:var(--muted);border-radius:3px;padding:6px 12px;cursor:pointer}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:20px;min-width:0;transition:border-color .2s}
+.card:hover{border-color:var(--ink)}
 .card[hidden]{display:none}
-.project-intro{max-width:70ch;color:var(--muted);margin-top:-16px}
-.note{margin-top:18px;font-size:.85rem;color:var(--muted)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
+.pic{width:46px;height:46px;border:1px solid var(--ink);display:grid;place-items:center;flex:none}
+.pic .ico{width:26px;height:26px;stroke-width:1.3}
+.kind{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+.kind .wip{display:inline-block;margin-top:4px;background:var(--accent);color:var(--on-accent);padding:0 6px}
+.card h3{font-size:1.2rem}
+.card p{font-size:.92rem}
+.card .why{color:var(--muted)}
+.card .tech{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.card .go{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.card .go a{text-decoration:none;display:inline-flex;align-items:center;gap:5px;border-bottom:1px solid var(--line)}
+.card .go a:hover{border-color:var(--ink)}
+.card.more{background:transparent;border-style:dashed;justify-content:center}
+.card.more h3{font-size:1.35rem}
+.dots{display:flex;align-items:center;gap:9px;margin-top:6px}
+.dots i{display:block;border-radius:50%;background:var(--ink);animation:blink 2.4s infinite}
+.dots i:nth-child(1){width:3px;height:3px}.dots i:nth-child(2){width:5px;height:5px;animation-delay:.2s}.dots i:nth-child(3){width:7px;height:7px;animation-delay:.4s}.dots i:nth-child(4){width:9px;height:9px;animation-delay:.6s}.dots i:nth-child(5){width:12px;height:12px;animation-delay:.8s;background:var(--accent);outline:1px solid var(--ink)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
-.soon{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px;border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px}
-.soon > div{min-width:0;max-width:60ch}
-.soon h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin:6px 0 10px}
-.soon p{color:var(--muted)}
-
-.colas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.colas-project.featured{grid-column:1/-1}
-.contributions{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:.9rem;line-height:1.6}
-.contributions li{position:relative;padding-left:17px}
-.contributions li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:3px;background:var(--gold)}
-.colas-project.featured .contributions{grid-template-columns:1fr 1fr;gap:12px 28px}
-@media(max-width:700px){.colas-grid,.colas-project.featured .contributions{grid-template-columns:1fr}.colas-project.featured{grid-column:auto}}
-
-/* Compétences */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.skill{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--bg)}
-.skill h3{font-size:1.05rem;font-weight:700;margin-bottom:12px}
-.skill .chips{display:flex;flex-wrap:wrap;gap:7px}
-.langs{display:grid;gap:12px}
-.langs div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.9rem;font-weight:600}
-.langs .mono{font-size:.75rem;color:var(--muted)}
-.bar{grid-column:1/-1;height:7px;border-radius:9px;background:var(--sand);overflow:hidden}
-.bar b{display:block;height:100%;background:var(--accent)}
+/* Outils */
+.tools{border-top:1px solid var(--line)}
+.tool{display:grid;grid-template-columns:44px 230px 1fr;gap:6px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.tool{grid-template-columns:34px 1fr}.tool p{grid-column:2}}
+.tool .ico{width:24px;height:24px;stroke-width:1.3;align-self:center}
+.tool h3{font-size:1.1rem}
+.tool p{font-family:var(--mono);font-size:.88rem;letter-spacing:.02em;color:var(--muted)}
+.tool p b{font-weight:400;color:var(--ink)}
 
 /* Engagements */
-.engage{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.eng{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.eng h3{font-size:1.15rem;font-weight:700;margin:6px 0 8px}
+.engage{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.eng{background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:22px;display:grid;grid-template-columns:46px 1fr;gap:4px 16px;align-content:start}
+.eng .pic{grid-row:span 3}
+.eng h3{font-size:1.2rem}
 .eng p{font-size:.93rem;color:var(--muted)}
-.trophy{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:.74rem;font-weight:600;background:var(--gold);color:#2E2712;border-radius:6px;padding:3px 9px}
+.trophy{justify-self:start;margin-top:8px;font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;background:var(--accent);color:var(--on-accent);padding:2px 8px}
 
 /* Contact */
-.contact{background:var(--dark-band);color:var(--dark-band-fg)}
-.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.contact{background:var(--band);color:var(--band-fg)}
+.contact .sec-head{border-color:var(--band-fg)}
+.contact .label,.contact .sec-head p{color:var(--band-muted)}
+.contact h2{color:var(--gold)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
 .contact-grid > *{min-width:0}
-.contact h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;margin:6px 0 14px}
-.contact p{color:var(--dark-band-muted);max-width:50ch}
-.contact .label{color:var(--dark-band-muted)}
-.contact a{color:var(--dark-band-fg)}
-.rows{display:grid;gap:10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(250,232,180,.22);border-radius:10px;padding:12px 14px}
+.contact .txt{color:var(--band-muted);max-width:52ch}
+.contact .btn-primary{background:var(--band-fg);color:var(--band);border-color:var(--band-fg);margin-top:24px}
+.contact .btn-primary:hover{background:transparent;color:var(--band-fg)}
+.seeking{margin-top:22px;font-family:var(--mono);font-size:.84rem;letter-spacing:.04em;color:var(--band-fg)}
+.rows{border-top:1px solid rgba(249,246,239,.55)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(249,246,239,.22)}
 .row > div{min-width:0}
-.row .v{font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
-.row .k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-band-muted);font-weight:600}
-.copy{flex:none;font-family:var(--mono);font-size:.74rem;font-weight:600;background:transparent;border:1px solid rgba(250,232,180,.4);color:var(--dark-band-fg);border-radius:8px;padding:6px 10px;cursor:pointer}
-.copy:hover{background:rgba(250,232,180,.12)}
-.seeking{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
-.seeking span{font-family:var(--mono);font-size:.74rem;border:1px solid rgba(250,232,180,.3);border-radius:6px;padding:3px 9px;color:var(--dark-band-fg)}
-footer{background:var(--dark-band);color:var(--dark-band-muted);border-top:1px solid rgba(250,232,180,.14);padding-block:20px;font-family:var(--mono);font-size:.74rem}
+.row .k{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted)}
+.row .v{font-size:1rem;overflow-wrap:anywhere}
+.row .v a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.row .v a:hover{text-decoration:underline}
+.copy{flex:none;font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;background:transparent;border:1px solid rgba(249,246,239,.5);color:var(--band-fg);border-radius:3px;padding:5px 10px;cursor:pointer}
+.copy:hover{background:rgba(236,235,227,.12)}
+footer{background:var(--band);color:var(--band-muted);border-top:1px solid rgba(249,246,239,.18);padding-block:20px;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* Fenêtre "Recevoir mon CV" */
-button.btn{font-family:inherit;cursor:pointer}
-.cv-dialog{border:none;padding:0;border-radius:18px;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(46,39,18,.35)}
-.cv-dialog::backdrop{background:rgba(29,25,13,.55);backdrop-filter:blur(3px)}
+/* Fenêtre « Recevoir mon CV » */
+.cv-dialog{border:1px solid var(--ink);padding:0;border-radius:4px;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--sheet);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.cv-dialog::backdrop{background:rgba(20,20,18,.55);backdrop-filter:blur(3px)}
 .cv-dialog[open]{animation:pop .18s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
-.cv-strata{display:flex;height:6px}.cv-strata i{flex:1}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.cv-bar{height:4px;background:var(--accent);border-bottom:1px solid var(--ink)}
 .cv-body{padding:24px 24px 22px}
-.cv-body h2{font-size:1.45rem;font-weight:800;margin:6px 0 8px}
+.cv-body h2{font-size:1.5rem;margin:8px 0 8px}
 .cv-body p{color:var(--muted);font-size:.93rem}
-.cv-close{position:absolute;top:14px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
-.cv-close:hover{background:var(--bg);color:var(--ink)}
+.cv-close{position:absolute;top:12px;right:10px;width:34px;height:34px;border:none;background:transparent;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
+.cv-close:hover{color:var(--ink)}
 .cv-form{display:grid;gap:10px;margin-top:18px}
-.cv-form label{font-weight:700;font-size:.85rem}
-.cv-form input[type=email]{font:inherit;font-size:1rem;width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.cv-form input[type=email]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.cv-form label{font-weight:600;font-size:.86rem}
+.cv-form input[type=email]{font:inherit;font-size:1rem;width:100%;padding:11px 13px;border-radius:3px;border:1px solid var(--trait);background:var(--paper);color:var(--ink)}
+.cv-form input[type=email]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 70%,transparent)}
 .cv-lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:none;padding:0;margin:0}
-.cv-lang legend{font-weight:700;font-size:.85rem;margin-bottom:6px;padding:0}
-.cv-lang label{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:.92rem;cursor:pointer}
+.cv-lang legend{font-weight:600;font-size:.86rem;margin-bottom:6px;padding:0}
+.cv-lang label{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:3px;border:1px solid var(--trait);background:var(--paper);font-weight:500;font-size:.92rem;cursor:pointer}
+.cv-lang label .mono{font-size:.78rem;color:var(--muted)}
 .cv-lang input{position:absolute;opacity:0;pointer-events:none}
-.cv-lang label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
-.cv-lang label:has(input:focus-visible){box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.cv-lang label:has(input:checked){border-color:var(--ink);background:var(--accent);color:var(--on-accent)}
+.cv-lang label:has(input:checked) .mono{color:var(--on-accent)}
+.cv-lang label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 .cv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .cv-form .btn{justify-content:center;margin-top:4px}
-.cv-form .btn[disabled]{opacity:.65;cursor:progress;transform:none}
-.cv-legal{font-size:.75rem!important;margin-top:2px}
+.cv-form .btn[disabled],.cv-again-btns .btn[disabled]{opacity:.65;cursor:progress}
+.cv-legal{font-size:.76rem!important;margin-top:2px}
 .cv-msg{font-size:.9rem;font-weight:600;min-height:1.2em}
 .cv-msg.err{color:#B23A2A}
+@media (prefers-color-scheme: dark){.cv-msg.err{color:#FF8A75}}
 .cv-done{text-align:center;padding:8px 0 4px}
 .cv-again-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.cv-again-btns .btn[disabled]{opacity:.65;cursor:progress;transform:none}
-.cv-done .ok{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--gold);color:#2E2712;font-size:1.6rem;font-weight:800}
-.contact .btn-primary{background:var(--dark-band-fg);color:var(--dark-band);border-color:var(--dark-band-fg);margin-top:24px}
+.cv-done .ok{width:52px;height:52px;margin:0 auto 12px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);border:1px solid var(--ink)}
+.cv-done .ok .ico{width:26px;height:26px;stroke-width:1.8}
 </style>
 </head>
 <body>
+
+<!-- Bibliothèque : icônes au trait, motifs et flèches partagés par tous les schémas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="var(--ink)"/></pattern>
+    <pattern id="p-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="1.2"/></pattern>
+    <pattern id="p-grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="var(--trait)" stroke-width=".6"/></pattern>
+  </defs>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15h6M9 18h4"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 5l-3 14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6.5 20v-6M11 20V8M15.5 20v-9M20 20v-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-5M12 3l-6 8h3l-3.5 5h13L15 11h3z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M13.5 9.5l2 2"/></symbol>
+  <symbol id="i-attn" viewBox="0 0 24 24"><circle cx="4.5" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="19.5" cy="18" r="1.6"/><path d="M4.5 15.5C4.5 6 19.5 6 19.5 15.5M12 15.5c0-5 7.5-5 7.5 0"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l2.5-6 4.5 12 2.5-6H22"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M15 3h6v6M3 15v6h6" stroke-dasharray="2 2"/><path d="M11 11l2 2"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v1M15 9.5v1M8.5 15c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="7" width="14" height="12"/><path d="M4 16V5h13M10 13h8"/></symbol>
+  <symbol id="i-street" viewBox="0 0 24 24"><path d="M6 21V3M6 4h11l3 3-3 3H6M6 13h9l-2.5 2.5L15 18H6"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5L12 12l8-4.5M12 12v9"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="15" r="2"/><path d="M7 6.5l10-1M6 8l5 9.3M18.5 7l.5 6M13.8 18l3.5-2"/></symbol>
+  <symbol id="i-btree" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="3.5" cy="20" r="1.5"/><circle cx="9" cy="20" r="1.5"/><path d="M10.6 5.5L7.4 10.5M13.4 5.5l3.2 5M5 13.7L4 18.5M7 13.7l1.5 4.8"/></symbol>
+  <symbol id="i-cluster" viewBox="0 0 24 24"><ellipse cx="7" cy="8" rx="4.5" ry="3.8" stroke-dasharray="2 2"/><ellipse cx="16.5" cy="16" rx="4.5" ry="3.8" stroke-dasharray="2 2"/><path d="M6 7v.01M8.5 9v.01M5.5 9.5v.01M16 15v.01M18 17v.01M15 17.5v.01M19 5v.01M21 7v.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-5 4 3 7-7M15 7h5v5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5c0 3 1.5 4 3 4.5M16 6h3c0 3-1.5 4-3 4.5M12 13v4M8 20h8M10 17h4"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-2 10h-13zM8 10l4-6 4 6M9 14v3M15 14v3"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 15c0-4 3-6 7-6 0 4-3 6-7 6zM6 21h12"/></symbol>
+</svg>
+
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">Philippe Roumbo<span>.</span></a>
+    <a class="brand" href="#top">Philippe Roumbo</a>
     <ul>
       <li class="l"><a href="#parcours" data-en="Experience">Parcours</a></li>
-      <li class="l"><a href="#projets-colas" data-en="At Colas">Chez Colas</a></li>
-      <li class="l"><a href="#projets" data-en="GitHub projects">Projets GitHub</a></li>
-      <li class="l"><a href="#competences" data-en="Skills">Compétences</a></li>
+      <li class="l"><a href="#missions">Missions</a></li>
+      <li class="l"><a href="#projets" data-en="Projects">Projets</a></li>
+      <li class="l"><a href="#outils" data-en="Toolkit">Outils</a></li>
       <li class="l"><a href="#contact">Contact</a></li>
       <li><button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button></li>
     </ul>
@@ -258,64 +371,137 @@ button.btn{font-family:inherit;cursor:pointer}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="status"><i aria-hidden="true"></i><span data-en="Available now · Permanent or fixed-term role">Disponible dès maintenant · CDI ou CDD</span></span>
-        <h1>Philippe Roumbo</h1>
+        <span class="label" data-en="Portfolio · data &amp; BI">Portfolio · data &amp; BI</span>
+        <h1 style="margin-top:18px">Philippe Roumbo</h1>
         <p class="role" data-en="Analytics Engineer · Data Consultant">Analytics Engineer · Consultant Data</p>
-        <p class="pitch" data-en="Master's graduate in Big Data &amp; Business Intelligence. My projects connect data ingestion, quality checks, analysis and BI: from streaming and SQL to Power BI governance and useful dashboards.">Diplômé d'un master Big Data &amp; Business Intelligence. Mes projets relient ingestion, contrôles de qualité, analyse et BI : du streaming et du SQL jusqu'à la gouvernance Power BI et aux tableaux de bord utiles.</p>
+        <p class="pitch" data-en="Master's graduate in Big Data &amp; Business Intelligence. I connect ingestion, quality checks and BI: from the Databricks pipeline to the Power BI report people open on Monday morning.">Diplômé d'un master Big Data &amp; Business Intelligence. Je relie ingestion, contrôles qualité et BI : du pipeline Databricks jusqu'au rapport Power BI qu'on ouvre le lundi matin.</p>
+        <dl class="facts">
+          <div><dt data-en="Status">Statut</dt><dd data-en="Available now for a permanent or fixed-term role">Disponible dès maintenant pour un CDI ou un CDD</dd></div>
+          <div><dt data-en="Currently">En ce moment</dt><dd data-en="Volunteer at Yaka Farm: I built their app and help members adopt it">Bénévole chez Yaka Farm : j'ai conçu leur application et j'accompagne les membres</dd></div>
+          <div><dt>Base</dt><dd data-en="Paris area first, then Guadeloupe · hybrid or on-site">Île-de-France d'abord, puis Guadeloupe · hybride ou sur site</dd></div>
+        </dl>
         <div class="ctas">
-          <button class="btn btn-primary" type="button" data-open-cv data-en="Get my resume by email ✉">Recevoir CV + lettre par e-mail ✉</button>
+          <button class="btn btn-primary" type="button" data-open-cv><svg class="ico"><use href="#i-mail"/></svg><span data-en="Get my resume by email">Recevoir CV + lettre par e-mail</span></button>
           <a class="btn btn-ghost" href="#contact" data-en="Contact me">Me contacter</a>
-          <a class="btn btn-ghost" href="https://github.com/filou337" target="_blank" rel="noopener">GitHub ↗</a>
-        
-      <a class="btn btn-ghost" href="CV_Philippe_ROUMBO_Analytics_Engineer_FR.pdf" target="_blank" rel="noopener" data-en="Resume (PDF) ↗">CV (PDF) ↗</a>
-    </div>
-        <div class="meta">
-          <span data-en="Bobigny · Paris area">Bobigny · Île-de-France</span>
-          <a href="https://www.linkedin.com/in/philippe-roumbo-69b42a2ab/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/filou337" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="links" style="margin-top:18px">
+          <a href="https://github.com/filou337" target="_blank" rel="noopener">GitHub <svg class="ico"><use href="#i-ne"/></svg></a>
+          <a href="https://www.linkedin.com/in/philippe-roumbo-69b42a2ab/" target="_blank" rel="noopener">LinkedIn <svg class="ico"><use href="#i-ne"/></svg></a>
+          <a href="CV_Philippe_ROUMBO_Analytics_Engineer_FR.pdf" target="_blank" rel="noopener"><span data-en="Resume (PDF)">CV (PDF)</span> <svg class="ico"><use href="#i-ne"/></svg></a>
         </div>
       </div>
 
-      <figure class="strata" aria-label="Architecture médaillon : sources, Bronze, Silver, Gold, décision" style="margin:0">
-        <figcaption class="strata-head"><span class="label" data-en="What I build">Ce que je construis</span><span class="label">medallion</span></figcaption>
-        <div class="layer out"><div><b data-en="Decision">Décision</b><small data-en="Power BI dashboards, KPIs">Dashboards Power BI, KPI</small></div><span class="mono">DAX · Power Query</span></div>
-        <div class="layer gold"><div><b>Gold</b><small data-en="Star schemas ready for analysis">Modèles en étoile prêts à l'analyse</small></div><span class="mono">agrégats</span></div>
-        <div class="layer silver"><div><b>Silver</b><small data-en="Cleaned, checked, documented">Nettoyé, contrôlé, documenté</small></div><span class="mono">PySpark · Scala</span></div>
-        <div class="layer bronze"><div><b>Bronze</b><small data-en="Raw data, ingested as-is">Données brutes ingérées telles quelles</small></div><span class="mono">ADF · Databricks</span></div>
-        <div class="layer src"><div><b data-en="Sources">Sources</b><small data-en="ERP, CSV/TSV, APIs, Azure DevOps">ERP, CSV/TSV, API, Azure DevOps</small></div><span class="mono">multi-sources</span></div>
+      <!-- FIG.00 : du besoin à la gouvernance -->
+      <figure class="fig" data-fig>
+        <div class="fig-top"><span>Fig. 00</span><span data-en="What I build · need to governance">Ce que je construis · du besoin à la gouvernance</span></div>
+        <svg viewBox="0 0 420 566" role="img">
+          <title data-en="From client needs to data governance: needs gathering, ERP, CSV and API sources, Bronze, Silver and Gold layers, a Power BI decision report, then data governance feeding back into the needs.">Du besoin client à la gouvernance : recueil des besoins, sources ERP, CSV et API, couches Bronze, Silver et Gold, rapport Power BI de décision, puis gouvernance des données qui nourrit les besoins suivants.</title>
+          <!-- besoins -->
+          <rect class="s f" x="20" y="14" width="380" height="56" rx="3"/>
+          <rect x="20" y="14" width="6" height="56" class="a"/>
+          <use href="#i-person" x="36" y="22" width="26" height="26" class="s"/>
+          <use href="#i-person" x="50" y="30" width="22" height="22" class="s"/>
+          <text class="h" x="84" y="37" data-en="CLIENT NEEDS">RECUEIL DES BESOINS</text>
+          <text class="m" x="84" y="53" data-en="workshops · expected KPIs · business rules">ateliers métier · KPI attendus · règles</text>
+          <text class="m pop" style="--d:.2s" x="318" y="36" data-en="[x] KPIs">[x] KPI</text>
+          <text class="m pop" style="--d:.4s" x="318" y="52" data-en="[x] rules">[x] règles</text>
+          <path class="s draw ar" pathLength="1" style="--d:.2s" d="M210 70V86"/>
+          <!-- sources -->
+          <rect class="s f" x="20" y="90" width="110" height="42" rx="3"/>
+          <use href="#i-db" x="30" y="99" width="24" height="24" class="s"/>
+          <text class="h" x="62" y="116">ERP</text>
+          <rect class="s f" x="155" y="90" width="110" height="42" rx="3"/>
+          <use href="#i-file" x="162" y="99" width="24" height="24" class="s"/>
+          <text class="h" x="191" y="116">CSV · TSV</text>
+          <rect class="s f" x="290" y="90" width="110" height="42" rx="3"/>
+          <use href="#i-api" x="300" y="99" width="24" height="24" class="s"/>
+          <text class="h" x="332" y="116">API</text>
+          <path class="s draw" pathLength="1" d="M75 132C75 156 210 146 210 166"/>
+          <path class="s draw" pathLength="1" d="M210 132V166"/>
+          <path class="s draw" pathLength="1" d="M345 132C345 156 210 146 210 166"/>
+          <circle r="3.5" class="a s"><animateMotion dur="2.6s" repeatCount="indefinite" path="M75 132C75 156 210 146 210 166"/></circle>
+          <circle r="3.5" class="a s"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite" path="M345 132C345 156 210 146 210 166"/></circle>
+          <!-- bronze -->
+          <rect class="s f" x="50" y="166" width="320" height="54" rx="3"/>
+          <rect x="248" y="172" width="114" height="42" class="br pop" style="--d:.5s"/><rect x="248" y="172" width="114" height="42" fill="url(#p-dots)" class="pop" style="--d:.5s"/>
+          <text class="h" x="64" y="186">BRONZE</text>
+          <text class="m" x="64" y="201" data-en="raw data, as ingested">donnée brute, telle quelle</text>
+          <text class="m" x="64" y="213">ADF · Databricks</text>
+          <!-- silver -->
+          <path class="s draw" pathLength="1" style="--d:.6s" d="M210 220V242"/>
+          <g class="pop" style="--d:.9s"><circle cx="210" cy="231" r="7.5" class="ok s"/><use href="#i-tick" x="204" y="225" width="12" height="12" class="s tk"/></g>
+          <rect class="s f" x="50" y="242" width="320" height="54" rx="3"/>
+          <rect x="248" y="248" width="114" height="42" fill="url(#p-hatch)" class="pop" style="--d:1s"/>
+          <text class="h" x="64" y="262">SILVER</text>
+          <text class="m" x="64" y="277" data-en="cleaned, checked, documented">nettoyé, contrôlé, documenté</text>
+          <text class="m" x="64" y="289">PySpark · Scala</text>
+          <!-- gold -->
+          <path class="s draw" pathLength="1" style="--d:1.1s" d="M210 296V318"/>
+          <g class="pop" style="--d:1.4s"><circle cx="210" cy="307" r="7.5" class="ok s"/><use href="#i-tick" x="204" y="301" width="12" height="12" class="s tk"/></g>
+          <rect class="s f" x="50" y="318" width="320" height="54" rx="3"/>
+          <rect x="248" y="324" width="114" height="42" class="au pop" style="--d:1.5s"/>
+          <rect x="248" y="324" width="114" height="42" fill="url(#p-grid)" class="pop" style="--d:1.5s"/>
+          <text class="h" x="64" y="338">GOLD</text>
+          <text class="m" x="64" y="353" data-en="star schemas, ready to analyse">modèles en étoile prêts à l'analyse</text>
+          <text class="m" x="64" y="365" data-en="aggregates · KPIs">agrégats · KPI</text>
+          <!-- décision -->
+          <path class="s draw ar" pathLength="1" style="--d:1.6s" d="M210 372V392"/>
+          <rect class="s f" x="110" y="394" width="200" height="58" rx="3"/>
+          <g class="growy" style="--d:2s"><rect x="126" y="424" width="10" height="16" class="k"/><rect x="141" y="410" width="10" height="30" class="k"/><rect x="156" y="416" width="10" height="24" class="a s"/><rect x="171" y="404" width="10" height="36" class="k"/></g>
+          <line x1="122" y1="440" x2="186" y2="440" class="s"/>
+          <text class="h" x="200" y="418" data-en="DECISION">DÉCISION</text>
+          <text class="m" x="200" y="434">Power BI · DAX</text>
+          <!-- gouvernance -->
+          <path class="s draw ar" pathLength="1" style="--d:2.1s" d="M210 452V472"/>
+          <rect class="s f" x="20" y="476" width="380" height="72" rx="3"/>
+          <rect x="20" y="476" width="6" height="72" class="ok"/>
+          <use href="#i-shield" x="36" y="490" width="30" height="30" class="s"/>
+          <text class="h" x="84" y="500" data-en="DATA GOVERNANCE">GOUVERNANCE DES DONNÉES</text>
+          <text class="m" x="84" y="516" data-en="best-practice rules · RLS access">règles de bonnes pratiques · accès RLS</text>
+          <text class="m" x="84" y="530" data-en="documentation · quality monitoring">documentation · qualité suivie</text>
+          <g class="pop" style="--d:2.4s"><rect x="318" y="490" width="28" height="14" rx="7" class="ok s"/><text class="on-ok" x="332" y="500" text-anchor="middle">OK</text></g>
+          <g class="pop" style="--d:2.55s"><rect x="352" y="490" width="28" height="14" rx="7" class="ok s"/><text class="on-ok" x="366" y="500" text-anchor="middle">OK</text></g>
+          <g class="pop" style="--d:2.7s"><rect x="318" y="512" width="28" height="14" rx="7" class="k"/><text class="on-k" x="332" y="522" text-anchor="middle">KO</text></g>
+          <g class="pop" style="--d:2.85s"><rect x="352" y="512" width="28" height="14" rx="7" class="s f"/><text x="366" y="522" text-anchor="middle" style="font-size:8.5px">NA</text></g>
+          <!-- boucle : la gouvernance nourrit les besoins suivants -->
+          <path class="t d ar" d="M20 520H8V42H18"/>
+          <text class="m" transform="rotate(-90 4 300)" x="4" y="300" text-anchor="middle" data-en="feedback loop">boucle d'amélioration</text>
+          <!-- rail -->
+          <line x1="398" y1="140" x2="398" y2="456" class="t"/>
+          <path class="t" d="M392 193h12M392 269h12M392 345h12M392 423h12"/>
+          <circle r="3.5" class="k"><animateMotion dur="4.5s" repeatCount="indefinite" path="M398 140V456"/></circle>
+          <circle r="3.5" class="k"><animateMotion dur="4.5s" begin="1.5s" repeatCount="indefinite" path="M398 140V456"/></circle>
+          <circle r="3.5" class="k"><animateMotion dur="4.5s" begin="3s" repeatCount="indefinite" path="M398 140V456"/></circle>
+        </svg>
       </figure>
     </div>
   </div>
 
-  <!-- PARCOURS -->
-  <section id="parcours" class="band">
+  <!-- 01 PARCOURS -->
+  <section id="parcours">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label" data-en="Experience">Parcours</span><h2 data-en="Where I learned the job">Là où j'ai appris le métier</h2></div>
+        <div><span class="label" data-en="01 — Experience">01 — Parcours</span><h2 data-en="Where I learned the job">Là où j'ai appris le métier</h2></div>
+        <p data-en="Three experiences, each detailed below as a diagram.">Trois expériences, détaillées plus bas sous forme de schémas.</p>
       </div>
-      <div class="timeline">
-        <article class="job">
-          <div class="when"><span data-en="Mar. – Sep. 2026">Mars – sept. 2026</span><br>Vélizy-Villacoublay</div>
-          <div>
-            <h3>Colas Digital Solutions</h3>
-            <p class="title" data-en="Data Analyst · Internship">Data Analyst · Stage</p>
-            <ul>
-              <li data-en="Within the Data &amp; AI department’s BI team, contributed across the analytics product lifecycle, from business requirements to reporting.">Au sein de l’équipe BI de la Direction Data &amp; IA, intervention sur le cycle de vie des produits décisionnels, du besoin métier à la restitution.</li>
-              <li data-en="Collaborated with business and technical teams in Agile sprints, presenting analyses and supporting users.">Collaboration avec les équipes métier et techniques en sprints Agile, avec présentation des analyses et accompagnement des utilisateurs.</li>
-            </ul>
-          </div>
+      <div class="rows-list">
+        <article class="xp">
+          <div class="when" data-en="Since Nov. 15, 2026">Depuis le 15 nov. 2026</div>
+          <div><h3>Yaka Farm<span class="now" data-en="now">actuel</span></h3><p class="role-l" data-en="Volunteer · app design &amp; change management">Bénévole · conception de l'app et accompagnement au changement</p></div>
+          <p data-en="I built the app that moves a shared farming project from spreadsheets to one common tool.">J'ai conçu l'application qui fait passer un projet agricole collectif des tableurs à un outil commun.</p>
+          <a class="to" href="#m-a" data-en="See mission A">Voir mission A</a>
         </article>
-        <article class="job">
+        <article class="xp">
+          <div class="when"><span data-en="Mar. – Sep. 2026">Mars – sept. 2026</span><br>Vélizy-Villacoublay</div>
+          <div><h3>Colas Digital Solutions</h3><p class="role-l" data-en="Data Analyst · Internship · BI team, Data &amp; AI department">Data Analyst · Stage · équipe BI, Direction Data &amp; IA</p></div>
+          <p data-en="Analytics product lifecycle, from business need to reporting, in Agile sprints with business and technical teams.">Cycle de vie des produits décisionnels, du besoin métier à la restitution, en sprints Agile avec les équipes métier et techniques.</p>
+          <a class="to" href="#m-b" data-en="See missions B–F">Voir missions B–F</a>
+        </article>
+        <article class="xp">
           <div class="when"><span data-en="Nov. 2025 – Feb. 2026">Nov. 2025 – févr. 2026</span><br>Villetaneuse</div>
-          <div>
-            <h3>DrNIKO / TECHNIKO</h3>
-            <p class="title" data-en="Data Consultant · Internship">Consultant Data · Stage</p>
-            <ul>
-              <li data-en="Client needs analysis, problem framing and definition of evaluation criteria.">Analyse des besoins clients, cadrage des problématiques et définition des critères d'évaluation.</li>
-              <li data-en="Benchmarks and scoring grids for medical AI solutions; operational and strategic recommendations.">Benchmarks et grilles de notation de solutions d'IA médicale ; recommandations opérationnelles et stratégiques.</li>
-              <li data-en="Summary decks presented to technical and non-technical audiences.">Supports de synthèse restitués à des interlocuteurs techniques et non techniques.</li>
-            </ul>
-          </div>
+          <div><h3>DrNIKO / TECHNIKO</h3><p class="role-l" data-en="Data Consultant · Internship">Consultant Data · Stage</p></div>
+          <p data-en="Framing client needs, benchmarking medical AI solutions and presenting recommendations.">Cadrage des besoins clients, benchmark de solutions d'IA médicale et restitution des recommandations.</p>
+          <a class="to" href="#m-g" data-en="See mission G">Voir mission G</a>
         </article>
       </div>
       <div class="edu">
@@ -325,141 +511,591 @@ button.btn{font-family:inherit;cursor:pointer}
     </div>
   </section>
 
-  <!-- PROJETS CHEZ COLAS -->
-  <section id="projets-colas" class="band">
+  <!-- 02 MISSIONS -->
+  <section id="missions">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label" data-en="Professional experience · 2026">Expérience professionnelle · 2026</span><h2 data-en="Projects at Colas">Projets chez Colas</h2></div>
-        <p data-en="During my internship at Colas Digital Solutions, I worked on BI product reliability, model evolution and data preparation. Here are the objectives and my contributions across five projects.">Pendant mon stage chez Colas Digital Solutions, j’ai travaillé sur la fiabilité des produits BI, l’évolution des modèles et la préparation des données. Voici les objectifs et mes contributions sur cinq projets.</p>
+        <div><span class="label" data-en="02 — Missions">02 — Missions</span><h2 data-en="The missions, as diagrams">Les missions, en schémas</h2></div>
+        <p data-en="Each sheet sums up the need, what I did and the shape it took. Diagrams come alive as you scroll.">Chaque planche résume le besoin, ce que j'ai fait et la forme que ça a pris. Les schémas s'animent quand vous arrivez dessus.</p>
       </div>
-      <div class="cards colas-grid">
-        <article class="card colas-project featured">
-<span class="label" data-en="Colas Digital Solutions · internship">Colas Digital Solutions · stage</span>
-<h3 data-en="Power BI governance and audit prototype">Gouvernance Power BI et prototype d’audit</h3>
-<p data-en="Structure BI product reviews to make checks more consistent, explainable and traceable.">Structurer les revues des produits BI pour rendre les contrôles plus cohérents, explicables et traçables.</p>
-<ul class="contributions">
-<li data-en="Formalized a 59-rule best-practice framework and distinguished automatable technical checks from reviews requiring judgment.">Formalisation d’un référentiel de 59 règles de bonnes pratiques et distinction entre contrôles techniques automatisables et vérifications nécessitant du jugement.</li>
-<li data-en="Developed a Python / PowerShell prototype to examine PBIP / TMDL metadata: field properties, aggregations and model relationships.">Développement d’un prototype Python / PowerShell pour examiner les métadonnées PBIP / TMDL : propriétés des champs, agrégations et relations du modèle.</li>
-<li data-en="Produced OK / KO / NA outcomes with technical evidence to support reviews and identify required fixes.">Production de statuts OK / KO / NA accompagnés de preuves techniques, pour faciliter la revue et identifier les corrections à apporter.</li>
-<li data-en="Worked on review standardization, rule documentation and reproducible checks.">Travail sur la standardisation des revues, la documentation des règles et la reproductibilité des contrôles.</li>
-</ul>
-<div class="tags"><span class="chip">Power BI</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">PBIP / TMDL</span><span class="chip">Gouvernance</span></div>
-</article>
-        <article class="card colas-project">
-<span class="label" data-en="Colas Digital Solutions · internship">Colas Digital Solutions · stage</span>
-<h3 data-en="CI/CD monitoring of Pull Requests">Monitoring CI/CD des Pull Requests</h3>
-<p data-en="Power BI report tracking BI teams’ Pull Requests through the Azure DevOps API to identify pending changes across environments.">Rapport Power BI de suivi des Pull Requests des équipes BI à partir de l’API Azure DevOps, pour repérer les évolutions en attente dans les environnements.</p>
-<ul class="contributions">
-<li data-en="Implemented paginated extraction from the Azure DevOps API directly in Power Query.">Extraction paginée de l’API Azure DevOps directement dans Power Query.</li>
-<li data-en="Built 48-hour, week and older tracking windows using a disconnected period table and DAX measures.">Fenêtres de suivi « 48 h », « semaine » et « au-delà », pilotées par une table de période déconnectée et des mesures DAX.</li>
-<li data-en="Designed a process overview and a drill-through detail page to explore individual Pull Requests.">Vue d’ensemble du processus et page de détail accessible en drill-through pour explorer une Pull Request.</li>
-<li data-en="Investigated refresh performance in Power BI Service.">Diagnostic des performances de rafraîchissement dans Power BI Service.</li>
-</ul>
-<div class="tags"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query M</span><span class="chip">Azure DevOps</span><span class="chip">CI/CD</span></div>
-</article>
-        <article class="card colas-project">
-<span class="label" data-en="Colas Digital Solutions · internship">Colas Digital Solutions · stage</span>
-<h3 data-en="Extension of a shared semantic model">Extension d’un modèle sémantique partagé</h3>
-<p data-en="Added a carbon reference dataset — emission factors and categories — to a Power BI model used for self-service reporting by a subsidiary.">Ajout d’un référentiel carbone — facteurs d’émission et catégories — à un modèle Power BI utilisé en libre-service par une filiale.</p>
-<ul class="contributions">
-<li data-en="Created a dimension and a one-to-many relationship, checking orphan keys and key uniqueness.">Création d’une dimension et d’une relation un-à-plusieurs, avec contrôle des clés orphelines et de l’unicité.</li>
-<li data-en="Prepared the model for self-service use with business-friendly names, organized fields, hidden technical keys and field descriptions.">Préparation au libre-service : noms métier, champs organisés, clés techniques masquées et descriptions des champs.</li>
-<li data-en="Checked duplicates, null values and French / English labels.">Contrôles des doublons, des valeurs nulles et des libellés français / anglais.</li>
-<li data-en="Verified access permissions and row-level security (RLS) before publication, reusing the existing model.">Vérification des droits d’accès et de la sécurité au niveau des lignes (RLS) avant publication, en réutilisant le modèle existant.</li>
-</ul>
-<div class="tags"><span class="chip">Power BI</span><span class="chip">Modèle sémantique</span><span class="chip">Power Query M</span><span class="chip">Databricks</span><span class="chip">RLS</span></div>
-</article>
-        <article class="card colas-project">
-<span class="label" data-en="Colas Digital Solutions · internship">Colas Digital Solutions · stage</span>
-<h3 data-en="Report migration following a data lake redesign">Migration d’un rapport après refonte du datalake</h3>
-<p data-en="Adapted a Power BI report to a new carbon reference model after a data model redesign, preserving analyses, filters and translations.">Adaptation d’un rapport Power BI au nouveau référentiel carbone après refonte du modèle de données, avec conservation des analyses, filtres et traductions.</p>
-<ul class="contributions">
-<li data-en="Used native Databricks queries and query folding through Value.NativeQuery to push supported transformations to the source.">Requêtes natives vers Databricks avec query folding via Value.NativeQuery, pour faire exécuter les transformations compatibles à la source.</li>
-<li data-en="Centralized connection parameters to handle environments without hardcoding them.">Centralisation des paramètres de connexion pour gérer les environnements sans les coder en dur.</li>
-<li data-en="Reworked model relationships and searched for remaining dependencies on the old structure.">Reprise des relations du modèle et recherche des dépendances résiduelles vers l’ancienne structure.</li>
-<li data-en="Performed regression checks to verify consistent results and report behavior.">Tests de non-régression pour vérifier la continuité des résultats et le fonctionnement du rapport.</li>
-</ul>
-<div class="tags"><span class="chip">Power BI</span><span class="chip">Power Query M</span><span class="chip">Databricks</span><span class="chip">SQL</span><span class="chip">Non-régression</span></div>
-</article>
-        <article class="card colas-project">
-<span class="label" data-en="Colas Digital Solutions · internship">Colas Digital Solutions · stage</span>
-<h3 data-en="Data ingestion and transformation on Azure">Ingestion et transformation de données sur Azure</h3>
-<p data-en="Contributed to data preparation in a Bronze / Silver / Gold architecture, from ingestion to analysis-ready layers.">Participation à des traitements de préparation des données dans une architecture Bronze / Silver / Gold, de l’ingestion aux couches prêtes pour l’analyse.</p>
-<ul class="contributions">
-<li data-en="Worked on Azure Data Factory flows to orchestrate data ingestion.">Travaux sur des flux Azure Data Factory pour orchestrer l’ingestion de données.</li>
-<li data-en="Implemented Databricks transformations in PySpark / Scala to clean data and prepare lakehouse layers.">Transformations dans Databricks en PySpark / Scala pour nettoyer les données et préparer les couches du lakehouse.</li>
-<li data-en="Applied consistency and completeness checks, documenting processing steps and rules.">Contrôles de cohérence et de complétude, avec documentation des traitements et règles appliquées.</li>
-<li data-en="Tracked changes in Azure DevOps in connection with BI reporting needs.">Suivi des évolutions dans Azure DevOps en lien avec les besoins de restitution BI.</li>
-</ul>
-<div class="tags"><span class="chip">Azure Data Factory</span><span class="chip">Databricks</span><span class="chip">PySpark / Scala</span><span class="chip">Delta Lake</span><span class="chip">Azure DevOps</span></div>
-</article>
-      </div>
+
+      <!-- ===== YAKA FARM ===== -->
+      <div class="org"><b>Yaka Farm</b><span data-en="Volunteer · since Nov. 2026">Bénévole · depuis nov. 2026</span></div>
+      <article class="mission" id="m-a">
+        <div>
+          <div class="m-head"><span class="idx">A</span><span class="label" data-en="App design · change management">Conception d'app · accompagnement au changement</span></div>
+          <h3 data-en="An app I built to replace shared spreadsheets">Une app conçue pour remplacer les tableurs partagés</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Give about twenty members of a shared farming project one tool to track contributions, purchases, sales and stock, even without network in the field.">Donner à la vingtaine de membres d'un projet agricole collectif un outil unique pour suivre apports, achats, ventes et stocks, même sans réseau sur le terrain.</span></p>
+          <ol class="did">
+            <li data-en="Gathered needs and framed roles: who sees what, who approves what.">Recueil des besoins et cadrage des rôles : qui voit quoi, qui valide quoi.</li>
+            <li data-en="Feasibility study, then design and development of the app: installable web app, offline entry, sync with a Firebase database.">Étude de faisabilité, puis conception et développement de l'application : web installable, saisie hors ligne, synchronisation avec une base Firebase.</li>
+            <li data-en="Management rules written down and built into the app (cost per season, weighted average cost) so everyone reads the same numbers.">Règles de gestion posées noir sur blanc et intégrées à l'app (coût par campagne, coût moyen pondéré) pour que tout le monde lise les mêmes chiffres.</li>
+            <li data-en="Smooth switch: existing Excel files imported and checked, history kept, members guided through their first steps.">Bascule en douceur : fichiers Excel existants importés et contrôlés, historique conservé, membres accompagnés dans la prise en main.</li>
+          </ol>
+          <p class="stack" data-en="HTML · CSS · JavaScript · Firebase · Python · Claude (coding assistant)">HTML · CSS · JavaScript · Firebase · Python · Claude (assistant de code)</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. A</span><span data-en="Field / common base">Terrain / base commune</span></div>
+          <svg viewBox="0 0 560 300" role="img">
+            <title data-en="Spreadsheets go through a checked import and field entries wait in an offline queue; both reach a common base shared by about twenty members.">Les tableurs passent par un import contrôlé et les saisies terrain attendent dans une file hors ligne ; les deux rejoignent une base commune partagée par une vingtaine de membres.</title>
+            <!-- tableur -->
+            <path class="s f" d="M24 40H92L108 56V132H24Z"/><path class="s" d="M92 40V56H108"/>
+            <path class="t" d="M32 72H100M32 88H100M32 104H100M32 120H100M56 64V128M80 64V128"/>
+            <text class="h" x="24" y="152" data-en="SPREADSHEETS">TABLEURS</text>
+            <text class="m" x="24" y="166">Excel · CSV</text>
+            <!-- téléphone -->
+            <rect class="s f" x="36" y="192" width="44" height="78" rx="7"/><path class="s" d="M52 262H64"/>
+            <path class="t" d="M44 206H72M44 216H66M44 226H70"/>
+            <text class="h" x="24" y="290" data-en="FIELD · OFFLINE">TERRAIN · HORS LIGNE</text>
+            <!-- import -->
+            <path class="s draw ar" pathLength="1" d="M110 88H176"/>
+            <rect class="s f" x="180" y="36" width="140" height="104" rx="3"/>
+            <text class="h" x="192" y="56" data-en="CHECKED IMPORT">IMPORT CONTRÔLÉ</text>
+            <line x1="192" y1="64" x2="308" y2="64" class="t"/>
+            <rect class="s" x="192" y="72" width="11" height="11"/><use class="s pop" style="--d:.6s" href="#i-tick" x="191" y="71" width="13" height="13"/><text class="m" x="212" y="81" data-en="columns">colonnes</text>
+            <rect class="s" x="192" y="92" width="11" height="11"/><use class="s pop" style="--d:.9s" href="#i-tick" x="191" y="91" width="13" height="13"/><text class="m" x="212" y="101" data-en="duplicates">doublons</text>
+            <rect class="s" x="192" y="112" width="11" height="11"/><use class="s pop" style="--d:1.2s" href="#i-tick" x="191" y="111" width="13" height="13"/><text class="m" x="212" y="121" data-en="row preview">aperçu ligne à ligne</text>
+            <!-- file d'envoi -->
+            <path class="t d ar" d="M84 230H184"/>
+            <text class="h" x="190" y="180" data-en="SEND QUEUE">FILE D'ENVOI</text>
+            <rect class="s f pop" style="--d:.4s" x="190" y="188" width="122" height="22" rx="2"/><text class="m pop" style="--d:.4s" x="198" y="203" data-en="#a3f9 · sale">#a3f9 · vente</text>
+            <rect class="s f pop" style="--d:.6s" x="190" y="216" width="122" height="22" rx="2"/><text class="m pop" style="--d:.6s" x="198" y="231" data-en="#7c21 · purchase">#7c21 · achat</text>
+            <rect class="s f pop" style="--d:.8s" x="190" y="244" width="122" height="22" rx="2"/><text class="m pop" style="--d:.8s" x="198" y="259">#e04b · stock</text>
+            <!-- réseau -->
+            <g><text class="m" x="318" y="262" data-en="offline">hors ligne</text><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g>
+            <g><text x="318" y="262" style="font-size:9.5px" data-en="back online ✓">réseau revenu ✓</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g>
+            <path class="t d" d="M312 230C352 230 372 160 400 140"/>
+            <circle r="4" class="a s" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.5;.85;1" calcMode="linear" path="M312 230C352 230 372 160 400 140"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.49;.5;.85;.86" dur="6s" repeatCount="indefinite"/></circle>
+            <!-- base -->
+            <path class="s draw ar" pathLength="1" style="--d:.4s" d="M320 88H376"/>
+            <path class="s f" d="M380 70V130A40 10 0 0 0 460 130V70"/><ellipse class="s f" cx="420" cy="70" rx="40" ry="10"/><path class="s" d="M380 100A40 10 0 0 0 460 100"/>
+            <text class="h" x="436" y="160" text-anchor="middle" data-en="COMMON BASE">BASE COMMUNE</text>
+            <text class="m" x="436" y="174" text-anchor="middle" data-en="Firebase · rights">Firebase · droits</text>
+            <!-- membres -->
+            <path class="s draw" pathLength="1" style="--d:.8s" d="M440 180C440 196 452 200 466 206"/>
+            <g class="s">
+              <circle class="mem" style="--i:0" cx="474" cy="206" r="5"/><circle class="mem" style="--i:1" cx="490" cy="206" r="5"/><circle class="mem" style="--i:2" cx="506" cy="206" r="5"/><circle class="mem" style="--i:3" cx="522" cy="206" r="5"/><circle class="mem" style="--i:4" cx="538" cy="206" r="5"/>
+              <circle class="mem" style="--i:5" cx="474" cy="222" r="5"/><circle class="mem" style="--i:6" cx="490" cy="222" r="5"/><circle class="mem" style="--i:7" cx="506" cy="222" r="5"/><circle class="mem" style="--i:8" cx="522" cy="222" r="5"/><circle class="mem" style="--i:9" cx="538" cy="222" r="5"/>
+              <circle class="mem" style="--i:10" cx="474" cy="238" r="5"/><circle class="mem" style="--i:11" cx="490" cy="238" r="5"/><circle class="mem" style="--i:12" cx="506" cy="238" r="5"/><circle class="mem" style="--i:13" cx="522" cy="238" r="5"/><circle class="mem" style="--i:14" cx="538" cy="238" r="5"/>
+              <circle class="mem" style="--i:15" cx="474" cy="254" r="5"/><circle class="mem" style="--i:16" cx="490" cy="254" r="5"/><circle class="mem" style="--i:17" cx="506" cy="254" r="5"/><circle class="mem" style="--i:18" cx="522" cy="254" r="5"/><circle class="mem" style="--i:19" cx="538" cy="254" r="5"/>
+            </g>
+            <text class="h" x="468" y="282" data-en="≈ 20 MEMBERS">≈ 20 MEMBRES</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ===== COLAS ===== -->
+      <div class="org"><b>Colas Digital Solutions</b><span data-en="Data Analyst internship · Mar. – Sep. 2026">Stage Data Analyst · mars – sept. 2026</span></div>
+
+      <article class="mission" id="m-b">
+        <div>
+          <div class="m-head"><span class="idx">B</span><span class="label" data-en="Governance · audit">Gouvernance · audit</span></div>
+          <h3 data-en="Power BI governance and audit prototype">Gouvernance Power BI et prototype d'audit</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Make BI product reviews consistent, explainable and traceable.">Rendre les revues des produits BI cohérentes, explicables et traçables.</span></p>
+          <ol class="did">
+            <li data-en="Formalized a 59-rule best-practice framework, separating automatable checks from those needing judgment.">Référentiel de 59 règles de bonnes pratiques, en séparant les contrôles automatisables de ceux qui demandent du jugement.</li>
+            <li data-en="Python / PowerShell prototype reading PBIP / TMDL metadata: field properties, aggregations, relationships.">Prototype Python / PowerShell qui lit les métadonnées PBIP / TMDL : propriétés des champs, agrégations, relations.</li>
+            <li data-en="OK / KO / NA outcomes, each with its technical evidence, to point at the fixes to make.">Statuts OK / KO / NA, chacun avec sa preuve technique, pour pointer les corrections à faire.</li>
+          </ol>
+          <p class="stack">Power BI · Python · PowerShell · PBIP / TMDL</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. B</span><span data-en="Metadata / rules / status">Métadonnées / règles / statut</span></div>
+          <svg viewBox="0 0 560 300" role="img">
+            <title data-en="Report metadata pass through a 59-rule framework; each rule returns OK, KO or NA with technical evidence.">Les métadonnées d'un rapport passent dans un référentiel de 59 règles ; chaque règle renvoie OK, KO ou NA avec une preuve technique.</title>
+            <rect class="s f" x="36" y="70" width="80" height="100" rx="2"/>
+            <rect class="s f" x="30" y="64" width="80" height="100" rx="2"/>
+            <rect class="s f" x="24" y="58" width="80" height="100" rx="2"/>
+            <text class="h" x="34" y="78">PBIP</text>
+            <path class="t" d="M34 92H92M34 104H86M34 116H92M34 128H80"/>
+            <text class="m" x="34" y="148">.tmdl</text>
+            <text class="h" x="24" y="194" data-en="METADATA">MÉTADONNÉES</text>
+            <text class="m" x="24" y="208" data-en="fields · aggregations">champs · agrégations</text>
+            <text class="m" x="24" y="221" data-en="relationships">relations</text>
+            <path class="s draw ar" pathLength="1" d="M118 116H160"/>
+            <rect class="s f" x="164" y="26" width="200" height="250" rx="3"/>
+            <text class="h" x="176" y="46" data-en="FRAMEWORK · 59 RULES">RÉFÉRENTIEL · 59 RÈGLES</text>
+            <line x1="176" y1="56" x2="352" y2="56" class="t"/>
+            <!-- lignes de règles -->
+            <g>
+              <rect class="s" x="176" y="66" width="11" height="11"/><path class="t" d="M196 72H272"/><text class="m" x="284" y="75">AUTO</text>
+              <g class="pop" style="--d:.5s"><rect x="326" y="65" width="28" height="14" rx="7" class="ok s"/><text class="on-ok" x="340" y="75" text-anchor="middle">OK</text></g>
+              <rect class="s" x="176" y="94" width="11" height="11"/><path class="t" d="M196 100H262"/><text class="m" x="284" y="103">AUTO</text>
+              <g class="pop" style="--d:.75s"><rect x="326" y="93" width="28" height="14" rx="7" class="ok s"/><text class="on-ok" x="340" y="103" text-anchor="middle">OK</text></g>
+              <rect class="s" x="176" y="122" width="11" height="11"/><path class="t" d="M196 128H276"/><text class="m" x="284" y="131">AUTO</text>
+              <g class="pop" style="--d:1s"><rect x="326" y="121" width="28" height="14" rx="7" class="k"/><text class="on-k" x="340" y="131" text-anchor="middle">KO</text></g>
+              <rect class="s" x="176" y="150" width="11" height="11"/><path class="t" d="M196 156H258"/><text class="m" x="284" y="159">AUTO</text>
+              <g class="pop" style="--d:1.25s"><rect x="326" y="149" width="28" height="14" rx="7" class="ok s"/><text class="on-ok" x="340" y="159" text-anchor="middle">OK</text></g>
+              <rect class="s" x="176" y="178" width="11" height="11"/><path class="t" d="M196 184H270"/><text class="m" x="284" y="187">AUTO</text>
+              <g class="pop" style="--d:1.5s"><rect x="326" y="177" width="28" height="14" rx="7" class="s f"/><text x="340" y="187" text-anchor="middle" style="font-size:8.5px">NA</text></g>
+              <rect class="s" x="176" y="206" width="11" height="11"/><path class="t" d="M196 212H254"/><text class="m" x="276" y="215" data-en="REVIEW">REVUE</text>
+              <g class="pop" style="--d:1.75s"><rect x="326" y="205" width="28" height="14" rx="7" class="ok s"/><text class="on-ok" x="340" y="215" text-anchor="middle">OK</text></g>
+              <rect class="s" x="176" y="234" width="11" height="11"/><path class="t" d="M196 240H266"/><text class="m" x="276" y="243" data-en="REVIEW">REVUE</text>
+              <g class="pop" style="--d:2s"><rect x="326" y="233" width="28" height="14" rx="7" class="k"/><text class="on-k" x="340" y="243" text-anchor="middle">KO</text></g>
+              <text class="m" x="176" y="266" data-en="+ 52 more">+ 52 autres</text>
+            </g>
+            <line x1="168" x2="360" stroke="var(--accent)" stroke-width="3" opacity=".9"><animate attributeName="y1" values="62;250;62" dur="5s" repeatCount="indefinite"/><animate attributeName="y2" values="62;250;62" dur="5s" repeatCount="indefinite"/></line>
+            <!-- sorties -->
+            <path class="s draw ar" pathLength="1" style="--d:.8s" d="M366 150H392"/>
+            <text class="h" x="400" y="46" data-en="EVIDENCE">PREUVES</text>
+            <rect class="s f" x="400" y="58" width="62" height="74" rx="2"/>
+            <path class="t" d="M410 74H452M410 86H446M410 98H452M410 110H440"/>
+            <circle cx="458" cy="124" r="13" class="s f"/><path class="s" d="M467 133L478 144"/>
+            <path class="t" d="M452 122h12" />
+            <text class="m" x="400" y="162" data-en="one piece of evidence per rule">une preuve par règle</text>
+            <g class="s">
+              <circle class="ok pop" style="--d:1.2s" cx="420" cy="250" r="4.5"/><circle class="ok pop" style="--d:1.3s" cx="420" cy="238" r="4.5"/><circle class="ok pop" style="--d:1.4s" cx="420" cy="226" r="4.5"/><circle class="ok pop" style="--d:1.5s" cx="420" cy="214" r="4.5"/><circle class="ok pop" style="--d:1.6s" cx="420" cy="202" r="4.5"/>
+              <circle class="k pop" style="--d:1.7s" cx="468" cy="250" r="4.5"/><circle class="k pop" style="--d:1.8s" cx="468" cy="238" r="4.5"/>
+              <circle class="f pop" style="--d:1.9s" cx="516" cy="250" r="4.5"/>
+            </g>
+            <line x1="404" y1="260" x2="532" y2="260" class="t"/>
+            <text x="420" y="276" text-anchor="middle">OK</text><text x="468" y="276" text-anchor="middle">KO</text><text x="516" y="276" text-anchor="middle">NA</text>
+          </svg>
+        </figure>
+      </article>
+
+      <article class="mission" id="m-c">
+        <div>
+          <div class="m-head"><span class="idx">C</span><span class="label" data-en="CI/CD monitoring">Monitoring CI/CD</span></div>
+          <h3 data-en="Tracking BI teams' Pull Requests">Suivi des Pull Requests des équipes BI</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Spot at a glance the changes waiting in each environment, and how long they've been waiting.">Repérer d'un coup d'œil les évolutions en attente dans chaque environnement, et depuis combien de temps.</span></p>
+          <ol class="did">
+            <li data-en="Paginated extraction from the Azure DevOps API, directly in Power Query.">Extraction paginée de l'API Azure DevOps, directement dans Power Query.</li>
+            <li data-en="48-hour, week and older windows driven by a disconnected period table and DAX measures.">Fenêtres « 48 h », « semaine » et « au-delà » pilotées par une table de période déconnectée et des mesures DAX.</li>
+            <li data-en="Process overview plus a drill-through page to open any single Pull Request; refresh performance diagnosed in Power BI Service.">Vue d'ensemble et page de détail en drill-through pour ouvrir une Pull Request ; diagnostic des rafraîchissements dans Power BI Service.</li>
+          </ol>
+          <p class="stack">Power BI · DAX · Power Query M · Azure DevOps</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. C</span><span data-en="API / report / age of PRs">API / rapport / âge des PR</span></div>
+          <svg viewBox="0 0 560 290" role="img">
+            <title data-en="Azure DevOps API pages are read by Power Query, then each Pull Request is placed on a timeline split into older, week and 48-hour windows.">Les pages de l'API Azure DevOps sont lues par Power Query, puis chaque Pull Request est placée sur une frise découpée en fenêtres au-delà, semaine et 48 h.</title>
+            <rect class="s f" x="20" y="24" width="118" height="56" rx="3"/>
+            <text class="h" x="32" y="47">AZURE DEVOPS</text><text class="m" x="32" y="64">API REST</text>
+            <path class="s draw ar" pathLength="1" d="M140 52H160"/>
+            <g class="pop" style="--d:.3s"><rect class="s f" x="164" y="30" width="30" height="40" rx="2"/><text class="m" x="179" y="54" text-anchor="middle">p1</text></g>
+            <g class="pop" style="--d:.5s"><rect class="s f" x="202" y="30" width="30" height="40" rx="2"/><text class="m" x="217" y="54" text-anchor="middle">p2</text></g>
+            <g class="pop" style="--d:.7s"><rect class="s f" x="240" y="30" width="30" height="40" rx="2"/><text class="m" x="255" y="54" text-anchor="middle">p3</text></g>
+            <text class="m" x="164" y="88" data-en="pagination">pagination</text>
+            <path class="s draw ar" pathLength="1" style="--d:.8s" d="M272 52H296"/>
+            <rect class="s f" x="300" y="24" width="112" height="56" rx="3"/>
+            <text class="h" x="312" y="47">POWER QUERY</text><text class="m" x="312" y="64">M · DAX</text>
+            <path class="s draw ar" pathLength="1" style="--d:1s" d="M414 52H436"/>
+            <rect class="s f" x="440" y="24" width="100" height="56" rx="3"/>
+            <g class="growy" style="--d:1.2s"><rect x="452" y="54" width="8" height="16" class="k"/><rect x="465" y="44" width="8" height="26" class="k"/><rect x="478" y="50" width="8" height="20" class="k"/><rect x="491" y="36" width="8" height="34" class="a s"/></g>
+            <text class="m" x="506" y="66" data-en="report">rapport</text>
+            <!-- fenêtres -->
+            <rect x="410" y="130" width="120" height="120" class="a pop" style="--d:.4s" opacity=".45"/>
+            <path class="t" d="M30 128V120H248M252 120H406V128M252 128V120M414 120H530V128M414 128V120"/>
+            <text x="139" y="112" text-anchor="middle" data-en="OLDER">AU-DELÀ</text>
+            <text x="329" y="112" text-anchor="middle" data-en="WEEK">SEMAINE</text>
+            <text x="470" y="112" text-anchor="middle">48 H</text>
+            <!-- PR -->
+            <g>
+              <path class="t draw" pathLength="1" style="--d:.2s" d="M48 250V200M70 250V180M96 250V212M130 250V172M160 250V196M188 250V166M230 250V206M268 250V186M300 250V174M336 250V200M372 250V184M424 250V204M458 250V194M500 250V214"/>
+              <g class="s f">
+                <circle class="pop" style="--d:.6s" cx="48" cy="200" r="4"/><circle class="pop" style="--d:.65s" cx="70" cy="180" r="4"/><circle class="pop" style="--d:.7s" cx="96" cy="212" r="4"/><circle class="pop" style="--d:.75s" cx="130" cy="172" r="4"/><circle class="pop" style="--d:.8s" cx="160" cy="196" r="4"/><circle class="pop" style="--d:.85s" cx="188" cy="166" r="4"/><circle class="pop" style="--d:.9s" cx="230" cy="206" r="4"/><circle class="pop" style="--d:.95s" cx="268" cy="186" r="4"/><circle class="pop" style="--d:1s" cx="300" cy="174" r="4"/><circle class="pop" style="--d:1.05s" cx="336" cy="200" r="4"/><circle class="pop" style="--d:1.1s" cx="372" cy="184" r="4"/>
+              </g>
+              <g class="k"><circle class="pop" style="--d:1.2s" cx="424" cy="204" r="4.5"/><circle class="pop" style="--d:1.25s" cx="458" cy="194" r="4.5"/><circle class="pop" style="--d:1.3s" cx="500" cy="214" r="4.5"/></g>
+              <circle cx="458" cy="194" r="11" class="t d pop" style="--d:1.6s"/>
+              <path class="t pop" style="--d:1.6s" d="M450 186L436 156"/>
+              <text class="m pop" style="--d:1.6s" x="402" y="150">drill-through</text>
+            </g>
+            <line x1="30" y1="250" x2="530" y2="250" class="s"/>
+            <circle r="5" class="a s"><animateMotion dur="9s" repeatCount="indefinite" path="M528 250H32"/></circle>
+            <text class="m" x="30" y="276" data-en="○ processed · ● waiting · each PR ages from right to left">○ traitée · ● en attente · chaque PR vieillit de droite à gauche</text>
+          </svg>
+        </figure>
+      </article>
+
+      <article class="mission" id="m-d">
+        <div>
+          <div class="m-head"><span class="idx">D</span><span class="label" data-en="Semantic model">Modèle sémantique</span></div>
+          <h3 data-en="Adding a carbon reference to a shared model">Ajout d'un référentiel carbone à un modèle partagé</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Let a subsidiary analyse emission factors and categories on its own, without breaking the existing model.">Permettre à une filiale d'analyser facteurs d'émission et catégories en libre-service, sans casser le modèle existant.</span></p>
+          <ol class="did">
+            <li data-en="New dimension and one-to-many relationship, with checks on key uniqueness and orphan keys.">Nouvelle dimension et relation un-à-plusieurs, avec contrôle de l'unicité des clés et des clés orphelines.</li>
+            <li data-en="Ready for self-service: business names, organised fields, hidden technical keys, field descriptions, FR / EN labels.">Prêt pour le libre-service : noms métier, champs rangés, clés techniques masquées, descriptions, libellés FR / EN.</li>
+            <li data-en="Access rights and row-level security (RLS) checked before publishing.">Droits d'accès et sécurité au niveau des lignes (RLS) vérifiés avant publication.</li>
+          </ol>
+          <p class="stack">Power BI · Power Query M · Databricks · RLS</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. D</span><span data-en="Star schema + new dimension">Modèle en étoile + nouvelle dimension</span></div>
+          <svg viewBox="0 0 560 300" role="img">
+            <title data-en="A star schema around a fact table; a new carbon reference dimension joins it through a one-to-many relationship, after key checks.">Un modèle en étoile autour d'une table de faits ; une nouvelle dimension référentiel carbone s'y rattache par une relation un-à-plusieurs, après contrôle des clés.</title>
+            <path class="t" d="M170 62L232 128M170 238L232 172M400 62L338 128"/>
+            <rect class="t f" x="60" y="36" width="110" height="50" rx="3"/><text class="h" x="74" y="58">DATE</text><text class="m" x="74" y="74" data-en="existing">existante</text>
+            <rect class="t f" x="60" y="214" width="110" height="50" rx="3"/><text class="h" x="74" y="236">SITE</text><text class="m" x="74" y="252" data-en="existing">existante</text>
+            <rect class="t f" x="400" y="36" width="120" height="50" rx="3"/><text class="h" x="414" y="58" data-en="ACTIVITY">ACTIVITÉ</text><text class="m" x="414" y="74" data-en="existing">existante</text>
+            <rect class="s f" x="230" y="116" width="110" height="68" rx="3"/>
+            <text class="h" x="242" y="132" data-en="FACTS">FAITS</text><line x1="230" y1="140" x2="340" y2="140" class="s"/>
+            <path class="t" d="M242 154H320M242 166H306M242 176H314"/>
+            <use href="#i-lock" x="318" y="120" width="16" height="16" class="s"/>
+            <text class="m" x="346" y="132">RLS</text>
+            <!-- nouvelle dimension -->
+            <path class="s draw" pathLength="1" style="--d:.9s" d="M340 172C368 178 372 212 394 226"/>
+            <text class="pop" style="--d:1.6s" x="346" y="168">*</text><text class="pop" style="--d:1.6s" x="380" y="214">1</text>
+            <g class="slide" style="--d:.3s">
+              <rect class="a s" x="396" y="204" width="146" height="66" rx="3"/>
+              <text class="oa" x="408" y="224" style="font-family:var(--display);font-size:12px;font-weight:600" data-en="CARBON">RÉFÉRENTIEL</text>
+              <text class="oa" x="408" y="239" style="font-family:var(--display);font-size:12px;font-weight:600" data-en="REFERENCE">CARBONE</text>
+              <text class="oa" x="408" y="258" style="font-size:9.5px" data-en="factors · categories">facteurs · catégories</text>
+            </g>
+            <!-- contrôles -->
+            <g>
+              <rect class="s" x="200" y="206" width="10" height="10"/><use class="s pop" style="--d:1.2s" href="#i-tick" x="199" y="205" width="12" height="12"/><text class="m" x="218" y="215" data-en="unique key">clé unique</text>
+              <rect class="s" x="200" y="224" width="10" height="10"/><use class="s pop" style="--d:1.4s" href="#i-tick" x="199" y="223" width="12" height="12"/><text class="m" x="218" y="233" data-en="0 orphan keys">0 clé orpheline</text>
+              <rect class="s" x="200" y="242" width="10" height="10"/><use class="s pop" style="--d:1.6s" href="#i-tick" x="199" y="241" width="12" height="12"/><text class="m" x="218" y="251" data-en="FR / EN labels">libellés FR / EN</text>
+              <rect class="s" x="200" y="260" width="10" height="10"/><use class="s pop" style="--d:1.8s" href="#i-tick" x="199" y="259" width="12" height="12"/><text class="m" x="218" y="269" data-en="described fields">champs décrits</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <article class="mission" id="m-e">
+        <div>
+          <div class="m-head"><span class="idx">E</span><span class="label" data-en="Migration">Migration</span></div>
+          <h3 data-en="Moving a report after a data lake redesign">Migration d'un rapport après refonte du datalake</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Plug an existing report into the new carbon reference without users noticing any difference in their numbers.">Rebrancher un rapport existant sur le nouveau référentiel carbone, sans que les utilisateurs voient la moindre différence dans leurs chiffres.</span></p>
+          <ol class="did">
+            <li data-en="Native Databricks queries with query folding via Value.NativeQuery, so the source does the heavy lifting.">Requêtes natives vers Databricks avec query folding via Value.NativeQuery, pour faire travailler la source.</li>
+            <li data-en="Connection parameters centralised to switch environments without hardcoding.">Paramètres de connexion centralisés pour changer d'environnement sans rien coder en dur.</li>
+            <li data-en="Relationships reworked, leftover dependencies hunted down, then regression checks before and after.">Relations reprises, dépendances résiduelles traquées, puis tests de non-régression avant / après.</li>
+          </ol>
+          <p class="stack">Power BI · Power Query M · Databricks · SQL</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. E</span><span data-en="Old / new, same results">Ancien / nouveau, mêmes résultats</span></div>
+          <svg viewBox="0 0 560 310" role="img">
+            <title data-en="The report leaves the old data lake tables for the new reference tables; before and after results are identical.">Le rapport quitte les tables de l'ancien datalake pour celles du nouveau référentiel ; les résultats avant et après sont identiques.</title>
+            <text class="m" x="30" y="40" data-en="OLD DATA LAKE">ANCIEN DATALAKE</text>
+            <g class="fade" style="--d:.2s">
+              <rect class="t d" x="30" y="54" width="120" height="40" rx="2"/><text class="m" x="42" y="78">carbone_v1</text>
+              <rect class="t d" x="30" y="110" width="120" height="40" rx="2"/><text class="m" x="42" y="134">ref_cat_old</text>
+              <rect class="t d" x="30" y="166" width="120" height="40" rx="2"/><text class="m" x="42" y="190">map_legacy</text>
+              <path class="t d" d="M226 112L152 74M226 130L152 130M226 148L152 186"/>
+            </g>
+            <rect class="s f" x="226" y="92" width="110" height="78" rx="3"/>
+            <g class="growy"><rect x="242" y="134" width="12" height="22" class="k"/><rect x="260" y="118" width="12" height="38" class="k"/><rect x="278" y="126" width="12" height="30" class="k"/><rect x="296" y="110" width="12" height="46" class="a s"/></g>
+            <line x1="238" y1="156" x2="322" y2="156" class="s"/>
+            <text class="h" x="281" y="190" text-anchor="middle" data-en="REPORT">RAPPORT</text>
+            <text class="m" x="281" y="204" text-anchor="middle" data-en="filters · translations kept">filtres · traductions conservés</text>
+            <text class="h" x="400" y="40" data-en="NEW REFERENCE">NOUVEAU RÉFÉRENTIEL</text>
+            <rect class="s f" x="400" y="54" width="130" height="40" rx="2"/><text x="412" y="78">dim_facteur</text>
+            <rect class="s f" x="400" y="110" width="130" height="40" rx="2"/><text x="412" y="134">dim_categorie</text>
+            <rect class="s f" x="400" y="166" width="130" height="40" rx="2"/><text x="412" y="190">fact_emission</text>
+            <path class="s draw" pathLength="1" style="--d:.9s" d="M336 112L398 74"/>
+            <path class="s draw" pathLength="1" style="--d:1.1s" d="M336 130L398 130"/>
+            <path class="s draw" pathLength="1" style="--d:1.3s" d="M336 148L398 186"/>
+            <text class="m" x="400" y="224">Value.NativeQuery</text><text class="m" x="400" y="237" data-en="query folding · Databricks">query folding · Databricks</text>
+            <!-- non-régression -->
+            <line x1="20" y1="240" x2="540" y2="240" class="t d"/>
+            <text class="h" x="30" y="268" data-en="REGRESSION">NON-RÉGRESSION</text>
+            <text class="m" x="30" y="283" data-en="before / after">avant / après</text>
+            <g class="growy" style="--d:1.4s"><rect x="170" y="272" width="10" height="18" class="g"/><rect x="184" y="260" width="10" height="30" class="g"/><rect x="198" y="266" width="10" height="24" class="g"/><rect x="212" y="256" width="10" height="34" class="g"/></g>
+            <g class="growy" style="--d:1.7s"><rect x="250" y="272" width="10" height="18" class="k"/><rect x="264" y="260" width="10" height="30" class="k"/><rect x="278" y="266" width="10" height="24" class="k"/><rect x="292" y="256" width="10" height="34" class="k"/></g>
+            <line x1="164" y1="290" x2="308" y2="290" class="s"/>
+            <text class="m" x="196" y="304" text-anchor="middle" data-en="before">avant</text><text class="m" x="276" y="304" text-anchor="middle" data-en="after">après</text>
+            <g class="pop" style="--d:2.2s"><rect x="340" y="262" width="64" height="24" class="a s"/><text class="oa" x="372" y="278" text-anchor="middle" style="font-size:11px">Δ = 0</text></g>
+          </svg>
+        </figure>
+      </article>
+
+      <article class="mission" id="m-f">
+        <div>
+          <div class="m-head"><span class="idx">F</span><span class="label" data-en="Data engineering">Data engineering</span></div>
+          <h3 data-en="Data ingestion and transformation on Azure">Ingestion et transformation de données sur Azure</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Bring raw data up to analysis-ready layers, with checks at every step.">Faire monter des données brutes jusqu'aux couches prêtes pour l'analyse, avec des contrôles à chaque étape.</span></p>
+          <ol class="did">
+            <li data-en="Azure Data Factory flows to orchestrate ingestion.">Flux Azure Data Factory pour orchestrer l'ingestion.</li>
+            <li data-en="Databricks transformations in PySpark / Scala to clean the data and build the lakehouse layers.">Transformations Databricks en PySpark / Scala pour nettoyer les données et construire les couches du lakehouse.</li>
+            <li data-en="Consistency and completeness checks, documented; changes tracked in Azure DevOps.">Contrôles de cohérence et de complétude documentés ; évolutions suivies dans Azure DevOps.</li>
+          </ol>
+          <p class="stack">Azure Data Factory · Databricks · PySpark / Scala · Delta Lake</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. F</span><span data-en="Sources / ADF / lakehouse">Sources / ADF / lakehouse</span></div>
+          <svg viewBox="0 0 560 300" role="img">
+            <title data-en="ERP, CSV and API sources are orchestrated by Azure Data Factory into Bronze, Silver and Gold tables; a timeline shows the pipeline steps.">Les sources ERP, CSV et API sont orchestrées par Azure Data Factory vers les tables Bronze, Silver et Gold ; une frise montre les étapes du pipeline.</title>
+            <rect class="s f" x="20" y="36" width="92" height="38" rx="3"/><use href="#i-db" x="28" y="44" width="22" height="22" class="s"/><text class="h" x="56" y="60">ERP</text>
+            <rect class="s f" x="20" y="94" width="92" height="38" rx="3"/><use href="#i-file" x="28" y="102" width="22" height="22" class="s"/><text class="h" x="56" y="118">CSV</text>
+            <rect class="s f" x="20" y="152" width="92" height="38" rx="3"/><use href="#i-api" x="28" y="160" width="22" height="22" class="s"/><text class="h" x="56" y="176">API</text>
+            <path class="s draw" pathLength="1" d="M112 55C140 55 136 113 160 113"/>
+            <path class="s draw" pathLength="1" d="M112 113H160"/>
+            <path class="s draw" pathLength="1" d="M112 171C140 171 136 113 160 113"/>
+            <circle r="3.5" class="a s"><animateMotion dur="2.4s" repeatCount="indefinite" path="M112 55C140 55 136 113 160 113"/></circle>
+            <circle r="3.5" class="a s"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M112 171C140 171 136 113 160 113"/></circle>
+            <rect class="s f" x="160" y="84" width="96" height="58" rx="3"/>
+            <text class="h" x="172" y="108">ADF</text><text class="m" x="172" y="126">orchestration</text>
+            <!-- cylindres -->
+            <path class="s draw ar" pathLength="1" style="--d:.5s" d="M258 113H282"/>
+            <path class="s f" d="M288 80V146A30 8 0 0 0 348 146V80"/><ellipse class="s f" cx="318" cy="80" rx="30" ry="8"/>
+            <rect x="292" y="98" width="52" height="40" class="br growy" style="--d:.7s"/><rect x="292" y="98" width="52" height="40" fill="url(#p-dots)" class="growy" style="--d:.7s"/>
+            <text class="h" x="318" y="176" text-anchor="middle">BRONZE</text>
+            <path class="s draw ar" pathLength="1" style="--d:1s" d="M350 113H368"/>
+            <path class="s f" d="M372 80V146A30 8 0 0 0 432 146V80"/><ellipse class="s f" cx="402" cy="80" rx="30" ry="8"/>
+            <rect x="376" y="98" width="52" height="40" fill="url(#p-hatch)" class="growy" style="--d:1.2s"/>
+            <text class="h" x="402" y="176" text-anchor="middle">SILVER</text>
+            <path class="s draw ar" pathLength="1" style="--d:1.5s" d="M434 113H452"/>
+            <path class="au s" d="M456 80V146A30 8 0 0 0 516 146V80"/><ellipse class="au s" cx="486" cy="80" rx="30" ry="8"/>
+            <rect x="460" y="98" width="52" height="40" fill="url(#p-grid)" class="growy" style="--d:1.7s"/>
+            <text class="h" x="486" y="176" text-anchor="middle">GOLD</text>
+            <g class="pop" style="--d:1.3s"><circle cx="359" cy="96" r="7" class="ok s"/><use href="#i-tick" x="353" y="90" width="12" height="12" class="s tk"/></g>
+            <g class="pop" style="--d:1.8s"><circle cx="443" cy="96" r="7" class="ok s"/><use href="#i-tick" x="437" y="90" width="12" height="12" class="s tk"/></g>
+            <!-- frise du pipeline -->
+            <line x1="20" y1="200" x2="540" y2="200" class="t d"/>
+            <text class="m" x="20" y="220">PIPELINE</text>
+            <text class="m" x="20" y="240" data-en="copy">copie</text><rect class="k grow" style="--d:.4s" x="150" y="232" width="100" height="9"/>
+            <text class="m" x="20" y="256" data-en="PySpark cleaning">nettoyage PySpark</text><rect class="k grow" style="--d:.9s" x="230" y="248" width="140" height="9"/>
+            <text class="m" x="20" y="272" data-en="checks">contrôles</text><rect class="k grow" style="--d:1.4s" x="350" y="264" width="90" height="9"/>
+            <text class="m" x="20" y="288" data-en="gold layer">couche gold</text><rect class="a s grow" style="--d:1.9s" x="420" y="280" width="110" height="9"/>
+            <line y1="226" y2="294" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"><animate attributeName="x1" values="150;530;150" dur="7s" repeatCount="indefinite"/><animate attributeName="x2" values="150;530;150" dur="7s" repeatCount="indefinite"/></line>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ===== DRNIKO ===== -->
+      <div class="org"><b>DrNIKO / TECHNIKO</b><span data-en="Data Consultant internship · Nov. 2025 – Feb. 2026">Stage Consultant Data · nov. 2025 – févr. 2026</span></div>
+      <article class="mission" id="m-g">
+        <div>
+          <div class="m-head"><span class="idx">G</span><span class="label" data-en="Consulting · benchmark">Conseil · benchmark</span></div>
+          <h3 data-en="Choosing a medical AI solution on clear criteria">Choisir une solution d'IA médicale sur des critères clairs</h3>
+          <p class="goal"><b data-en="Goal">Le but</b><span data-en="Help clients compare medical AI solutions on explicit criteria, rather than on gut feeling.">Aider des clients à comparer des solutions d'IA médicale sur des critères explicites plutôt qu'à l'intuition.</span></p>
+          <ol class="did">
+            <li data-en="Client needs analysis, problem framing and definition of evaluation criteria.">Analyse des besoins clients, cadrage de la problématique et définition des critères d'évaluation.</li>
+            <li data-en="Benchmarks and scoring grids; operational and strategic recommendations.">Benchmarks et grilles de notation ; recommandations opérationnelles et stratégiques.</li>
+            <li data-en="Summary decks presented to technical and non-technical audiences.">Supports de synthèse restitués à des interlocuteurs techniques et non techniques.</li>
+          </ol>
+          <p class="stack" data-en="Framing · benchmark · scoring grid · storytelling">Cadrage · benchmark · grille de notation · restitution</p>
+        </div>
+        <figure class="fig" data-fig>
+          <div class="fig-top"><span>Fig. G</span><span data-en="Scoring grid">Grille de notation</span></div>
+          <svg viewBox="0 0 560 290" role="img">
+            <title data-en="Scoring grid: five solutions rated on five criteria, dot size proportional to the score; one solution comes out recommended.">Grille de notation : cinq solutions notées sur cinq critères, la taille des points suit la note ; une solution ressort recommandée.</title>
+            <rect x="22" y="104" width="520" height="24" class="a pop" style="--d:2s" opacity=".5"/>
+            <g>
+              <text class="m" transform="rotate(-30 170 52)" x="170" y="52" data-en="ACCURACY">PRÉCISION</text>
+              <text class="m" transform="rotate(-30 218 52)" x="218" y="52" data-en="INTEGRATION">INTÉGRATION</text>
+              <text class="m" transform="rotate(-30 266 52)" x="266" y="52" data-en="COST">COÛT</text>
+              <text class="m" transform="rotate(-30 314 52)" x="314" y="52" data-en="COMPLIANCE">CONFORMITÉ</text>
+              <text class="m" transform="rotate(-30 362 52)" x="362" y="52">SUPPORT</text>
+              <text class="h" x="420" y="52">SCORE</text>
+            </g>
+            <line x1="22" y1="62" x2="542" y2="62" class="s"/>
+            <g>
+              <text class="h" x="30" y="84">SOLUTION A</text><text class="h" x="30" y="120">SOLUTION B</text><text class="h" x="30" y="156">SOLUTION C</text><text class="h" x="30" y="192">SOLUTION D</text><text class="h" x="30" y="228">SOLUTION E</text>
+              <path class="t" d="M22 98H542M22 134H542M22 170H542M22 206H542M22 242H542"/>
+            </g>
+            <g class="k">
+              <circle class="pop" style="--d:.2s" cx="174" cy="80" r="6"/><circle class="pop" style="--d:.2s" cx="174" cy="116" r="8"/><circle class="pop" style="--d:.2s" cx="174" cy="152" r="5"/><circle class="pop" style="--d:.2s" cx="174" cy="188" r="7"/><circle class="pop" style="--d:.2s" cx="174" cy="224" r="4"/>
+              <circle class="pop" style="--d:.45s" cx="222" cy="80" r="4"/><circle class="pop" style="--d:.45s" cx="222" cy="116" r="7"/><circle class="pop" style="--d:.45s" cx="222" cy="152" r="8"/><circle class="pop" style="--d:.45s" cx="222" cy="188" r="3"/><circle class="pop" style="--d:.45s" cx="222" cy="224" r="5"/>
+              <circle class="pop" style="--d:.7s" cx="270" cy="80" r="7"/><circle class="pop" style="--d:.7s" cx="270" cy="116" r="6"/><circle class="pop" style="--d:.7s" cx="270" cy="152" r="4"/><circle class="pop" style="--d:.7s" cx="270" cy="188" r="8"/><circle class="pop" style="--d:.7s" cx="270" cy="224" r="5"/>
+              <circle class="pop" style="--d:.95s" cx="318" cy="80" r="5"/><circle class="pop" style="--d:.95s" cx="318" cy="116" r="8"/><circle class="pop" style="--d:.95s" cx="318" cy="152" r="6"/><circle class="pop" style="--d:.95s" cx="318" cy="188" r="4"/><circle class="pop" style="--d:.95s" cx="318" cy="224" r="7"/>
+              <circle class="pop" style="--d:1.2s" cx="366" cy="80" r="3"/><circle class="pop" style="--d:1.2s" cx="366" cy="116" r="7"/><circle class="pop" style="--d:1.2s" cx="366" cy="152" r="6"/><circle class="pop" style="--d:1.2s" cx="366" cy="188" r="5"/><circle class="pop" style="--d:1.2s" cx="366" cy="224" r="4"/>
+            </g>
+            <g>
+              <rect class="g grow" style="--d:1.4s" x="420" y="75" width="71" height="10"/><text class="m" x="497" y="84">62</text>
+              <rect class="k grow" style="--d:1.5s" x="420" y="111" width="99" height="10"/><text x="524" y="120">86</text>
+              <rect class="g grow" style="--d:1.6s" x="420" y="147" width="80" height="10"/><text class="m" x="506" y="156">70</text>
+              <rect class="g grow" style="--d:1.7s" x="420" y="183" width="74" height="10"/><text class="m" x="500" y="192">64</text>
+              <rect class="g grow" style="--d:1.8s" x="420" y="219" width="67" height="10"/><text class="m" x="493" y="228">58</text>
+            </g>
+            <path class="s ar" d="M30 270H52"/><text class="m" x="60" y="274" data-en="recommendation presented to technical and business teams">recommandation restituée aux équipes techniques et métier</text>
+          </svg>
+        </figure>
+      </article>
     </div>
   </section>
 
-  <!-- PROJETS GITHUB -->
+  <!-- 03 PROJETS -->
   <section id="projets">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label" data-en="My pinned GitHub projects">Mes projets GitHub épinglés</span><h2 data-en="Projects that demonstrate my skills">Des projets pour montrer mon savoir-faire</h2></div>
-        <p data-en="A selection of personal and academic projects: the question, the work delivered and the skills put into practice.">Une sélection de mes projets personnels et académiques : problématique, réalisation et compétences mises en pratique.</p>
+        <div><span class="label" data-en="03 — Public projects">03 — Projets publics</span><h2 data-en="Built on my own time">Faits sur mon temps à moi</h2></div>
+        <p data-en="Personal and master's projects, all public on GitHub. The code is there, and the READMEs explain the choices.">Projets personnels et de master, tous publics sur GitHub. Le code est là, les README expliquent les choix.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filtrer les projets GitHub">
-<button type="button" data-f="all" aria-pressed="true" data-en="All">Tous</button>
-<button type="button" data-f="analytics" aria-pressed="false" data-en="Analytics &amp; BI">Analyse &amp; BI</button>
-<button type="button" data-f="engineering" aria-pressed="false" data-en="Streaming">Streaming</button>
-<button type="button" data-f="ml" aria-pressed="false" data-en="AI &amp; NLP">IA &amp; NLP</button>
-<button type="button" data-f="algorithms" aria-pressed="false" data-en="Algorithms">Algorithmique</button>
+      <div class="filters" role="group" aria-label="Filtrer les projets">
+        <button type="button" data-f="all" aria-pressed="true" data-en="All">Tous</button>
+        <button type="button" data-f="analytics" aria-pressed="false" data-en="Analytics &amp; BI">Analyse &amp; BI</button>
+        <button type="button" data-f="engineering" aria-pressed="false">Data engineering</button>
+        <button type="button" data-f="ml" aria-pressed="false" data-en="AI &amp; ML">IA &amp; ML</button>
+        <button type="button" data-f="algorithms" aria-pressed="false" data-en="Algorithms">Algorithmique</button>
+        <button type="button" data-f="apps" aria-pressed="false">Apps</button>
       </div>
       <div class="cards" id="cards">
-        <article class="card" data-cat="analytics"><span class="pill perso" data-en="Analytics · public data">Analyse · données publiques</span><h3 data-en="RoadSafe Chicago · crash analysis">RoadSafe Chicago · accidentologie</h3><p data-en="Understand the frequency and severity of 112,056 crashes recorded in Chicago in 2024.">Comprendre la fréquence et la gravité de 112 056 accidents enregistrés à Chicago en 2024.</p><p class="proof" data-en="&lt;strong&gt;Built:&lt;/strong&gt; API collection, quality checks, temporal and spatial analysis, statistical tests and a Streamlit dashboard."><strong>Réalisation :</strong> Collecte API, contrôles qualité, analyses temporelles et spatiales, tests statistiques et restitution Streamlit.</p><p class="proof" data-en="Skills: data preparation, statistical reasoning, mapping and communicating results.">Compétences : préparation de données, raisonnement statistique, cartographie et restitution des résultats.</p><div class="tags"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">statsmodels</span><span class="chip">Folium</span><span class="chip">Streamlit</span></div><a class="repo" href="https://github.com/filou337/Accident-de-la-route-Chicago" target="_blank" rel="noopener" data-en="Explore the project ↗">Explorer le projet ↗</a></article>
-        <article class="card" data-cat="analytics"><span class="pill perso" data-en="BI · environment">BI · environnement</span><h3 data-en="Tree planting · project monitoring">Arbres plantés · suivi des projets</h3><p data-en="Make tree-planting data understandable and support project monitoring through a Power BI report.">Rendre les données de plantation lisibles et faciliter le suivi des projets dans un rapport Power BI.</p><p class="proof" data-en="&lt;strong&gt;Built:&lt;/strong&gt; An interactive report based on an Excel file, with a summary view and ways to explore tree-planting data."><strong>Réalisation :</strong> Rapport interactif à partir d’un fichier Excel, avec une vue de synthèse et des possibilités d’exploration des plantations.</p><p class="proof" data-en="Skills: structuring data, selecting metrics and designing useful visualizations.">Compétences : structuration de données, choix d’indicateurs et conception de visualisations utiles.</p><div class="tags"><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">KPI</span><span class="chip">DataViz</span></div><a class="repo" href="https://github.com/filou337/Arbres_plantes_dashboard" target="_blank" rel="noopener" data-en="Explore the project ↗">Explorer le projet ↗</a></article>
-        <article class="card" data-cat="ml"><span class="pill perso" data-en="NLP · machine learning">NLP · machine learning</span><h3 data-en="Films · Word2Vec and clustering">Films · Word2Vec et clustering</h3><p data-en="Explore film synopsis themes and examine features associated with box-office revenue.">Explorer les thèmes des synopsis de films et étudier les variables associées aux recettes du box-office.</p><p class="proof" data-en="&lt;strong&gt;Built:&lt;/strong&gt; Text cleaning, skip-gram embeddings, PCA/t-SNE projections, K-Means clustering and supervised revenue models."><strong>Réalisation :</strong> Nettoyage des textes, embeddings skip-gram, projections PCA/t-SNE, clustering K-Means et modèles supervisés sur les recettes.</p><p class="proof" data-en="Skills: text preparation, vector representations, exploration and model interpretation.">Compétences : préparation de texte, représentation vectorielle, exploration et interprétation des modèles.</p><div class="tags"><span class="chip">Python</span><span class="chip">Word2Vec</span><span class="chip">PCA / t-SNE</span><span class="chip">K-Means</span></div><a class="repo" href="https://github.com/filou337/Analyse-Word2Vec-Films" target="_blank" rel="noopener" data-en="Explore the project ↗">Explorer le projet ↗</a></article>
-        <article class="card" data-cat="algorithms"><span class="pill perso" data-en="Learning project · cryptography">Projet pédagogique · cryptographie</span><h3 data-en="Diffie-Hellman, RSA and ECDSA">Diffie-Hellman, RSA et ECDSA</h3><p data-en="Understand public-key cryptography by implementing its mechanisms in Python.">Comprendre les mécanismes de la cryptographie à clé publique en les implémentant en Python.</p><p class="proof" data-en="&lt;strong&gt;Built:&lt;/strong&gt; Modular arithmetic, key exchange, encryption and signatures in a reproducible notebook with educational parameters."><strong>Réalisation :</strong> Arithmétique modulaire, échange de clés, chiffrement et signature dans un notebook reproductible à paramètres pédagogiques.</p><p class="proof" data-en="Skills: algorithms, mathematical reasoning, result verification and documented code.">Compétences : algorithmique, raisonnement mathématique, vérification des résultats et code commenté.</p><div class="tags"><span class="chip">Python</span><span class="chip">Algorithmique</span><span class="chip">RSA</span><span class="chip">ECDSA</span></div><a class="repo" href="https://github.com/filou337/HR-et-RSA-" target="_blank" rel="noopener" data-en="Explore the project ↗">Explorer le projet ↗</a></article>
-        <article class="card" data-cat="ml"><span class="pill perso" data-en="Two-person project · NLP">Projet en binôme · NLP</span><h3 data-en="Transformers · French text summarization">Transformers · résumé de texte français</h3><p data-en="Connect attention-mechanism theory with a French text summarization application.">Relier la théorie des mécanismes d’attention à une application de résumé automatique en français.</p><p class="proof" data-en="&lt;strong&gt;Built:&lt;/strong&gt; Use of pretrained BARThez, cross-attention exploration and summary evaluation with ROUGE, BERTScore and compression ratio."><strong>Réalisation :</strong> Utilisation de BARThez pré-entraîné, exploration de la cross-attention et évaluation du résumé par ROUGE, BERTScore et taux de compression.</p><p class="proof" data-en="Skills: using pretrained models, NLP evaluation and technical explanation.">Compétences : utilisation de modèles pré-entraînés, évaluation NLP et pédagogie technique.</p><div class="tags"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Hugging Face</span><span class="chip">NLP</span></div><a class="repo" href="https://github.com/filou337/Transformers-" target="_blank" rel="noopener" data-en="Explore the project ↗">Explorer le projet ↗</a></article>
-        <article class="card" data-cat="engineering"><span class="pill perso" data-en="Two-person project · streaming">Projet en binôme · streaming</span><h3 data-en="FHIR · blood-pressure event stream">FHIR · flux de pression artérielle</h3><p data-en="Process simulated FHIR observations and distinguish ordinary measurements from alerts in a real-time stream.">Traiter des observations FHIR simulées et distinguer les mesures courantes des alertes dans un flux temps réel.</p><p class="proof" data-en="&lt;strong&gt;Built:&lt;/strong&gt; Python producer and consumer, Kafka routing, JSONL archiving, Elasticsearch indexing and Kibana visualization."><strong>Réalisation :</strong> Producteur et consommateur Python, routage Kafka, archivage JSONL, indexation Elasticsearch et visualisation Kibana.</p><p class="proof" data-en="Skills: event-driven architecture, message validation and service integration with Docker.">Compétences : architecture événementielle, validation des messages et intégration de services avec Docker.</p><div class="tags"><span class="chip">Python</span><span class="chip">Kafka</span><span class="chip">FHIR</span><span class="chip">Elasticsearch</span><span class="chip">Docker</span></div><a class="repo" href="https://github.com/filou337/FHIR_BP_Observations" target="_blank" rel="noopener" data-en="Explore the project ↗">Explorer le projet ↗</a></article>
+        <article class="card" data-cat="engineering ml">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-shield"/></svg></span><span class="kind" data-en="DataOps · quality">DataOps · qualité</span></div>
+          <h3>DataSentinel AI</h3>
+          <p class="why" data-en="A pipeline can succeed technically and still produce wrong numbers. This platform makes those problems visible and traceable.">Un pipeline peut réussir techniquement et produire quand même des chiffres faux. Cette plateforme rend ces problèmes visibles et traçables.</p>
+          <p data-en="Quality rules and quarantine, lineage, incident tracking (MTTD / MTTR) and an AI agent that investigates but never acts on its own.">Règles qualité et quarantaine, lineage, suivi des incidents (MTTD / MTTR) et un agent IA qui investigue sans jamais agir seul.</p>
+          <p class="tech">PySpark · Delta Lake · LangGraph · CI</p>
+          <div class="go"><a href="https://github.com/filou337/DataSentinel-AI-" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="ml engineering">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-sat"/></svg></span><span class="kind" data-en="Geospatial · vision">Géospatial · vision<br><span class="wip">v0.1</span></span></div>
+          <h3>Pixelmind</h3>
+          <p class="why" data-en="Detect building changes between two satellite images, then explain the results.">Détecter les changements de bâtiments entre deux images satellites, puis expliquer les résultats.</p>
+          <p data-en="Data quality manifest on LEVIR-CD, baselines, API, RAG layer and agents. U-Net training is next.">Manifeste qualité des données (LEVIR-CD), baselines, API, couche RAG et agents. Entraînement U-Net à venir.</p>
+          <p class="tech">PyTorch · FastAPI · Qdrant · LangGraph</p>
+          <div class="go"><a href="https://github.com/filou337/Pixelmind" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="analytics">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-pin"/></svg></span><span class="kind" data-en="Analytics · public data">Analyse · données publiques</span></div>
+          <h3 data-en="RoadSafe Chicago">RoadSafe Chicago</h3>
+          <p class="why" data-en="Understand the frequency and severity of 112,056 crashes recorded in Chicago in 2024.">Comprendre la fréquence et la gravité de 112 056 accidents enregistrés à Chicago en 2024.</p>
+          <p data-en="API collection, quality checks, time and spatial analysis, statistical tests and a Streamlit dashboard.">Collecte API, contrôles qualité, analyses temporelles et spatiales, tests statistiques et restitution Streamlit.</p>
+          <p class="tech">Python · pandas · statsmodels · Folium · Streamlit</p>
+          <div class="go"><a href="https://github.com/filou337/Accident-de-la-route-Chicago" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="engineering">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-pulse"/></svg></span><span class="kind" data-en="Streaming · pair project">Streaming · en binôme</span></div>
+          <h3 data-en="FHIR · blood-pressure stream">FHIR · flux de pression artérielle</h3>
+          <p class="why" data-en="Process simulated FHIR observations and tell ordinary readings from alerts in real time.">Traiter des observations FHIR simulées et distinguer les mesures courantes des alertes, en temps réel.</p>
+          <p data-en="Python producer and consumer, Kafka routing, JSONL archiving, Elasticsearch indexing and Kibana.">Producteur et consommateur Python, routage Kafka, archivage JSONL, indexation Elasticsearch et Kibana.</p>
+          <p class="tech">Kafka · FHIR · Elasticsearch · Docker</p>
+          <div class="go"><a href="https://github.com/filou337/FHIR_BP_Observations" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="analytics">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-street"/></svg></span><span class="kind" data-en="BI · city of Paris">BI · Ville de Paris</span></div>
+          <h3>Dans Ma Rue</h3>
+          <p class="why" data-en="About 225,000 citizen reports in Paris in 2025: where, what, and what to deal with first.">Environ 225 000 signalements citoyens à Paris en 2025 : où, quoi, et quoi traiter en priorité.</p>
+          <p data-en="Power BI report: map by district, types of issues, monthly trend and reporting channels.">Rapport Power BI : cartographie par arrondissement, types d'anomalies, évolution mensuelle et canaux.</p>
+          <p class="tech">Power BI · DAX · Power Query</p>
+          <div class="go"><a href="https://github.com/filou337/App_Dans_ma_rue_dashboard" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="analytics">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-cube"/></svg></span><span class="kind" data-en="SQL · consulting">SQL · conseil</span></div>
+          <h3>Classicmodels</h3>
+          <p class="why" data-en="Improve the performance of a scale-model wholesaler from its sales data.">Améliorer la performance d'un grossiste de maquettes à partir de ses ventes.</p>
+          <p data-en="SQL analysis of products, customers, countries and seasonality, a Power BI dashboard and recommendations.">Analyse SQL des produits, clients, pays et saisonnalité, dashboard Power BI et recommandations.</p>
+          <p class="tech">MySQL · Power BI</p>
+          <div class="go"><a href="https://github.com/filou337/Classicmodels_data_analysis_consulting" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="analytics">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-tree"/></svg></span><span class="kind" data-en="BI · environment">BI · environnement</span></div>
+          <h3 data-en="Tree planting tracker">Arbres plantés</h3>
+          <p class="why" data-en="Make tree-planting data readable and help follow up reforestation projects.">Rendre lisibles les données de plantation et faciliter le suivi des projets de reforestation.</p>
+          <p data-en="Interactive report built from an Excel file, with a summary view and drill-down into plantings.">Rapport interactif à partir d'un fichier Excel, avec une vue de synthèse et l'exploration des plantations.</p>
+          <p class="tech">Power BI · Excel · KPI</p>
+          <div class="go"><a href="https://github.com/filou337/Arbres_plantes_dashboard" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="apps">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-cards"/></svg></span><span class="kind" data-en="App · learning">App · révision</span></div>
+          <h3>Data Flashcards</h3>
+          <p class="why" data-en="Review SQL, DAX, M, PySpark or Scala every day, even offline.">Réviser SQL, DAX, M, PySpark ou Scala chaque jour, même hors ligne.</p>
+          <p data-en="Dependency-free PWA with spaced repetition (SM-2) and 592 cards, from basics to pro level.">PWA sans dépendance, répétition espacée (SM-2) et 592 cartes, des fondamentaux au niveau pro.</p>
+          <p class="tech">HTML · CSS · JS · PWA</p>
+          <div class="go"><a href="https://filou337.github.io/data-flashcards/" target="_blank" rel="noopener"><span data-en="Open the app">Ouvrir l'app</span> <svg class="ico"><use href="#i-ne"/></svg></a><a href="https://github.com/filou337/data-flashcards" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="ml">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-attn"/></svg></span><span class="kind" data-en="NLP · pair project">NLP · en binôme</span></div>
+          <h3 data-en="Transformers · French summaries">Transformers · résumé en français</h3>
+          <p class="why" data-en="Connect attention-mechanism theory to a French text summarization use case.">Relier la théorie de l'attention à un cas concret de résumé automatique en français.</p>
+          <p data-en="Pretrained BARThez, cross-attention exploration, evaluation with ROUGE, BERTScore and compression ratio.">BARThez pré-entraîné, exploration de la cross-attention, évaluation par ROUGE, BERTScore et taux de compression.</p>
+          <p class="tech">PyTorch · Hugging Face</p>
+          <div class="go"><a href="https://github.com/filou337/Transformers-" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="ml">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-film"/></svg></span><span class="kind">NLP · machine learning</span></div>
+          <h3 data-en="Films · Word2Vec &amp; clustering">Films · Word2Vec et clustering</h3>
+          <p class="why" data-en="Explore themes in film synopses and what goes with box-office revenue.">Explorer les thèmes des synopsis de films et ce qui accompagne les recettes du box-office.</p>
+          <p data-en="Text cleaning, skip-gram embeddings, PCA / t-SNE, K-Means and supervised revenue models.">Nettoyage des textes, embeddings skip-gram, PCA / t-SNE, K-Means et modèles supervisés sur les recettes.</p>
+          <p class="tech">Python · Word2Vec · K-Means</p>
+          <div class="go"><a href="https://github.com/filou337/Analyse-Word2Vec-Films" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="ml">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-face"/></svg></span><span class="kind" data-en="Computer vision">Vision par ordinateur<br><span class="wip" data-en="in progress">en cours</span></span></div>
+          <h3>Emotional Lab</h3>
+          <p class="why" data-en="Recognise facial emotions from the webcam, learning each concept before wiring it in.">Reconnaître l'émotion d'un visage depuis la webcam, en apprenant chaque notion avant de l'intégrer.</p>
+          <p data-en="Video capture, face detection and image handling with OpenCV; classification on the way.">Capture vidéo, détection du visage et manipulation d'images avec OpenCV ; la classification arrive.</p>
+          <p class="tech">Python · OpenCV · NumPy</p>
+          <div class="go"><a href="https://github.com/filou337/Emotional_lab" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="ml">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-cluster"/></svg></span><span class="kind" data-en="Clustering · banking">Clustering · banque</span></div>
+          <h3 data-en="Loan customer segmentation">Segmentation des clients de prêts</h3>
+          <p class="why" data-en="Find risk and behaviour profiles among loan applicants.">Identifier des profils de risque et de comportement chez des demandeurs de prêt.</p>
+          <p data-en="Financial indicators (DTI, savings capacity), PCA and clustering, with a business reading of each segment.">Indicateurs financiers (DTI, capacité d'épargne), ACP et clustering, avec une lecture métier de chaque segment.</p>
+          <p class="tech">Python · scikit-learn · PCA</p>
+          <div class="go"><a href="https://github.com/filou337/Segmentation_client_pret" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="algorithms">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-graph"/></svg></span><span class="kind" data-en="Graphs · crawling">Graphes · crawl</span></div>
+          <h3>PageRank</h3>
+          <p class="why" data-en="Go from PageRank theory to a real website.">Passer de la théorie de PageRank à un vrai site web.</p>
+          <p data-en="Polite crawl of a university website, weighted link graph and page ranking.">Crawl poli d'un site universitaire, graphe pondéré des liens et classement des pages.</p>
+          <p class="tech">Python · NetworkX · BeautifulSoup</p>
+          <div class="go"><a href="https://github.com/filou337/page-ranking" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="algorithms">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-btree"/></svg></span><span class="kind" data-en="Information theory">Théorie de l'information</span></div>
+          <h3 data-en="Entropy &amp; Huffman coding">Entropie et codage de Huffman</h3>
+          <p class="why" data-en="Measure how much information a real text carries, then compress it.">Mesurer l'information contenue dans un vrai texte, puis le compresser.</p>
+          <p data-en="Shannon entropy on characters, bigrams and words; Huffman tree built with a priority queue.">Entropie de Shannon sur caractères, bigrammes et mots ; arbre de Huffman construit avec une file de priorité.</p>
+          <p class="tech">Python · heapq · matplotlib</p>
+          <div class="go"><a href="https://github.com/filou337/Entropie_Huffman" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="algorithms">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-key"/></svg></span><span class="kind" data-en="Cryptography">Cryptographie</span></div>
+          <h3 data-en="Diffie-Hellman, RSA and ECDSA">Diffie-Hellman, RSA et ECDSA</h3>
+          <p class="why" data-en="Understand public-key cryptography by implementing it.">Comprendre la cryptographie à clé publique en l'implémentant.</p>
+          <p data-en="Modular arithmetic, key exchange, encryption and signatures in a reproducible notebook.">Arithmétique modulaire, échange de clés, chiffrement et signature dans un notebook reproductible.</p>
+          <p class="tech">Python · RSA · ECDSA</p>
+          <div class="go"><a href="https://github.com/filou337/HR-et-RSA-" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card" data-cat="analytics">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-ledger"/></svg></span><span class="kind" data-en="Finance · pair project">Finance · en binôme</span></div>
+          <h3 data-en="L'Oréal financial analysis">Analyse financière de L'Oréal</h3>
+          <p class="why" data-en="Read L'Oréal's financial performance from 2019 to 2023, Covid included.">Lire la performance financière de L'Oréal de 2019 à 2023, Covid compris.</p>
+          <p data-en="Financial statements, sources and uses of funds, profitability, structure and liquidity ratios.">États financiers, emplois-ressources, ratios de rentabilité, de structure et de liquidité.</p>
+          <p class="tech" data-en="Excel · financial analysis">Excel · analyse financière</p>
+          <div class="go"><a href="https://github.com/filou337/Oreal_financial_analysis" target="_blank" rel="noopener"><span data-en="Repository">Dépôt</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
+        <article class="card more" data-cat="all-only">
+          <div class="card-top"><span class="pic"><svg class="ico"><use href="#i-sprout"/></svg></span><span class="kind" data-en="Coming soon">Prochainement</span></div>
+          <h3 data-en="…and plenty more on the way!">… et bien d'autres à venir !</h3>
+          <p class="why" data-en="There's always a notebook open somewhere. Next one out of the oven: GreenPulse.">Il y a toujours un notebook ouvert quelque part. Prochain à sortir du four : GreenPulse.</p>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="go"><a href="https://github.com/filou337" target="_blank" rel="noopener"><span data-en="Follow on GitHub">Suivre sur GitHub</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- COMPÉTENCES -->
-  <section id="competences" class="band">
+  <!-- 04 OUTILS -->
+  <section id="outils">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label" data-en="Skills">Compétences</span><h2 data-en="Tools I use every day">Les outils de tous les jours</h2></div>
+        <div><span class="label" data-en="04 — Toolkit">04 — Outils</span><h2 data-en="What I work with">Ce avec quoi je travaille</h2></div>
       </div>
-      <div class="skills">
-        <div class="skill"><h3 data-en="Data engineering &amp; cloud">Data engineering &amp; cloud</h3><div class="chips"><span class="chip">Azure Data Factory</span><span class="chip">Databricks</span><span class="chip">PySpark</span><span class="chip">Delta Lake</span><span class="chip">ETL / ELT</span><span class="chip">Bronze / Silver / Gold</span><span class="chip">Kafka</span><span class="chip">Docker</span></div></div>
-        <div class="skill"><h3 data-en="Languages">Langages</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Scala</span><span class="chip">Pandas</span><span class="chip">DAX</span><span class="chip">M / Power Query</span><span class="chip">R</span></div></div>
-        <div class="skill"><h3 data-en="Analysis &amp; BI">Analyse &amp; BI</h3><div class="chips"><span class="chip">Power BI</span><span class="chip" data-en="Star schemas">Modèles en étoile</span><span class="chip">KPI</span><span class="chip">Measure Killer</span><span class="chip">Excel</span><span class="chip">Kibana</span></div></div>
-        <div class="skill"><h3 data-en="Quality &amp; delivery">Qualité &amp; livraison</h3><div class="chips"><span class="chip">Azure DevOps</span><span class="chip">CI/CD</span><span class="chip">Git / GitHub</span><span class="chip" data-en="Consistency checks">Contrôles de cohérence</span><span class="chip" data-en="Documentation">Documentation</span><span class="chip">Agile / Scrum</span></div></div>
-        <div class="skill"><h3 data-en="Spoken languages">Langues</h3>
-          <div class="langs">
-            <div><span data-en="French">Français</span><span class="mono">C2</span><span class="bar"><b style="width:100%"></b></span></div>
-            <div><span data-en="Creole">Créole</span><span class="mono">C2</span><span class="bar"><b style="width:100%"></b></span></div>
-            <div><span data-en="English">Anglais</span><span class="mono">B2</span><span class="bar"><b style="width:68%"></b></span></div>
-            <div><span data-en="Spanish">Espagnol</span><span class="mono">A2</span><span class="bar"><b style="width:34%"></b></span></div>
-          </div>
-        </div>
-        <div class="skill"><h3 data-en="Outside work">En dehors du travail</h3><div class="chips"><span class="chip" data-en="Calisthenics">Calisthénie</span><span class="chip" data-en="Manga &amp; webtoons">Mangas &amp; webtoons</span><span class="chip" data-en="Econometrics">Économétrie</span><span class="chip" data-en="Applied AI">IA appliquée</span></div></div>
+      <div class="tools">
+        <div class="tool"><svg class="ico"><use href="#i-db"/></svg><h3 data-en="Data engineering &amp; cloud">Data engineering &amp; cloud</h3><p><b>Azure Data Factory · Databricks · PySpark · Delta Lake</b> · ETL / ELT · Bronze / Silver / Gold · Kafka · Docker</p></div>
+        <div class="tool"><svg class="ico"><use href="#i-code"/></svg><h3 data-en="Languages">Langages</h3><p><b>SQL · Python · DAX · M / Power Query</b> · Scala · pandas · R</p></div>
+        <div class="tool"><svg class="ico"><use href="#i-chart"/></svg><h3 data-en="Analysis &amp; BI">Analyse &amp; BI</h3><p><b>Power BI</b> · <span data-en="star schemas">modèles en étoile</span> · KPI · Measure Killer · Excel · Kibana</p></div>
+        <div class="tool"><svg class="ico"><use href="#i-check"/></svg><h3 data-en="Quality &amp; delivery">Qualité &amp; livraison</h3><p><b>Azure DevOps · CI/CD · Git</b> · <span data-en="consistency checks · documentation">contrôles de cohérence · documentation</span> · Agile / Scrum</p></div>
+        <div class="tool"><svg class="ico"><use href="#i-globe"/></svg><h3 data-en="Spoken languages">Langues</h3><p data-en="&lt;b&gt;French&lt;/b&gt; native · &lt;b&gt;Creole&lt;/b&gt; native · &lt;b&gt;English&lt;/b&gt; B2 · &lt;b&gt;Spanish&lt;/b&gt; A2"><b>Français</b> natif · <b>Créole</b> natif · <b>Anglais</b> B2 · <b>Espagnol</b> A2</p></div>
+        <div class="tool"><svg class="ico"><use href="#i-person"/></svg><h3 data-en="Outside work">En dehors du travail</h3><p data-en="Calisthenics · manga &amp; webtoons · econometrics · applied AI">Calisthénie · mangas &amp; webtoons · économétrie · IA appliquée</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ENGAGEMENTS -->
+  <!-- 05 ENGAGEMENTS -->
   <section id="engagements">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label" data-en="Involvement">Engagements</span><h2 data-en="Beyond the job">Au-delà du poste</h2></div>
+        <div><span class="label" data-en="05 — Involvement">05 — Engagements</span><h2 data-en="Beyond the job">Au-delà du poste</h2></div>
       </div>
       <div class="engage">
         <article class="eng">
+          <span class="pic"><svg class="ico"><use href="#i-trophy"/></svg></span>
           <span class="label" data-en="May 2026">Mai 2026</span>
           <h3 data-en="Coach, Colas Hackathon">Coach, Hackathon Colas</h3>
           <p data-en="Coached ESTP and EFREI students: framing the need, structuring the solution, preparing the final pitch.">Accompagnement d'étudiants de l'ESTP et de l'EFREI : cadrage du besoin, structuration de la solution, préparation de la restitution.</p>
-          <span class="trophy" data-en="Team coached: 1st place">Équipe accompagnée : 1re place</span>
+          <span></span><span class="trophy" data-en="Team coached: 1st place">Équipe accompagnée : 1re place</span>
         </article>
         <article class="eng">
+          <span class="pic"><svg class="ico"><use href="#i-basket"/></svg></span>
           <span class="label" data-en="Ongoing">En cours</span>
           <h3 data-en="Volunteer, Linkee">Bénévole, Linkee</h3>
           <p data-en="Solidarity actions against food insecurity.">Actions solidaires contre la précarité alimentaire.</p>
@@ -470,18 +1106,22 @@ button.btn{font-family:inherit;cursor:pointer}
 
   <!-- CONTACT -->
   <section id="contact" class="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <span class="label">Contact</span>
-        <h2 data-en="Looking for a data profile?">Vous cherchez un profil data ?</h2>
-        <p data-en="I'm looking for a permanent or fixed-term role in data engineering, data analysis, data consulting or business analysis, in the Paris area, hybrid or on-site. Available now.">Je recherche un CDI ou un CDD en data engineering, data analyse, data consulting ou business analysis, en Île-de-France, en hybride ou sur site. Disponible dès maintenant.</p>
-        <button class="btn btn-primary" type="button" data-open-cv data-en="Get my resume by email ✉">Recevoir CV + lettre par e-mail ✉</button>
-        <div class="seeking"><span>Analytics Engineer</span><span>Data Engineer</span><span>Consultant Data</span><span>Data Analyst</span><span>Business Analyst</span></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">06 — Contact</span><h2 data-en="Looking for a data profile?">Vous cherchez un profil data ?</h2></div>
       </div>
-      <div class="rows">
-        <div class="row"><div><div class="k">Email</div><div class="v" id="v-mail">roumbop@gmail.com</div></div><button class="copy" type="button" data-copy="v-mail" data-en="Copy">Copier</button></div>
-        <div class="row"><div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/philippe-roumbo-69b42a2ab/" target="_blank" rel="noopener">in/philippe-roumbo ↗</a></div></div></div>
-        <div class="row"><div><div class="k">GitHub</div><div class="v"><a href="https://github.com/filou337" target="_blank" rel="noopener">github.com/filou337 ↗</a></div></div></div>
+      <div class="contact-grid">
+        <div>
+          <p class="txt" data-en="I'm looking for a permanent or fixed-term role in data engineering, data analysis, data consulting or business analysis, in the Paris area first, then in Guadeloupe, hybrid or on-site. Available now.">Je recherche un CDI ou un CDD en data engineering, data analyse, data consulting ou business analysis, en Île-de-France d'abord, puis en Guadeloupe, en hybride ou sur site. Disponible dès maintenant.</p>
+          <button class="btn btn-primary" type="button" data-open-cv><svg class="ico"><use href="#i-mail"/></svg><span data-en="Get my resume by email">Recevoir CV + lettre par e-mail</span></button>
+          <p class="seeking">Analytics Engineer · Data Engineer · <span data-en="Data Consultant">Consultant Data</span> · Data Analyst · Business Analyst</p>
+        </div>
+        <div class="rows">
+          <div class="row"><div><div class="k">Email</div><div class="v" id="v-mail">roumbop@gmail.com</div></div><button class="copy" type="button" data-copy="v-mail" data-en="Copy">Copier</button></div>
+          <div class="row"><div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/philippe-roumbo-69b42a2ab/" target="_blank" rel="noopener">in/philippe-roumbo <svg class="ico"><use href="#i-ne"/></svg></a></div></div></div>
+          <div class="row"><div><div class="k">GitHub</div><div class="v"><a href="https://github.com/filou337" target="_blank" rel="noopener">github.com/filou337 <svg class="ico"><use href="#i-ne"/></svg></a></div></div></div>
+          <div class="row"><div><div class="k" data-en="Resume">CV</div><div class="v"><a href="CV_Philippe_ROUMBO_Analytics_Engineer_FR.pdf" target="_blank" rel="noopener">PDF · FR <svg class="ico"><use href="#i-ne"/></svg></a> &nbsp; <a href="CV_Philippe_ROUMBO_Analytics_Engineer_EN.pdf" target="_blank" rel="noopener">PDF · EN <svg class="ico"><use href="#i-ne"/></svg></a></div></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -492,7 +1132,7 @@ button.btn{font-family:inherit;cursor:pointer}
 </footer>
 
 <dialog class="cv-dialog" id="cvDialog" aria-labelledby="cvTitle">
-  <div class="cv-strata" aria-hidden="true"><i style="background:var(--gold)"></i><i style="background:var(--silver)"></i><i style="background:var(--bronze)"></i><i style="background:var(--bedrock)"></i></div>
+  <div class="cv-bar" aria-hidden="true"></div>
   <button class="cv-close" type="button" data-close-cv aria-label="Fermer">×</button>
   <div class="cv-body">
     <div id="cvStep">
@@ -504,8 +1144,8 @@ button.btn{font-family:inherit;cursor:pointer}
         <input type="email" id="cvEmail" name="email" autocomplete="email" required placeholder="prenom.nom@entreprise.fr" maxlength="120">
         <fieldset class="cv-lang">
           <legend data-en="Documents language">Langue des documents</legend>
-          <label><input type="radio" name="doclang" value="fr" checked> 🇫🇷 Français</label>
-          <label><input type="radio" name="doclang" value="en"> 🇬🇧 English</label>
+          <label><input type="radio" name="doclang" value="fr" checked><span class="mono">FR</span> Français</label>
+          <label><input type="radio" name="doclang" value="en"><span class="mono">EN</span> English</label>
         </fieldset>
         <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cv-msg" id="cvMsg" role="status" aria-live="polite"></div>
@@ -514,13 +1154,13 @@ button.btn{font-family:inherit;cursor:pointer}
       </form>
     </div>
     <div class="cv-done" id="cvDone" hidden>
-      <div class="ok" aria-hidden="true">✓</div>
+      <div class="ok" aria-hidden="true"><svg class="ico"><use href="#i-tick"/></svg></div>
       <h2 data-en="It's on its way!">C'est envoyé !</h2>
       <p data-en="Check your inbox (and your spam folder, just in case). Thanks for your interest!">Jetez un œil à votre boîte de réception (et aux spams, au cas où). Merci pour votre intérêt !</p>
       <button class="btn btn-ghost" type="button" data-close-cv style="margin-top:18px" data-en="Close">Fermer</button>
     </div>
     <div class="cv-done" id="cvAgain" hidden>
-      <div class="ok" aria-hidden="true">↻</div>
+      <div class="ok" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></div>
       <h2 data-en="Already sent">Déjà envoyé</h2>
       <p id="cvAgainTxt"></p>
       <div class="cv-msg err" id="cvAgainMsg" role="status" aria-live="polite"></div>
@@ -532,124 +1172,6 @@ button.btn{font-family:inherit;cursor:pointer}
   </div>
 </dialog>
 
-<script>
-(function(){
-  // Bascule FR / EN
-  var nodes = document.querySelectorAll('[data-en]');
-  nodes.forEach(function(el){ el.dataset.fr = el.innerHTML; });
-  var lang = 'fr';
-  var btn = document.getElementById('langBtn');
-  function apply(l){
-    lang = l;
-    document.documentElement.lang = l;
-    nodes.forEach(function(el){ el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.fr; });
-    btn.textContent = l === 'en' ? 'FR' : 'EN';
-    btn.setAttribute('aria-label', l === 'en' ? 'Passer en français' : 'Switch to English');
-    try { localStorage.setItem('pr-lang', l); } catch(e){}
-  }
-  btn.addEventListener('click', function(){ apply(lang === 'fr' ? 'en' : 'fr'); });
-  try { if (localStorage.getItem('pr-lang') === 'en') apply('en'); } catch(e){}
-
-  // Filtres projets
-  var fbtns = document.querySelectorAll('.filters button');
-  var cards = document.querySelectorAll('#cards .card');
-  fbtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var f = b.dataset.f;
-      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function(c){ c.hidden = !(f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1); });
-    });
-  });
-
-  // Copier email / téléphone
-  document.querySelectorAll('.copy').forEach(function(b){
-    b.addEventListener('click', function(){
-      var el = document.getElementById(b.dataset.copy);
-      var done = function(){ var t = b.textContent; b.textContent = lang === 'en' ? 'Copied' : 'Copié'; setTimeout(function(){ b.textContent = t; }, 1600); };
-      var fallback = function(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(el.textContent.trim()).then(done, fallback);
-      } else { fallback(); }
-    });
-  });
-
-  // Recevoir CV + lettre de motivation par e-mail, en FR ou EN (envoi via Google Apps Script, voir apps-script/)
-  var CV_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztQM_mOCR4I2Y28ETYCmuTdprCDw4CEwaN_vvxtrgEaplS8fx7TmKuYOqlV_KoZLdJ/exec';
-  var dlg = document.getElementById('cvDialog');
-  var form = document.getElementById('cvForm');
-  var input = document.getElementById('cvEmail');
-  var msg = document.getElementById('cvMsg');
-  var submit = document.getElementById('cvSubmit');
-  var t = function(fr, en){ return lang === 'en' ? en : fr; };
-  var resendBtn = document.getElementById('cvResend');
-  var againMsg = document.getElementById('cvAgainMsg');
-  var pending = null; // { email, lang } en attente de confirmation de renvoi
-  function show(id){
-    ['cvStep', 'cvDone', 'cvAgain'].forEach(function(s){ document.getElementById(s).hidden = s !== id; });
-  }
-  function openCv(){
-    show('cvStep');
-    msg.textContent = ''; msg.className = 'cv-msg';
-    form.doclang.value = lang;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    setTimeout(function(){ input.focus(); }, 50);
-  }
-  function closeCv(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-  document.querySelectorAll('[data-open-cv]').forEach(function(b){ b.addEventListener('click', openCv); });
-  document.querySelectorAll('[data-close-cv]').forEach(function(b){ b.addEventListener('click', closeCv); });
-  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeCv(); });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var email = input.value.trim();
-    msg.className = 'cv-msg err';
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) {
-      msg.textContent = t('Cette adresse e-mail ne semble pas valide.', 'This email address does not look valid.');
-      input.focus(); return;
-    }
-    msg.textContent = '';
-    send({ email: email, lang: form.doclang.value, website: form.website.value }, submit, msg);
-  });
-  // Renvoi confirmé depuis la fenêtre « Déjà envoyé »
-  resendBtn.addEventListener('click', function(){
-    if (!pending) return;
-    againMsg.textContent = '';
-    send({ email: pending.email, lang: pending.lang, resend: true }, resendBtn, againMsg);
-  });
-  function send(payload, button, out){
-    button.disabled = true;
-    var label = button.innerHTML;
-    button.textContent = t('Envoi en cours…', 'Sending…');
-    fetch(CV_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }).then(function(r){ return r.json(); }).then(function(res){
-      if (!res.ok) throw new Error(res.error || 'server');
-      if (res.already) {
-        // Le script refuse encore le renvoi (ancienne version déployée) : on ne boucle pas.
-        if (payload.resend) throw new Error('too_many');
-        pending = { email: payload.email, lang: payload.lang };
-        var txt = document.getElementById('cvAgainTxt');
-        txt.textContent = t('Mon CV et ma lettre ont déjà été envoyés à ', 'My resume and cover letter have already been sent to ');
-        var b = document.createElement('strong'); b.textContent = payload.email; txt.appendChild(b);
-        txt.appendChild(document.createTextNode(t(' récemment. Pensez à vérifier vos spams. Voulez-vous les recevoir à nouveau ?', ' recently. Please check your spam folder. Would you like to receive them again?')));
-        againMsg.textContent = '';
-        show('cvAgain');
-        return;
-      }
-      pending = null;
-      show('cvDone');
-      form.reset();
-    }).catch(function(err){
-      out.className = 'cv-msg err';
-      out.textContent = err.message === 'invalid_email'
-        ? t('Cette adresse e-mail ne semble pas valide.', 'This email address does not look valid.')
-        : err.message === 'too_many'
-        ? t("Les documents ont déjà été renvoyés plusieurs fois à cette adresse. Réessayez plus tard ou écrivez-moi à roumbop@gmail.com.", 'The documents have already been resent several times to this address. Please try again later or email me at roumbop@gmail.com.')
-        : t("L'envoi n'a pas abouti. Vous pouvez télécharger le CV ou m'écrire à roumbop@gmail.com.", 'Sending failed. You can download the resume or email me at roumbop@gmail.com.');
-    }).finally(function(){ button.disabled = false; button.innerHTML = label; });
-  }
-})();
-</script>
+<script src="main.js" defer></script>
 </body>
 </html>
