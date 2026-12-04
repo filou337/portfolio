@@ -34,16 +34,71 @@
     figs.forEach(function(f){ io.observe(f); });
   }
 
-  // Filtres projets (la carte « à venir » reste visible avec « Tous » uniquement)
-  var fbtns = document.querySelectorAll('.filters button');
-  var cards = document.querySelectorAll('#cards .card');
-  fbtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var f = b.dataset.f;
-      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function(c){ c.hidden = !(f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1); });
+  // Projets : visionneuse (un projet à la fois, choisi dans l'index)
+  var docs = document.querySelector('.docs');
+  if (docs) {
+    docs.classList.add('js');
+    var tabs = Array.prototype.slice.call(docs.querySelectorAll('.pi'));
+    var panels = Array.prototype.slice.call(docs.querySelectorAll('.proj'));
+    var visible = function(){ return tabs.filter(function(t){ return !t.hidden; }); };
+    var current = null;
+    var show = function(id, opts){
+      opts = opts || {};
+      current = id;
+      panels.forEach(function(p){
+        var on = p.id === id;
+        p.classList.toggle('cur', on);
+        if (on && opts.replay && !reduce) {
+          var f = p.querySelector('[data-fig]');
+          if (f) { f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+        }
+      });
+      tabs.forEach(function(t){
+        var on = t.getAttribute('aria-controls') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on) {
+          if (opts.focus) t.focus();
+          // garde l'onglet visible dans l'index (défilement interne uniquement)
+          var box = t.parentNode, tr = t.offsetTop - box.offsetTop, tl = t.offsetLeft - box.offsetLeft;
+          if (box.scrollHeight > box.clientHeight && (tr < box.scrollTop || tr + t.offsetHeight > box.scrollTop + box.clientHeight)) box.scrollTop = tr - 8;
+          if (box.scrollWidth > box.clientWidth && (tl < box.scrollLeft || tl + t.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = tl - 8;
+        }
+      });
+      if (opts.hash && history.replaceState) history.replaceState(null, '', '#' + id);
+    };
+    var step = function(d, focus){
+      var v = visible(), i = v.findIndex(function(t){ return t.getAttribute('aria-controls') === current; });
+      var n = v[(i + d + v.length) % v.length];
+      if (n) show(n.getAttribute('aria-controls'), { replay: true, hash: true, focus: focus });
+    };
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(e){ e.preventDefault(); show(t.getAttribute('aria-controls'), { replay: true, hash: true }); });
+      t.addEventListener('keydown', function(e){
+        var k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); step(1, true); }
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); step(-1, true); }
+        else if (k === 'Home' || k === 'End') { e.preventDefault(); var v = visible(); var t2 = k === 'Home' ? v[0] : v[v.length - 1]; show(t2.getAttribute('aria-controls'), { replay: true, hash: true, focus: true }); }
+      });
     });
-  });
+    docs.querySelectorAll('.proj-nav button').forEach(function(b){
+      b.addEventListener('click', function(){ step(Number(b.dataset.step)); });
+    });
+    // Filtres : masquent les entrées de l'index ; « à venir » reste seulement avec « Tous »
+    var fbtns = docs.querySelectorAll('.filters button');
+    fbtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var f = b.dataset.f;
+        fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        tabs.forEach(function(t){ t.hidden = !(f === 'all' || t.dataset.cat.split(' ').indexOf(f) > -1); });
+        var v = visible();
+        if (v.length && v.every(function(t){ return t.getAttribute('aria-controls') !== current; })) show(v[0].getAttribute('aria-controls'), { replay: true });
+      });
+    });
+    var start = location.hash.slice(1);
+    show(panels.some(function(p){ return p.id === start; }) ? start : panels[0].id);
+    if (start.indexOf('p-') === 0) { var sec = document.getElementById('projets'); if (sec) sec.scrollIntoView(); }
+  }
 
   // Copier l'e-mail
   document.querySelectorAll('.copy').forEach(function(b){
@@ -133,4 +188,30 @@
         : t("L'envoi n'a pas abouti. Vous pouvez télécharger le CV ou m'écrire à roumbop@gmail.com.", 'Sending failed. You can download the resume or email me at roumbop@gmail.com.');
     }).finally(function(){ button.disabled = false; button.innerHTML = label; });
   }
+})();
+
+// Bouton jour / nuit
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  var mq = matchMedia('(prefers-color-scheme: dark)');
+  function label() {
+    var dark = root.getAttribute('data-theme') === 'dark', en = root.lang === 'en';
+    btn.setAttribute('aria-label', dark ? (en ? 'Switch to day mode' : 'Passer en mode jour') : (en ? 'Switch to night mode' : 'Passer en mode nuit'));
+    btn.title = btn.getAttribute('aria-label');
+  }
+  function set(t, save) {
+    root.setAttribute('data-theme', t);
+    if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
+    label();
+  }
+  btn.addEventListener('click', function () { set(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
+  // Sans choix mémorisé, on suit le système s'il change.
+  mq.addEventListener('change', function (e) {
+    var saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (!saved) set(e.matches ? 'dark' : 'light', false);
+  });
+  var lb = document.getElementById('langBtn');
+  if (lb) lb.addEventListener('click', function () { setTimeout(label, 0); });
+  label();
 })();
