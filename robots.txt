@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /apps-script/
+Sitemap: https://filou337.github.io/portfolio/sitemap.xml

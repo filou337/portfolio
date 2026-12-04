@@ -3,6 +3,8 @@
   // Bascule FR / EN
   var nodes = document.querySelectorAll('[data-en]');
   nodes.forEach(function(el){ el.dataset.fr = el.innerHTML; });
+  var arias = document.querySelectorAll('[data-aria-en]');
+  arias.forEach(function(el){ el.dataset.ariaFr = el.getAttribute('aria-label'); });
   var lang = 'fr';
   var btn = document.getElementById('langBtn');
   function apply(l){
@@ -11,6 +13,7 @@
     var desc = document.querySelector('meta[name="description"]');
     if (desc) { if (!desc.dataset.fr) desc.dataset.fr = desc.content; desc.content = l === 'en' ? desc.dataset.en : desc.dataset.fr; }
     nodes.forEach(function(el){ el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.fr; });
+    arias.forEach(function(el){ el.setAttribute('aria-label', l === 'en' ? el.dataset.ariaEn : el.dataset.ariaFr); });
     btn.textContent = l === 'en' ? 'FR' : 'EN';
     btn.setAttribute('aria-label', l === 'en' ? 'Passer en français' : 'Switch to English');
     try { localStorage.setItem('pr-lang', l); } catch(e){}
@@ -104,6 +107,7 @@
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click', function(){
       var el = document.getElementById(b.dataset.copy);
+      if (!el) return;
       var done = function(){ var t = b.textContent; b.textContent = lang === 'en' ? 'Copied' : 'Copié'; setTimeout(function(){ b.textContent = t; }, 1600); };
       var fallback = function(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -123,6 +127,7 @@
   var resendBtn = document.getElementById('cvResend');
   var againMsg = document.getElementById('cvAgainMsg');
   var pending = null; // { email, lang } en attente de confirmation de renvoi
+  if (!dlg || !form || !input || !msg || !submit) return;
   function show(id){
     ['cvStep', 'cvDone', 'cvAgain'].forEach(function(s){ document.getElementById(s).hidden = s !== id; });
   }
@@ -202,6 +207,8 @@
   }
   function set(t, save) {
     root.setAttribute('data-theme', t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#2A1E17' : '#DBC8B0');
     if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
     label();
   }

@@ -16,7 +16,12 @@ Consultant Data / Data Engineer — Azure Data Factory, Databricks, PySpark, Pow
 
 | Fichier | Description |
 |---|---|
-| `index.html` | Le portfolio — page autonome, bilingue FR/EN, thème clair/sombre |
+| `index.html` | Le portfolio : page bilingue FR/EN, schémas SVG animés, projets en visionneuse |
+| `main.js` | Langue, animations des schémas, visionneuse des projets, copie de l'e-mail, envoi du CV |
+| `theme.js` | Thème jour / nuit appliqué avant l'affichage (choix mémorisé, sinon réglage du système) |
+| `assets/papier.webp` | Texture de papier fibreux (tuile de 512 px) |
+| `assets/partage.jpg` | Image d'aperçu pour LinkedIn et les réseaux (1200 × 630) |
+| `robots.txt`, `sitemap.xml` | Indexation par les moteurs de recherche |
 | `Portfolio_Philippe_ROUMBO.pdf` | Version PDF imprimable |
 | `qr_portfolio_sables.svg` | QR code renvoyant vers le portfolio |
 | `CV_…_FR.pdf` / `LM_…_FR.pdf` | CV et lettre de motivation en français (envoyés par e-mail) |
@@ -26,7 +31,7 @@ Consultant Data / Data Engineer — Azure Data Factory, Databricks, PySpark, Pow
 ## Publication
 
 Le site est servi par GitHub Pages depuis la branche `main` (racine du dépôt).
-Toute modification de `index.html` poussée sur `main` est publiée automatiquement
+Toute modification poussée sur `main` est publiée automatiquement
 en une minute environ.
 
 ## Envoi automatique du CV + lettre de motivation
