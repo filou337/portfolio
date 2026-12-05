@@ -261,6 +261,7 @@
       }
       pending = null;
       show('cvDone');
+      document.dispatchEvent(new CustomEvent('cv:sent'));
       form.reset();
     }).catch(function(err){
       out.className = 'cv-msg err';

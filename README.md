@@ -21,6 +21,8 @@ Consultant Data / Data Engineer — Azure Data Factory, Databricks, PySpark, Pow
 | `theme.js` | Thème jour / nuit appliqué avant l'affichage (choix mémorisé, sinon réglage du système) |
 | `assets/papier.webp` | Texture de papier fibreux (tuile de 512 px) |
 | `assets/partage.jpg` | Image d'aperçu pour LinkedIn et les réseaux (1200 × 630) |
+| `mascotte.js` | Mascotte pixel : assise sur l'en-tête, saute de bloc en bloc, descend en rappel, remonte en jetpack, commente, se déplace à la souris ou au doigt |
+| `assets/mascotte-jour.png`, `assets/mascotte-nuit.png` | Planches d'animation de la mascotte (cases de 16 × 16, une ligne par animation) |
 | `robots.txt`, `sitemap.xml` | Indexation par les moteurs de recherche |
 | `Portfolio_Philippe_ROUMBO.pdf` | Version PDF du site (11 pages A4, générée depuis la page avec Chrome) |
 | `qr_portfolio.svg`, `qr_portfolio.png` | QR code renvoyant vers le portfolio (encre sur papier) |
