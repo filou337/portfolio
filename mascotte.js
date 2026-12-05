@@ -181,7 +181,22 @@
     vel = vel * 0.6 + Math.abs(scrollY - lastY) / dt * 1000 * 0.4;
     lastY = scrollY; lastT = now;
   }
-  function fast(){ return vel * Math.max(0, 1 - (performance.now() - lastT) / 600) > 1300 || Math.abs(want - cur) > 3; }
+  function speed(){ return vel * Math.max(0, 1 - (performance.now() - lastT) / 600); }
+  function fast(){ return speed() > 1300 || Math.abs(want - cur) > 3; }
+  // Il suit le rythme : plus on défile vite, plus ses mouvements sont courts (jusqu'à 3 fois plus rapides)
+  function pace(){ return Math.max(0.33, Math.min(1, 1 - (speed() - 500) / 2400)); }
+  // Trop vite : il demande de ralentir (au plus une fois toutes les 8 s)
+  var SLOW = [['Hé, attends-moi !', 'Hey, wait for me!'], ['Pas si vite, je te suis !', 'Not so fast, I’m coming!'], ['Ralentis un peu, je profite de la vue !', 'Slow down a bit, I’m enjoying the view!'], ['Ouh là, quelle vitesse !', 'Whoa, what speed!']];
+  var lastSlow = -Infinity, slowPending = false;
+  function sayslow(){ var o = SLOW[Math.floor(Math.random() * SLOW.length)]; say(o[0], o[1], 2400); }
+  function tooFast(){
+    var now = performance.now();
+    if (speed() < 3000 || now - lastSlow < 8000 || state === 'drag') return;
+    lastSlow = now;
+    var r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) slowPending = true;   // hors de l'écran : il le dira en arrivant
+    else sayslow();
+  }
   // Prochaine étape vers le bloc visé
   function nextStep(){
     var f = fast();
@@ -255,7 +270,7 @@
     el.classList.add('top');
     var go = function(){
       if (reduce) { cur = to; land(); return; }
-      if (behind) { fly(); return; }
+      if (behind || pace() < 0.6) { fly(); return; }
       play('saut', { seq: [0, 1], done: fly });
     };
     if (wasSeated) play('se_lever', { done: function(){ stickAt(from, false); go(); } }); else go();
@@ -266,12 +281,13 @@
       var off = function(p){ return p.y < -40 || p.y > innerHeight + 40; };
       var dur = (off(a0) && off(b0)) ? 140 : Math.max(380, Math.min(800, 320 + dist * 0.3));
       if (behind) dur = Math.min(dur, 260);
+      dur *= pace();
       var H = height != null ? height : 30 + Math.min(Math.abs(b0.x - a0.x), 300) * 0.15;
       if (height == null && !reduce && b0.y < a0.y - 24) { jet(a0, b0, dist, off(a0) && off(b0)); return; }
       abseil = !!useRope && height == null && L[to] && L[to].type === 'section' && b0.y > a0.y;
       // En rappel : petit saut jusqu'au-dessus de la cible, puis descente le long de la corde
       var target = abseil ? function(){ var a = anchor(from, false), b = anchor(to, false); return { x: b.x, y: a.y + 10 }; } : function(){ return anchor(to, false); };
-      if (abseil) { dur = 340; H = 22; }
+      if (abseil) { dur = 340 * pace(); H = 22; }
       face(target().x - a0.x);
       var t0 = performance.now();
       clearTimeout(anim.timer);
@@ -285,7 +301,7 @@
     }
     // Vers le haut : jetpack, trajet adouci, léger balancement, et une onomatopée
     function jet(a0, b0, dist, hidden){
-      var dur = hidden ? 140 : behind ? 300 : Math.max(450, Math.min(1100, 320 + dist * 0.5));
+      var dur = hidden ? 140 : (behind ? 300 : Math.max(450, Math.min(1100, 320 + dist * 0.5))) * pace();
       face(b0.x - a0.x);
       if (!hidden && performance.now() - lastJetTalk > 2500) {
         lastJetTalk = performance.now();
@@ -304,7 +320,7 @@
     }
     function descend(){
       var p = px(), d0 = anchor(to, false).y - anchor(from, false).y;
-      var dur = Math.max(600, Math.min(1400, 400 + d0 * 0.9));
+      var dur = Math.max(600, Math.min(1400, 400 + d0 * 0.9)) * pace();
       var t0 = performance.now(), flip = spr.classList.contains('flip');
       play('rappel', { loop: true });
       rope.style.left = ((flip ? 1 : 14) * p + p / 2 - Math.max(1, p / 2) / 2) + 'px';
@@ -332,7 +348,7 @@
           spr.classList.remove('flip');
           play('se_lever', { seq: [3, 2, 1, 0], done: function(){ state = 'sit'; stick(); idle(); } });
         } else if (to === from) { state = 'stand'; idle(); }
-        else { state = 'busy'; comment(cur); play('regarde', { done: function(){ state = 'stand'; idle(); } }); }
+        else { state = 'busy'; if (slowPending) { slowPending = false; sayslow(); } else if (performance.now() - lastSlow > 2600) comment(cur); play('regarde', { done: function(){ state = 'stand'; idle(); } }); }
       };
       if (reduce) { next(); return; }
       play('saut', { seq: [6, 7, 8], done: next });
@@ -368,6 +384,7 @@
   function onScroll(){
     measure();
     if (!started) return;
+    tooFast();
     wake();
     var w = wanted();
     want = w;
