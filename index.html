@@ -197,6 +197,16 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper
 .pi:hover{color:var(--ink);background:color-mix(in srgb,var(--sheet) 55%,transparent)}
 .pi[aria-selected="true"]{color:var(--ink);background:var(--sheet);box-shadow:inset 3px 0 0 var(--accent)}
 .pi[hidden]{display:none}
+.pi{position:relative}
+.pi::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent)}
+.docs.ticking .pi[aria-selected="true"]::after{animation:projTick 5s linear forwards}
+@keyframes projTick{to{width:100%}}
+.auto-btn{display:none;align-items:center;gap:7px;margin:0 0 10px;padding:3px 0;background:none;border:0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.docs.js .auto-btn{display:inline-flex}
+.auto-btn:hover{color:var(--ink);border-color:var(--ink)}
+.auto-btn .ico{width:13px;height:13px}
+.auto-btn[aria-pressed="false"] .ico{opacity:.5}
+.auto-btn[hidden]{display:none}
 .pi:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .proj{border-top:1px solid var(--ink);padding-top:12px}
 .proj + .proj{margin-top:56px}
@@ -1055,6 +1065,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button type="button" data-f="algorithms" aria-pressed="false" data-en="Algorithms">Algorithmique</button>
         <button type="button" data-f="apps" aria-pressed="false">Apps</button>
       </div>
+          <button type="button" class="auto-btn" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg><span>Défilement auto · arrêter</span></button>
           <nav class="proj-index" role="tablist" aria-labelledby="projets-h" aria-orientation="vertical">
           <a class="pi" role="tab" id="t-datasentinel" href="#p-datasentinel" aria-controls="p-datasentinel" data-cat="engineering ml"><span class="n">01</span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="pt">DataSentinel AI</span></a>
           <a class="pi" role="tab" id="t-pixelmind" href="#p-pixelmind" aria-controls="p-pixelmind" data-cat="ml engineering"><span class="n">02</span><svg class="ico" aria-hidden="true"><use href="#i-sat"/></svg><span class="pt">Pixelmind</span></a>

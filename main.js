@@ -70,10 +70,10 @@
       });
       if (opts.hash && history.replaceState) history.replaceState(null, '', '#' + id);
     };
-    var step = function(d, focus){
+    var step = function(d, focus, isAuto){
       var v = visible(), i = v.findIndex(function(t){ return t.getAttribute('aria-controls') === current; });
       var n = v[(i + d + v.length) % v.length];
-      if (n) show(n.getAttribute('aria-controls'), { replay: true, hash: true, focus: focus });
+      if (n) show(n.getAttribute('aria-controls'), { replay: true, hash: !isAuto, focus: focus });
     };
     tabs.forEach(function(t){
       t.addEventListener('click', function(e){ e.preventDefault(); show(t.getAttribute('aria-controls'), { replay: true, hash: true }); });
@@ -101,6 +101,46 @@
     var start = location.hash.slice(1);
     show(panels.some(function(p){ return p.id === start; }) ? start : panels[0].id);
     if (start.indexOf('p-') === 0) { var sec = document.getElementById('projets'); if (sec) sec.scrollIntoView(); }
+
+    // Défilement automatique : un projet toutes les 5 s, seulement quand la section est à l'écran.
+    // Il s'arrête pour de bon dès que le visiteur touche la visionneuse (clic, toucher, clavier) ;
+    // il se met en pause le temps du survol à la souris. Pas de défilement si les mouvements sont réduits.
+    var DELAY = 5000;
+    var auto = { on: !reduce && start.indexOf('p-') !== 0, timer: null, inView: false, hover: false };
+    var autoBtn = docs.querySelector('.auto-btn');
+    var autoLabel = function(){
+      if (!autoBtn) return;
+      autoBtn.setAttribute('aria-pressed', auto.on ? 'true' : 'false');
+      autoBtn.querySelector('span').textContent = auto.on
+        ? (lang === 'en' ? 'Auto-play · stop' : 'Défilement auto · arrêter')
+        : (lang === 'en' ? 'Auto-play · start' : 'Défilement auto · relancer');
+    };
+    var schedule = function(){
+      clearTimeout(auto.timer);
+      docs.classList.remove('ticking');
+      if (!auto.on || !auto.inView || auto.hover || document.hidden) return;
+      void docs.offsetWidth;            // relance la barre de progression
+      docs.classList.add('ticking');
+      auto.timer = setTimeout(function(){ step(1, false, true); schedule(); }, DELAY);
+    };
+    var stopAuto = function(){ if (!auto.on) return; auto.on = false; schedule(); autoLabel(); };
+    if (autoBtn) {
+      if (reduce) autoBtn.hidden = true;
+      autoBtn.addEventListener('click', function(){ auto.on = !auto.on; schedule(); autoLabel(); });
+      var lb2 = document.getElementById('langBtn');
+      if (lb2) lb2.addEventListener('click', function(){ setTimeout(autoLabel, 0); });
+    }
+    ['pointerdown', 'keydown'].forEach(function(ev){
+      docs.addEventListener(ev, function(e){ if (!autoBtn || !autoBtn.contains(e.target)) stopAuto(); });
+    });
+    var main = docs.querySelector('.docs-main');
+    main.addEventListener('mouseenter', function(){ auto.hover = true; schedule(); });
+    main.addEventListener('mouseleave', function(){ auto.hover = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){ auto.inView = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(docs);
+    }
+    autoLabel();
   }
 
   // Copier l'e-mail
