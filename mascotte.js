@@ -58,9 +58,6 @@
     var keep = cur >= 0 && L[cur] ? L[cur].el : null;
     L = [];
     var add = function(node, type){ if (node) L.push({ el: node, type: type }); };
-    add(document.querySelector('.hero .fig'), 'box');
-    add(document.querySelector('.hero h1'), 'text');
-    add(document.querySelector('.hero .role'), 'text');
     document.querySelectorAll('main section').forEach(function(sec){
       add(sec.querySelector('.sec-head'), 'section');
       sec.querySelectorAll('.xp h3, .mission h3, .tool h3, .card h3').forEach(function(h){ add(h, 'text'); });
@@ -72,36 +69,33 @@
   }
   // Ce qu'il dit en arrivant sur un bloc [français, anglais]
   var REMARKS = [
-    ['.hero .fig', 'Tout part du besoin, jusqu’à la gouvernance.', 'It all starts with the need.'],
-    ['.hero h1', 'C’est moi, en plus grand !', 'That’s me, just bigger!'],
-    ['.hero .role', 'De la donnée qui sert vraiment.', 'Data that actually gets used.'],
-    ['#parcours .sec-head', 'On descend dans le parcours !', 'Down into the experience!'],
+    ['#parcours .sec-head', 'Bienvenue dans mon parcours !', 'Welcome to my journey!'],
     ['#missions .sec-head', 'Les missions en schémas : ma partie préférée.', 'Missions as diagrams: my favourite part.'],
     ['#projets .sec-head', 'Mes projets perso, c’est par ici !', 'My side projects, this way!'],
     ['#outils .sec-head', 'La boîte à outils !', 'The toolbox!'],
-    ['#engagements .sec-head', 'Hors du boulot aussi, je m’implique.', 'I get involved outside work too.'],
-    ['#contact .sec-head', 'On en parle ? Je suis dispo !', 'Shall we talk? I’m available!'],
-    ['#m-a h3', 'Adieu les tableurs, quel soulagement !', 'Bye spreadsheets, what a relief!'],
-    ['#m-b h3', 'Auditer Power BI, c’était fun.', 'Auditing Power BI was fun.'],
-    ['#m-c h3', 'Plus aucune Pull Request ne traîne.', 'No Pull Request left behind.'],
-    ['#m-d h3', 'Du carbone dans le modèle, bien vu !', 'Carbon in the model, nice one!'],
-    ['#m-e h3', 'Nouveau datalake, mêmes chiffres. Ouf !', 'New data lake, same numbers. Phew!'],
-    ['#m-f h3', 'Bronze, Silver, Gold : la belle chaîne.', 'Bronze, Silver, Gold: a neat pipeline.'],
-    ['#m-g h3', 'Une grille claire, et le choix est fait.', 'A clear grid, and the choice is made.'],
-    ['.docs-main', 'Il y en a 17, choisis dans la liste !', 'There are 17, pick one from the list!']
+    ['#engagements .sec-head', 'J’adore m’impliquer, au travail comme ailleurs !', 'I love getting involved, at work and beyond!'],
+    ['#contact .sec-head', 'Au plaisir d’échanger avec vous !', 'Looking forward to talking with you!'],
+    ['#m-a h3', 'Une app qui rassemble toute l’équipe : génial !', 'One app that brings the whole team together: great!'],
+    ['#m-b h3', 'Auditer Power BI, c’était passionnant !', 'Auditing Power BI was fascinating!'],
+    ['#m-c h3', 'Des équipes BI qui avancent ensemble, top !', 'BI teams moving forward together, great!'],
+    ['#m-d h3', 'Mesurer le carbone : un beau projet utile !', 'Measuring carbon: a great, useful project!'],
+    ['#m-e h3', 'Une migration réussie, j’en suis fier !', 'A successful migration, I’m proud of it!'],
+    ['#m-f h3', 'Bronze, Silver, Gold : j’adore construire ça !', 'Bronze, Silver, Gold: I love building this!'],
+    ['#m-g h3', 'Aider à bien choisir, c’était très enrichissant !', 'Helping make the right choice was very rewarding!'],
+    ['.docs-main', '17 projets à découvrir, bonne visite !', '17 projects to explore, enjoy!']
   ];
   var BY_TEXT = [
     ['Yaka', 'Yaka Farm : passionnant, toute une ferme dans une app !', 'Yaka Farm: a whole farm in one app, fascinating!'],
-    ['Colas Digital', 'Colas : la BI à grande échelle.', 'Colas: BI at scale.'],
-    ['DrNIKO', 'DrNIKO : de l’IA médicale, rien que ça.', 'DrNIKO: medical AI, no less.'],
+    ['Colas Digital', 'Colas : une super expérience BI à grande échelle !', 'Colas: a great experience with BI at scale!'],
+    ['DrNIKO', 'DrNIKO : l’IA médicale, quel beau sujet !', 'DrNIKO: medical AI, what a great topic!'],
     ['Data engineering', 'Databricks, mon terrain de jeu.', 'Databricks is my playground.'],
-    ['Langages', 'SQL d’abord, toujours.', 'SQL first, always.'],
+    ['Langages', 'SQL, mon langage préféré !', 'SQL, my favourite language!'],
     ['Analyse', 'Power BI, mon fidèle compagnon.', 'Power BI, my trusty sidekick.'],
-    ['Qualité', 'Des contrôles partout, zéro surprise.', 'Checks everywhere, no surprises.'],
+    ['Qualité', 'Des données fiables, c’est ma fierté.', 'Reliable data is my pride.'],
     ['Langues', 'Je parle aussi créole !', 'I speak Creole too!'],
-    ['En dehors', 'Calisthénie et mangas : l’équilibre.', 'Calisthenics and manga: balance.'],
+    ['En dehors', 'Calisthénie et mangas : que du bonheur !', 'Calisthenics and manga: pure joy!'],
     ['Coach', 'Coacher des étudiants : génial !', 'Coaching students: brilliant!'],
-    ['Bénévole, Linkee', 'Un coup de main, ça compte.', 'Lending a hand matters.']
+    ['Bénévole, Linkee', 'Donner un coup de main, ça rend heureux !', 'Lending a hand makes me happy!']
   ];
   function remark(node){
     for (var i = 0; i < REMARKS.length; i++) if (node.matches(REMARKS[i][0])) return REMARKS[i];
@@ -174,12 +168,34 @@
   var idleTimer = null, sleepTimer = null;
 
   function wanted(){
-    // La ligne de déclenchement descend avec le défilement : en haut de page il reste assis,
-    // puis les blocs de l'accueil s'enchaînent un par un.
-    var line = Math.min(innerHeight * 0.55, scrollY * 2.2), w = -1;
+    // En haut de page il reste assis ; au premier défilement il part directement sur 01 — Parcours.
+    if (scrollY <= 24) return SEAT;
+    var line = innerHeight * 0.55, w = 0;
     L.forEach(function(a, i){ var r = a.el.getBoundingClientRect(); if (r.height && r.top < line) w = i; });
     return w;
   }
+  // Vitesse du défilement (px/s), lissée
+  var vel = 0, lastY = scrollY, lastT = performance.now();
+  function measure(){
+    var now = performance.now(), dt = Math.max(16, now - lastT);
+    vel = vel * 0.6 + Math.abs(scrollY - lastY) / dt * 1000 * 0.4;
+    lastY = scrollY; lastT = now;
+  }
+  function fast(){ return vel * Math.max(0, 1 - (performance.now() - lastT) / 600) > 1300 || Math.abs(want - cur) > 3; }
+  // Prochaine étape vers le bloc visé
+  function nextStep(){
+    var f = fast();
+    if (cur === FREE) return { to: want, abseil: f };
+    if (want > cur) {
+      if (cur === SEAT) return { to: firstSection(want), abseil: f };     // premier départ : direct sur la section
+      if (!f) return { to: cur + 1, abseil: false };
+      var sec = -1;
+      for (var i = cur + 1; i <= want; i++) if (L[i].type === 'section') sec = i;
+      return sec > -1 ? { to: sec, abseil: true } : { to: want, abseil: false };
+    }
+    return { to: f ? want : cur - 1, abseil: false };
+  }
+  function firstSection(w){ for (var i = 0; i <= w; i++) if (L[i].type === 'section') return i; return w; }
   function seated(){ return state === 'sit' || state === 'sleep'; }
   function stick(){ var a = anchor(cur, seated()); place(a.x, a.y); }
 
@@ -229,9 +245,9 @@
   }
 
   // ---- Sauts ----------------------------------------------------------------------
-  function hop(to, height){
+  function hop(to, height, useRope){
     var from = cur;
-    var behind = from !== FREE && Math.abs(wanted() - from) > 2;   // en retard sur le défilement : sauts plus courts
+    var behind = from !== FREE && !useRope && Math.abs(wanted() - from) > 2;   // en retard : sauts plus courts
     var abseil = false;
     clearTimeout(idleTimer); clearTimeout(sleepTimer);
     var wasSeated = seated();
@@ -252,7 +268,7 @@
       if (behind) dur = Math.min(dur, 260);
       var H = height != null ? height : 30 + Math.min(Math.abs(b0.x - a0.x), 300) * 0.15;
       if (height == null && !reduce && b0.y < a0.y - 24) { jet(a0, b0, dist, off(a0) && off(b0)); return; }
-      abseil = !behind && height == null && L[to] && L[to].type === 'section' && b0.y > a0.y;
+      abseil = !!useRope && height == null && L[to] && L[to].type === 'section' && b0.y > a0.y;
       // En rappel : petit saut jusqu'au-dessus de la cible, puis descente le long de la corde
       var target = abseil ? function(){ var a = anchor(from, false), b = anchor(to, false); return { x: b.x, y: a.y + 10 }; } : function(){ return anchor(to, false); };
       if (abseil) { dur = 340; H = 22; }
@@ -311,7 +327,7 @@
       stickAt(cur, false);
       var next = function(){
         want = wanted();
-        if (want !== cur) { hop(cur + (want > cur ? 1 : -1)); return; }
+        if (want !== cur) { var n = nextStep(); hop(n.to, null, n.abseil); return; }
         if (cur === SEAT) {
           spr.classList.remove('flip');
           play('se_lever', { seq: [3, 2, 1, 0], done: function(){ state = 'sit'; stick(); idle(); } });
@@ -350,13 +366,14 @@
   // ---- Mise en route -----------------------------------------------------------------
   var started = false;
   function onScroll(){
+    measure();
     if (!started) return;
     wake();
     var w = wanted();
     want = w;
     if (state === 'jump' || state === 'drag') return;
-    if (cur === FREE) { if (w !== freeWant) hop(w); else stick(); return; }
-    if (w !== cur) hop(cur + (w > cur ? 1 : -1));
+    if (cur === FREE && w === freeWant) { stick(); return; }
+    if (w !== cur) { var n = nextStep(); hop(n.to, null, n.abseil); }
     else stick();
   }
   var ticking = false;
@@ -389,7 +406,7 @@
   var canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
   spr.addEventListener('mouseenter', function(){ if (canHover && (state === 'stand' || state === 'sit')) react('coucou'); });
   // Clic : petit saut. Glisser : on le prend et on le pose où on veut.
-  var PICK = [['Hé ! On va où ?', 'Hey! Where are we going?'], ['Wouah, je vole !', 'Whoa, I’m flying!'], ['Doucement !', 'Easy there!']];
+  var PICK = [['Hé ! On va où ?', 'Hey! Where are we going?'], ['Wouah, je vole !', 'Whoa, I’m flying!'], ['C’est parti !', 'Here we go!']];
   var DROP = [['Pas mal, ici !', 'Nice spot!'], ['Merci du trajet !', 'Thanks for the ride!'], ['Belle vue d’ici.', 'Great view from here.']];
   var pick = function(list){ var o = list[Math.floor(Math.random() * list.length)]; say(o[0], o[1], 1800); };
   var grab = null;
