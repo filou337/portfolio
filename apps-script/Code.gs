@@ -139,7 +139,7 @@ function sendCv_(to, lang) {
     name: CONFIG.SENDER_NAME,
     replyTo: CONFIG.REPLY_TO,
     subject: t.subject,
-    body: t.plain,
+    body: plain_(t),
     htmlBody: html_(t),
     attachments: attachments
   });
@@ -149,32 +149,39 @@ const TEXT = {
   fr: {
     subject: 'Ma candidature — Philippe Roumbo, Analytics Engineer junior',
     hello: 'Bonjour,',
-    p1: 'Merci d\'avoir pris le temps de parcourir mon portfolio. Comme promis, vous trouverez en pièces jointes mon CV et ma lettre de motivation.',
-    p2: 'Je recherche un poste d\'<b>Analytics Engineer junior en CDI ou en CDD</b>, en Île-de-France d\'abord puis en Guadeloupe, en hybride ou sur site. Je construis des pipelines sur Databricks et Azure Data Factory en architecture Bronze / Silver / Gold, je fiabilise les données et je les valorise dans Power BI.',
-    p3: 'Si mon profil correspond à l\'un de vos besoins, je serais ravi d\'en discuter avec vous. Il vous suffit de répondre à ce message ou de m\'appeler.',
+    p1: 'Merci d\'avoir pris le temps de parcourir mon portfolio. Comme promis, vous trouverez mon CV et ma lettre de motivation en pièces jointes.',
+    p2: 'Mon travail part toujours de la compréhension du besoin : quels indicateurs, pour qui, avec quelles règles de gestion. '
+      + 'Je construis ensuite la chaîne de données en architecture <b>Bronze / Silver / Gold</b> sur Databricks et Azure Data Factory, '
+      + 'en fiabilisant la donnée à chaque étape (contrôles qualité, règles documentées, écarts expliqués). '
+      + 'Le but : que les rapports et produits data livrés soient justes, lisibles, et utilisés en confiance par les équipes métier.',
+    p3: 'Je recherche un poste d\'<b>Analytics Engineer junior en CDI ou en CDD</b> en Île-de-France, en hybride ou sur site.',
+    p4: 'Si mon profil correspond à l\'un de vos besoins, je serais ravi d\'en échanger avec vous. Il vous suffit de répondre à ce message ou de m\'appeler.',
     bye: 'Bien cordialement,',
     cta: 'Revoir le portfolio',
-    phone: 'Téléphone',
-    plain: 'Bonjour,\n\nMerci d\'avoir pris le temps de parcourir mon portfolio. Comme promis, vous trouverez en pièces jointes mon CV et ma lettre de motivation.\n\n'
-         + 'Je recherche un poste d\'Analytics Engineer junior en CDI ou en CDD, en Île-de-France d\'abord puis en Guadeloupe, en hybride ou sur site.\n\n'
-         + 'Si mon profil correspond à l\'un de vos besoins, je serais ravi d\'en discuter avec vous : il vous suffit de répondre à ce message.\n\n'
-         + 'Bien cordialement,\nPhilippe Roumbo\n' + (PHONE ? PHONE + '\n' : '') + 'https://filou337.github.io/portfolio/'
+    phone: 'Téléphone'
   },
   en: {
     subject: 'My application — Philippe Roumbo, Junior Analytics Engineer',
     hello: 'Hello,',
     p1: 'Thank you for taking the time to visit my portfolio. As promised, my resume and cover letter are attached to this email.',
-    p2: 'I am looking for a <b>Junior Analytics Engineer role (permanent or fixed-term)</b>, first in the Paris area and later in Guadeloupe, hybrid or on-site. I build pipelines on Databricks and Azure Data Factory with a Bronze / Silver / Gold architecture, make data reliable and turn it into Power BI insights.',
-    p3: 'If my profile matches one of your needs, I would be glad to talk. Simply reply to this email or give me a call.',
+    p2: 'My work always starts with understanding the need: which metrics, for whom, under which business rules. '
+      + 'I then build the data flow on a <b>Bronze / Silver / Gold</b> architecture with Databricks and Azure Data Factory, '
+      + 'making the data reliable at every step (quality checks, documented rules, explained gaps). '
+      + 'The goal: reports and data products that are accurate, easy to read, and trusted by business teams.',
+    p3: 'I am looking for a <b>Junior Analytics Engineer role, permanent or fixed-term</b>, in the Paris area (Île-de-France), hybrid or on-site.',
+    p4: 'If my profile matches one of your needs, I would be glad to talk. Simply reply to this email or give me a call.',
     bye: 'Best regards,',
     cta: 'Back to the portfolio',
-    phone: 'Phone',
-    plain: 'Hello,\n\nThank you for taking the time to visit my portfolio. As promised, my resume and cover letter are attached to this email.\n\n'
-         + 'I am looking for a Junior Analytics Engineer role (permanent or fixed-term), first in the Paris area and later in Guadeloupe, hybrid or on-site.\n\n'
-         + 'If my profile matches one of your needs, I would be glad to talk: simply reply to this email.\n\n'
-         + 'Best regards,\nPhilippe Roumbo\n' + (PHONE ? PHONE + '\n' : '') + 'https://filou337.github.io/portfolio/'
+    phone: 'Phone'
   }
 };
+
+// Version texte brut, tirée des mêmes paragraphes que la version HTML.
+function plain_(t) {
+  const strip = h => h.replace(/<[^>]+>/g, '');
+  return [t.hello, t.p1, t.p2, t.p3, t.p4].map(strip).join('\n\n')
+    + '\n\n' + t.bye + '\nPhilippe Roumbo\n' + (PHONE ? PHONE + '\n' : '') + CONFIG.PORTFOLIO_URL;
+}
 
 // E-mail aux couleurs du portfolio (papier, encre, abricot, caramel, sauge, sable), en tableaux pour Gmail/Outlook.
 function html_(t) {
@@ -192,7 +199,8 @@ function html_(t) {
   +   '<p style="margin:0 0 14px;">' + t.hello + '</p>'
   +   '<p style="margin:0 0 14px;">' + t.p1 + '</p>'
   +   '<p style="margin:0 0 14px;">' + t.p2 + '</p>'
-  +   '<p style="margin:0 0 18px;">' + t.p3 + '</p>'
+  +   '<p style="margin:0 0 14px;">' + t.p3 + '</p>'
+  +   '<p style="margin:0 0 18px;">' + t.p4 + '</p>'
   +   '<p style="margin:0 0 22px;">' + t.bye + '<br><b>Philippe Roumbo</b></p>'
   +   '<a href="' + CONFIG.PORTFOLIO_URL + '" style="display:inline-block;background:#2A2620;color:#F9F6EF;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;">' + t.cta + '</a>'
   + '</td></tr>'
