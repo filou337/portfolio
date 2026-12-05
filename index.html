@@ -390,6 +390,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cv-again-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .cv-done .ok{width:52px;height:52px;margin:0 auto 12px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);border:1px solid var(--ink)}
 .cv-done .ok .ico{width:26px;height:26px;stroke-width:1.8}
+
+/* Impression / PDF : tous les projets, schémas dans leur état final, sans navigation */
+@media print{
+  @page{size:A4;margin:12mm 12mm 14mm}
+  html{font-size:13px}
+  body{background:#FBF8F3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::after,header,.skip,.ctas,.cv-dialog,.docs-side,.proj-nav,.copy,.lang,.theme{display:none!important}
+  section{padding-block:22px;background:none}
+  .hero{padding-block:10px 20px}
+  .sec-head{margin-bottom:18px}
+  .docs{display:block}
+  .docs.js .proj,.docs.js .proj.cur,.proj{display:block!important;margin-top:26px;animation:none!important;opacity:1!important;transform:none!important}
+  .proj,.mission,.xp,.fig,.card,.contact-grid > *{break-inside:avoid}
+  .proj h3,.sec-head{break-after:avoid}
+  .fig .draw{stroke-dashoffset:0!important;transition:none!important}
+  .fig .pop,.fig .slide,.fig .show{opacity:1!important;transform:none!important;transition:none!important}
+  .fig .grow,.fig .growy{transform:none!important;transition:none!important}
+  .fig .fade{opacity:.28}
+  .fig .mem{fill:var(--ok)}
+  .mission .fig,.proj .fig{overflow:visible}
+  .mission .fig svg,.proj .fig svg{min-width:0}
+  .mission .fig-top span::after,.proj .fig-top span::after{content:none!important}
+  a{text-decoration:none}
+  /* Mise en page compacte : la largeur d'impression déclencherait sinon la version mobile */
+  .hero-grid{grid-template-columns:1fr .78fr!important;gap:22px!important;align-items:start}
+  .hero h1{font-size:2.6rem}
+  .mission{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:18px!important;padding:16px 0}
+  .mission h3{font-size:1.2rem}
+  .mission li,.mission p{font-size:.86rem}
+  .xp{grid-template-columns:110px minmax(0,1fr) minmax(0,1.4fr)!important;gap:4px 14px;padding:10px 0}
+  .xp a.to{display:none}
+  .docs-main{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;align-items:start}
+  .docs.js .proj,.proj{margin-top:0!important}
+  .proj h3{font-size:1.05rem;margin:4px 0 8px}
+  .proj-head .kind,.proj .go{font-size:.66rem}
+  .proj-txt{grid-template-columns:1fr!important;gap:6px;margin-top:8px}
+  .proj-txt p{font-size:.8rem}
+  .lbl{margin-bottom:2px}
+  .proj .tech{margin-top:8px;padding-top:6px}
+  .fig{padding:8px 10px}
+  .contact-grid{grid-template-columns:1fr 1fr!important}
+  .edu,.edu div,.sec-head{break-inside:avoid}
+  .fig circle:has(animateMotion),.fig line:has(animateTransform){display:none}
+  .sec-head{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -463,7 +508,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <dl class="facts">
           <div><dt data-en="Status">Statut</dt><dd data-en="Available now for a permanent or fixed-term role">Disponible dès maintenant pour un CDI ou un CDD</dd></div>
           <div><dt data-en="Currently">En ce moment</dt><dd data-en="Volunteer at Yaka Farm: I built their app and help members adopt it">Bénévole chez Yaka Farm : j'ai conçu leur application et j'accompagne les membres</dd></div>
-          <div><dt>Base</dt><dd data-en="Paris area first, then Guadeloupe · hybrid or on-site">Île-de-France d'abord, puis Guadeloupe · hybride ou sur site</dd></div>
+          <div><dt>Base</dt><dd data-en="Paris area (Île-de-France) · hybrid or on-site">Île-de-France · hybride ou sur site</dd></div>
         </dl>
         <div class="ctas">
           <button class="btn btn-primary" type="button" data-open-cv><svg class="ico"><use href="#i-mail"/></svg><span data-en="Get my resume by email">Recevoir CV + lettre par e-mail</span></button>
@@ -1221,7 +1266,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div class="contact-grid">
         <div>
-          <p class="txt" data-en="I'm looking for a permanent or fixed-term role in data engineering, data analysis, data consulting or business analysis, in the Paris area first, then in Guadeloupe, hybrid or on-site. Available now.">Je recherche un CDI ou un CDD en data engineering, data analyse, data consulting ou business analysis, en Île-de-France d'abord, puis en Guadeloupe, en hybride ou sur site. Disponible dès maintenant.</p>
+          <p class="txt" data-en="I'm looking for a permanent or fixed-term role in data engineering, data analysis, data consulting or business analysis, in the Paris area (Île-de-France), hybrid or on-site. Available now.">Je recherche un CDI ou un CDD en data engineering, data analyse, data consulting ou business analysis, en Île-de-France, en hybride ou sur site. Disponible dès maintenant.</p>
           <button class="btn btn-primary" type="button" data-open-cv><svg class="ico"><use href="#i-mail"/></svg><span data-en="Get my resume by email">Recevoir CV + lettre par e-mail</span></button>
           <p class="seeking">Analytics Engineer · Data Engineer · <span data-en="Data Consultant">Consultant Data</span> · Data Analyst · Business Analyst</p>
         </div>

@@ -9,8 +9,8 @@ Consultant Data / Data Engineer — Azure Data Factory, Databricks, PySpark, Pow
 | | |
 |---|---|
 | Site | [filou337.github.io/portfolio](https://filou337.github.io/portfolio/) |
-| CV (PDF) | [Portfolio_Philippe_ROUMBO.pdf](https://filou337.github.io/portfolio/Portfolio_Philippe_ROUMBO.pdf) |
-| QR code | [qr_portfolio_sables.svg](qr_portfolio_sables.svg) |
+| Portfolio (PDF) | [Portfolio_Philippe_ROUMBO.pdf](https://filou337.github.io/portfolio/Portfolio_Philippe_ROUMBO.pdf) |
+| QR code | [qr_portfolio.svg](qr_portfolio.svg) · [PNG](qr_portfolio.png) |
 
 ## Contenu du dépôt
 
@@ -22,8 +22,8 @@ Consultant Data / Data Engineer — Azure Data Factory, Databricks, PySpark, Pow
 | `assets/papier.webp` | Texture de papier fibreux (tuile de 512 px) |
 | `assets/partage.jpg` | Image d'aperçu pour LinkedIn et les réseaux (1200 × 630) |
 | `robots.txt`, `sitemap.xml` | Indexation par les moteurs de recherche |
-| `Portfolio_Philippe_ROUMBO.pdf` | Version PDF imprimable |
-| `qr_portfolio_sables.svg` | QR code renvoyant vers le portfolio |
+| `Portfolio_Philippe_ROUMBO.pdf` | Version PDF du site (11 pages A4, générée depuis la page avec Chrome) |
+| `qr_portfolio.svg`, `qr_portfolio.png` | QR code renvoyant vers le portfolio (encre sur papier) |
 | `CV_…_FR.pdf` / `LM_…_FR.pdf` | CV et lettre de motivation en français (envoyés par e-mail) |
 | `CV_…_EN.pdf` / `Cover_Letter_…_EN.pdf` | Resume et cover letter en anglais (envoyés par e-mail) |
 | `apps-script/Code.gs` | Script Google Apps Script qui envoie les e-mails |
