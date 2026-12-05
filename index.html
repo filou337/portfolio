@@ -365,6 +365,13 @@ footer{background:var(--p-kraft-brun);color:var(--gold);border-top:0;padding-blo
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mascot-toggle{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mascot-toggle[hidden]{display:none}
+.foot-tools{display:flex;gap:18px;flex-wrap:wrap}
+.game-dialog{max-width:min(720px,calc(100vw - 24px))}
+.game-body{padding:22px 22px 20px}
+.game-body h2{font-size:1.6rem;margin:4px 0 6px}
+.game-help{color:var(--muted);font-size:.88rem;margin:0 0 14px;padding-right:28px}
+#gameCanvas{display:block;width:100%;aspect-ratio:8/3;border:1px solid var(--ink);background:var(--sheet);touch-action:none;cursor:pointer}
+#gameCanvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Mascotte pixel (mascotte.js) : 1 pixel du sprite = --px */
 .mascot{--px:2px;position:fixed;left:0;top:0;z-index:19;width:calc(16 * var(--px));height:calc(16 * var(--px));pointer-events:none;opacity:0;transition:opacity .4s}
 .mascot.in{opacity:1}
@@ -1310,8 +1317,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Philippe Roumbo</span><span data-en="Raw data in, decisions out.">De la donnée brute à la décision.</span><button class="mascot-toggle" id="mascotBtn" type="button" hidden>Masquer le petit bonhomme</button></div>
+  <div class="wrap"><span>© 2026 Philippe Roumbo</span><span data-en="Raw data in, decisions out.">De la donnée brute à la décision.</span><span class="foot-tools"><button class="mascot-toggle" id="gameBtn" type="button" data-en="Play" hidden>Jouer</button><button class="mascot-toggle" id="mascotBtn" type="button" hidden>Masquer le petit bonhomme</button></span></div>
 </footer>
+
+<dialog class="cv-dialog game-dialog" id="gameDialog" aria-labelledby="gameTitle">
+  <button class="cv-close" type="button" data-close-game aria-label="Fermer" data-aria-en="Close">×</button>
+  <div class="game-body">
+    <span class="label">Easter egg</span>
+    <h2 id="gameTitle">Pipeline Runner</h2>
+    <p class="game-help" data-en="Space, up arrow or tap to jump (hold to jump higher). Dodge the corrupted rows and grab the clean data cubes: Bronze, then Silver, then Gold.">Espace, flèche du haut ou toucher pour sauter (maintenir pour sauter plus haut). Évite les lignes corrompues et ramasse les cubes de données propres : Bronze, puis Silver, puis Gold.</p>
+    <canvas id="gameCanvas" width="640" height="240" tabindex="0" aria-label="Jeu Pipeline Runner" data-aria-en="Pipeline Runner game"></canvas>
+  </div>
+</dialog>
 
 <dialog class="cv-dialog" id="cvDialog" aria-labelledby="cvTitle">
   <div class="cv-bar" aria-hidden="true"></div>
@@ -1357,5 +1374,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script src="main.js" defer></script>
 <script src="mascotte.js" defer></script>
+<script src="game.js" defer></script>
 </body>
 </html>

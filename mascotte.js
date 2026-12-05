@@ -477,6 +477,16 @@
     say(night ? 'Bonsoir !' : 'Bonjour !', night ? 'Good evening!' : 'Good morning!');
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+  // Fin de partie du Pipeline Runner : un mot d'encouragement
+  document.addEventListener('game:closed', function(e){
+    var sc = e.detail ? e.detail.score : 0;
+    if (!started || !sc) return;
+    setTimeout(function(){
+      react('applaudit');
+      say('Bien joué, ' + sc + ' points !', 'Well played, ' + sc + ' points!', 2600);
+    }, 250);
+  });
+
   // CV envoyé : il applaudit quand la fenêtre se referme
   var clap = false;
   document.addEventListener('cv:sent', function(){ clap = true; });
