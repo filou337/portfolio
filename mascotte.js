@@ -93,9 +93,10 @@
     ['Analyse', 'Power BI, mon fidèle compagnon.', 'Power BI, my trusty sidekick.'],
     ['Qualité', 'Des données fiables, c’est ma fierté.', 'Reliable data is my pride.'],
     ['Langues', 'Je parle aussi créole !', 'I speak Creole too!'],
-    ['En dehors', 'Calisthénie et mangas : que du bonheur !', 'Calisthenics and manga: pure joy!'],
+    ['En dehors', 'Jeux en pixel art et robotique : mes terrains de jeu !', 'Pixel games and robotics: my playgrounds!'],
     ['Coach', 'Coacher des étudiants : génial !', 'Coaching students: brilliant!'],
-    ['Bénévole, Linkee', 'Donner un coup de main, ça rend heureux !', 'Lending a hand makes me happy!']
+    ['Bénévole, Linkee', 'Donner un coup de main, ça rend heureux !', 'Lending a hand makes me happy!'],
+    ['Bénévole, UBUS', 'Un cadeau, un sourire : le plus beau des KPI !', 'One gift, one smile: the best KPI there is!']
   ];
   function remark(node){
     for (var i = 0; i < REMARKS.length; i++) if (node.matches(REMARKS[i][0])) return REMARKS[i];
