@@ -8,14 +8,14 @@ window.STAR = {
   'Yaka Farm': [
     ['Chez Yaka Farm, une vingtaine de membres jonglaient avec des tableurs partagés !', 'At Yaka Farm, about twenty members were juggling shared spreadsheets!'],
     ['Il leur fallait un outil commun, qui marche même au fond du champ.', 'They needed one shared tool that works even out in the field.'],
-    ['Alors j’ai cadré leurs besoins, conçu l’app et accompagné la bascule depuis Excel.', 'So I framed their needs, designed the app and guided the move off Excel.'],
-    ['Aujourd’hui tout le monde lit les mêmes chiffres. J’y apprends l’accompagnement au changement !', 'Now everyone reads the same numbers. It’s teaching me change management!'] // à vérifier : app en production ? nombre d'utilisateurs actifs ?
+    ['Alors j’ai cadré leurs besoins, et je construis l’app qui va remplacer leurs fichiers Excel.', 'So I framed their needs, and I’m building the app that will replace their Excel files.'],
+    ['L’app est en pleine fabrication, et j’y apprends déjà l’accompagnement au changement !', 'The app is being built right now, and it’s already teaching me change management!']
   ],
   'Colas Digital Solutions': [
     ['Chez Colas Digital Solutions, j’ai rejoint l’équipe BI de la Direction Data & IA.', 'At Colas Digital Solutions, I joined the BI team in the Data & AI department.'],
     ['Mon rôle : faire vivre les produits BI, du besoin métier jusqu’au rapport.', 'My job: run BI products end to end, from business need to report.'],
     ['J’ai touché à tout : gouvernance Power BI, CI/CD, modèle sémantique, migration, pipelines Azure.', 'I touched everything: Power BI governance, CI/CD, semantic model, migration, Azure pipelines.'],
-    ['Cinq chantiers en sprints Agile : j’y ai appris la BI à grande échelle ! Tout est en missions B à F.', 'Five workstreams in Agile sprints: that’s where I learned BI at scale! See missions B to F.'] // à vérifier
+    ['Cinq chantiers en sprints Agile : j’y ai appris la BI à grande échelle ! Tout est en missions B à F.', 'Five workstreams in Agile sprints: that’s where I learned BI at scale! See missions B to F.']
   ],
   'DrNIKO': [
     ['Chez DrNIKO, des clients devaient choisir une IA médicale… souvent au feeling.', 'At DrNIKO, clients had to pick a medical AI… often on gut feeling.'],
@@ -28,20 +28,20 @@ window.STAR = {
   'm-a': [
     ['Sur le terrain, apports, achats, ventes et stocks vivaient dans des tableurs.', 'In the field, inputs, purchases, sales and stock lived in spreadsheets.'],
     ['Il fallait tout réunir dans un seul outil, même sans réseau.', 'Everything had to come together in one tool, even with no signal.'],
-    ['J’ai cadré les rôles, codé une app installable sur Firebase et importé les fichiers Excel avec contrôle.', 'I framed the roles, built an installable app on Firebase and imported the Excel files with checks.'],
-    ['Plus de débat sur les chiffres ! Et j’ai appris qu’une règle de gestion écrite évite bien des disputes.', 'No more arguing over numbers! And I learned a written business rule prevents many disputes.'] // à vérifier : nombre de membres embarqués ?
+    ['Je cadre les rôles et je construis une app installable sur Firebase, avec import Excel contrôlé.', 'I’m framing the roles and building an installable app on Firebase, with a checked Excel import.'],
+    ['Une vingtaine de membres embarqués ! Et j’apprends qu’une règle de gestion écrite évite bien des disputes.', 'About twenty members on board! And I’m learning a written business rule prevents many disputes.']
   ],
   'm-b': [
     ['Ici, une revue Power BI dépendait de qui la faisait. Pas idéal !', 'Here, a Power BI review depended on who did it. Not ideal!'],
     ['On m’a demandé de rendre ces revues cohérentes et traçables.', 'I was asked to make those reviews consistent and traceable.'],
     ['J’ai posé 59 règles, puis codé un prototype Python / PowerShell qui lit les métadonnées PBIP / TMDL.', 'I wrote down 59 rules, then built a Python / PowerShell prototype that reads PBIP / TMDL metadata.'],
-    ['Chaque règle sort OK, KO ou NA avec sa preuve. Auditer Power BI, c’était passionnant !', 'Each rule returns OK, KO or NA with evidence. Auditing Power BI was fascinating!'] // à vérifier : nombre de rapports audités ?
+    ['OK, KO ou NA, preuve à l’appui ! Testé par une petite équipe, puis repris dans un plus gros projet.', 'OK, KO or NA, with evidence! Tried by a small team, then folded into a bigger project.']
   ],
   'm-c': [
     ['Des évolutions BI patientaient dans plusieurs environnements… sans que personne ne le voie.', 'BI changes sat waiting across environments… and nobody could see it.'],
     ['Il fallait repérer d’un coup d’œil les Pull Requests en attente.', 'We needed to spot pending Pull Requests at a glance.'],
     ['J’ai branché l’API Azure DevOps dans Power Query et calé des fenêtres 48 h / semaine en DAX.', 'I plugged the Azure DevOps API into Power Query and set 48 h / week windows in DAX.'],
-    ['Maintenant les retards sautent aux yeux, et les équipes BI avancent ensemble. Top !', 'Now delays jump out, and BI teams move forward together. Great!'] // à vérifier : adopté par combien d'équipes ?
+    ['Maintenant les retards sautent aux yeux, dans un seul rapport. Top !', 'Now delays jump out, all in one report. Great!']
   ],
   'm-d': [
     ['Une filiale voulait analyser ses facteurs d’émission carbone.', 'A subsidiary wanted to analyse its carbon emission factors.'],
@@ -59,7 +59,7 @@ window.STAR = {
     ['Sur Azure, des données brutes attendaient de devenir utiles.', 'On Azure, raw data was waiting to become useful.'],
     ['Il fallait les faire grimper jusqu’à des couches prêtes pour l’analyse.', 'It had to climb up to analysis-ready layers.'],
     ['J’ai orchestré l’ingestion avec Data Factory et transformé en PySpark / Scala sur Databricks.', 'I orchestrated ingestion with Data Factory and transformed in PySpark / Scala on Databricks.'],
-    ['Bronze, Silver, Gold, contrôlés à chaque marche : j’adore construire ça !', 'Bronze, Silver, Gold, checked at every step: I love building this!'] // à vérifier : volumes ou nombre de sources ?
+    ['Des millions de lignes en Bronze, Silver, Gold, contrôlées à chaque marche : j’adore construire ça !', 'Millions of rows through Bronze, Silver, Gold, checked at every step: I love building this!']
   ],
   'm-g': [
     ['Des clients comparaient des IA médicales sans critères communs.', 'Clients compared medical AIs with no shared criteria.'],
@@ -79,7 +79,7 @@ window.STAR = {
     ['Imagine des mesures de tension qui arrivent en continu, au format FHIR.', 'Picture blood-pressure readings streaming in nonstop, as FHIR.'],
     ['En binôme, on devait repérer les alertes en temps réel.', 'As a pair, we had to catch alerts in real time.'],
     ['On a monté le producteur et le consommateur Python, le routage Kafka, et Elasticsearch avec Kibana.', 'We built the Python producer and consumer, Kafka routing, and Elasticsearch with Kibana.'],
-    ['Les 4 cas d’alerte s’affichent dans Kibana. Mon premier vrai pipeline streaming !', 'The 4 alert cases pop up in Kibana. My first real streaming pipeline!'] // à vérifier : premier pipeline streaming ?
+    ['Les 4 cas d’alerte s’affichent dans Kibana. Mon premier vrai pipeline streaming !', 'The 4 alert cases pop up in Kibana. My first real streaming pipeline!']
   ],
   'p-classicmodels': [
     ['Un grossiste de maquettes voulait booster ses ventes.', 'A scale-model wholesaler wanted to boost sales.'],
@@ -145,7 +145,7 @@ window.STAR = {
     ['SQL, DAX, M, PySpark, Scala… ça s’entretient tous les jours !', 'SQL, DAX, M, PySpark, Scala… they need daily practice!'],
     ['Je voulais un outil de révision au quotidien, même hors ligne.', 'I wanted a daily revision tool, even offline.'],
     ['Alors j’ai codé une PWA sans dépendance, avec répétition espacée SM-2.', 'So I built a dependency-free PWA with SM-2 spaced repetition.'],
-    ['592 cartes du débutant au pro, et je m’en sers tous les jours !', '592 cards from beginner to pro, and I use it every day!'] // à vérifier : usage quotidien
+    ['592 cartes du débutant au pro : mon petit passe-temps pour garder la main !', '592 cards from beginner to pro: my little hobby to stay sharp!']
   ],
   'p-pagerank': [
     ['PageRank classe les pages web… mais comment, concrètement ?', 'PageRank ranks web pages… but how, exactly?'],
