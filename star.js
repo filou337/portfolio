@@ -1,167 +1,168 @@
-// Commentaires STAR du petit bonhomme (Situation, Tâche, Action, Résultat), lus par mascotte.js.
-// Chaque entrée : 4 bulles [français, anglais], dans l'ordre S, T, A, R. Le libellé est ajouté par mascotte.js.
+// Ce que raconte le petit bonhomme sur chaque bloc, lu par mascotte.js.
+// Chaque entrée : 4 bulles [français, anglais] qui s'enchaînent comme un récit :
+// le contexte, ce qu'il fallait faire, ce que j'ai fait, ce que ça a donné (et ce que j'en ai appris).
 // Clés : expériences (début du titre), missions (id m-x), projets (id p-x).
-// « à vérifier » : résultat rédigé sans chiffre réel, à compléter ou corriger avant publication.
+// « à vérifier » : résultat ou apprentissage rédigé sans confirmation, à corriger avant publication.
 window.STAR = {
   // ---- Expériences ----
   'Yaka Farm': [
-    ['Une vingtaine de membres, un projet agricole… et des tableurs partout !', 'About twenty members, one farming project… and spreadsheets everywhere!'],
-    ['Leur offrir un outil commun, fiable, qui marche même au fond du champ.', 'Give them one shared, reliable tool that works even out in the field.'],
-    ['Besoins cadrés, app conçue, et bascule depuis Excel en douceur.', 'Needs framed, app designed, and a gentle move away from Excel.'],
-    ['Un seul outil, les mêmes chiffres pour tous. La suite en mission A !', 'One tool, the same numbers for everyone. More in mission A!'] // à vérifier : app en production ? nombre d'utilisateurs actifs ?
+    ['Chez Yaka Farm, une vingtaine de membres jonglaient avec des tableurs partagés !', 'At Yaka Farm, about twenty members were juggling shared spreadsheets!'],
+    ['Il leur fallait un outil commun, qui marche même au fond du champ.', 'They needed one shared tool that works even out in the field.'],
+    ['Alors j’ai cadré leurs besoins, conçu l’app et accompagné la bascule depuis Excel.', 'So I framed their needs, designed the app and guided the move off Excel.'],
+    ['Aujourd’hui tout le monde lit les mêmes chiffres. J’y apprends l’accompagnement au changement !', 'Now everyone reads the same numbers. It’s teaching me change management!'] // à vérifier : app en production ? nombre d'utilisateurs actifs ?
   ],
   'Colas Digital Solutions': [
-    ['Stage Data Analyst dans l’équipe BI de la Direction Data & IA. Grosse aventure !', 'Data Analyst internship in the BI team, Data & AI department. Big adventure!'],
-    ['Faire vivre les produits BI, du besoin métier jusqu’au rapport.', 'Run BI products end to end, from business need to report.'],
-    ['Gouvernance Power BI, CI/CD, modèle sémantique, migration, pipelines Azure… en sprints Agile !', 'Power BI governance, CI/CD, semantic model, migration, Azure pipelines… in Agile sprints!'],
-    ['Cinq chantiers livrés : on les déroule en missions B à F !', 'Five workstreams delivered: let’s walk through missions B to F!'] // à vérifier
+    ['Chez Colas Digital Solutions, j’ai rejoint l’équipe BI de la Direction Data & IA.', 'At Colas Digital Solutions, I joined the BI team in the Data & AI department.'],
+    ['Mon rôle : faire vivre les produits BI, du besoin métier jusqu’au rapport.', 'My job: run BI products end to end, from business need to report.'],
+    ['J’ai touché à tout : gouvernance Power BI, CI/CD, modèle sémantique, migration, pipelines Azure.', 'I touched everything: Power BI governance, CI/CD, semantic model, migration, Azure pipelines.'],
+    ['Cinq chantiers en sprints Agile : j’y ai appris la BI à grande échelle ! Tout est en missions B à F.', 'Five workstreams in Agile sprints: that’s where I learned BI at scale! See missions B to F.'] // à vérifier
   ],
   'DrNIKO': [
-    ['Choisir une IA médicale au feeling ? Pas terrible…', 'Picking a medical AI on gut feeling? Not great…'],
-    ['Rendre ce choix clair et défendable.', 'Make that choice clear and defensible.'],
-    ['Besoins cadrés, critères posés, benchmarks et grilles de notation.', 'Needs framed, criteria set, benchmarks and scoring grids.'],
-    ['Des recommandations limpides, pour les techs comme pour les non-techs !', 'Crystal-clear recommendations, for techies and non-techies alike!']
+    ['Chez DrNIKO, des clients devaient choisir une IA médicale… souvent au feeling.', 'At DrNIKO, clients had to pick a medical AI… often on gut feeling.'],
+    ['Mon défi : rendre ce choix clair et défendable.', 'My challenge: make that choice clear and defensible.'],
+    ['J’ai cadré leurs besoins, posé des critères et monté benchmarks et grilles de notation.', 'I framed their needs, set criteria and built benchmarks and scoring grids.'],
+    ['Résultat : des recos limpides, et j’ai appris à parler aussi bien aux techs qu’aux non-techs !', 'The result: crystal-clear recommendations, and I learned to talk to techies and non-techies alike!']
   ],
 
   // ---- Missions ----
   'm-a': [
-    ['Apports, achats, ventes, stocks… tout vivait dans des tableurs partagés.', 'Inputs, purchases, sales, stock… everything lived in shared spreadsheets.'],
-    ['Tout réunir dans un seul outil, même sans réseau sur le terrain.', 'Bring it all into one tool, even with no signal in the field.'],
-    ['Rôles cadrés, app installable sur Firebase, règles de gestion intégrées, import Excel contrôlé.', 'Roles framed, installable app on Firebase, business rules built in, checked Excel import.'],
-    ['Historique gardé et plus de débat : tout le monde lit les mêmes chiffres !', 'History kept and no more arguments: everyone reads the same numbers!'] // à vérifier : nombre de membres embarqués ?
+    ['Sur le terrain, apports, achats, ventes et stocks vivaient dans des tableurs.', 'In the field, inputs, purchases, sales and stock lived in spreadsheets.'],
+    ['Il fallait tout réunir dans un seul outil, même sans réseau.', 'Everything had to come together in one tool, even with no signal.'],
+    ['J’ai cadré les rôles, codé une app installable sur Firebase et importé les fichiers Excel avec contrôle.', 'I framed the roles, built an installable app on Firebase and imported the Excel files with checks.'],
+    ['Plus de débat sur les chiffres ! Et j’ai appris qu’une règle de gestion écrite évite bien des disputes.', 'No more arguing over numbers! And I learned a written business rule prevents many disputes.'] // à vérifier : nombre de membres embarqués ?
   ],
   'm-b': [
-    ['Une revue Power BI dépendait de qui la faisait. Pas idéal !', 'A Power BI review depended on who did it. Not ideal!'],
-    ['Rendre les revues cohérentes, explicables et traçables.', 'Make reviews consistent, explainable and traceable.'],
-    ['59 règles posées, et un prototype Python / PowerShell qui lit les métadonnées PBIP / TMDL.', '59 rules written down, plus a Python / PowerShell prototype reading PBIP / TMDL metadata.'],
-    ['OK, KO ou NA, preuve à l’appui : on sait enfin quoi corriger, et pourquoi !', 'OK, KO or NA, with evidence: now you know what to fix, and why!'] // à vérifier : nombre de rapports audités ?
+    ['Ici, une revue Power BI dépendait de qui la faisait. Pas idéal !', 'Here, a Power BI review depended on who did it. Not ideal!'],
+    ['On m’a demandé de rendre ces revues cohérentes et traçables.', 'I was asked to make those reviews consistent and traceable.'],
+    ['J’ai posé 59 règles, puis codé un prototype Python / PowerShell qui lit les métadonnées PBIP / TMDL.', 'I wrote down 59 rules, then built a Python / PowerShell prototype that reads PBIP / TMDL metadata.'],
+    ['Chaque règle sort OK, KO ou NA avec sa preuve. Auditer Power BI, c’était passionnant !', 'Each rule returns OK, KO or NA with evidence. Auditing Power BI was fascinating!'] // à vérifier : nombre de rapports audités ?
   ],
   'm-c': [
     ['Des évolutions BI patientaient dans plusieurs environnements… sans que personne ne le voie.', 'BI changes sat waiting across environments… and nobody could see it.'],
-    ['Voir d’un coup d’œil les Pull Requests en attente, et depuis quand.', 'Spot pending Pull Requests at a glance, and how long they’ve waited.'],
-    ['API Azure DevOps dans Power Query, fenêtres 48 h / semaine en DAX, drill-through.', 'Azure DevOps API in Power Query, 48 h / week windows in DAX, drill-through.'],
-    ['Les retards sautent aux yeux avant de bloquer une livraison !', 'Delays jump out before they block a release!'] // à vérifier : adopté par combien d'équipes ?
+    ['Il fallait repérer d’un coup d’œil les Pull Requests en attente.', 'We needed to spot pending Pull Requests at a glance.'],
+    ['J’ai branché l’API Azure DevOps dans Power Query et calé des fenêtres 48 h / semaine en DAX.', 'I plugged the Azure DevOps API into Power Query and set 48 h / week windows in DAX.'],
+    ['Maintenant les retards sautent aux yeux, et les équipes BI avancent ensemble. Top !', 'Now delays jump out, and BI teams move forward together. Great!'] // à vérifier : adopté par combien d'équipes ?
   ],
   'm-d': [
     ['Une filiale voulait analyser ses facteurs d’émission carbone.', 'A subsidiary wanted to analyse its carbon emission factors.'],
-    ['Les ajouter au modèle partagé… sans rien casser !', 'Add them to the shared model… without breaking anything!'],
-    ['Nouvelle dimension, clés uniques et orphelines contrôlées, noms FR / EN, RLS vérifiée.', 'New dimension, unique and orphan keys checked, FR / EN names, RLS verified.'],
-    ['Le carbone en libre-service, dans un modèle toujours stable et sécurisé. Beau projet !', 'Carbon in self-service, in a model still stable and secure. A great project!']
+    ['Ma mission : les ajouter au modèle partagé… sans rien casser !', 'My mission: add them to the shared model… without breaking anything!'],
+    ['J’ai créé la dimension, contrôlé les clés, soigné les noms FR / EN et vérifié la RLS.', 'I built the dimension, checked the keys, polished FR / EN names and verified RLS.'],
+    ['Le carbone se pilote en libre-service. Mesurer le carbone, quel beau projet utile !', 'Carbon is now self-service. Measuring carbon: such a useful project!']
   ],
   'm-e': [
     ['Le datalake a fait peau neuve sous un rapport déjà en service.', 'The data lake got a makeover under a report already in use.'],
-    ['Tout rebrancher sans que les utilisateurs voient la différence.', 'Reconnect everything without users noticing a thing.'],
-    ['Requêtes natives Databricks avec query folding, paramètres centralisés, tests avant / après.', 'Native Databricks queries with query folding, central parameters, before / after tests.'],
-    ['Mêmes chiffres, validés par les tests de non-régression. Migration réussie !', 'Same numbers, confirmed by regression tests. Migration done!']
+    ['Je devais tout rebrancher sans que les utilisateurs voient la différence.', 'I had to reconnect everything without users noticing a thing.'],
+    ['J’ai écrit des requêtes natives Databricks avec query folding et testé avant / après.', 'I wrote native Databricks queries with query folding and tested before / after.'],
+    ['Mêmes chiffres, zéro surprise : une migration réussie, j’en suis fier !', 'Same numbers, zero surprises: a successful migration, I’m proud of it!']
   ],
   'm-f': [
-    ['Des données brutes sur Azure, pas encore prêtes pour l’analyse.', 'Raw data on Azure, not yet ready for analysis.'],
-    ['Les faire grimper jusqu’aux couches prêtes à l’emploi, contrôlées à chaque marche.', 'Lift it up to ready-to-use layers, checked at every step.'],
-    ['Data Factory pour l’ingestion, Databricks en PySpark / Scala : Bronze, Silver, Gold !', 'Data Factory for ingestion, Databricks in PySpark / Scala: Bronze, Silver, Gold!'],
-    ['Des couches Gold fiables et documentées, suivies dans Azure DevOps.', 'Reliable, documented Gold layers, tracked in Azure DevOps.'] // à vérifier : volumes ou nombre de sources ?
+    ['Sur Azure, des données brutes attendaient de devenir utiles.', 'On Azure, raw data was waiting to become useful.'],
+    ['Il fallait les faire grimper jusqu’à des couches prêtes pour l’analyse.', 'It had to climb up to analysis-ready layers.'],
+    ['J’ai orchestré l’ingestion avec Data Factory et transformé en PySpark / Scala sur Databricks.', 'I orchestrated ingestion with Data Factory and transformed in PySpark / Scala on Databricks.'],
+    ['Bronze, Silver, Gold, contrôlés à chaque marche : j’adore construire ça !', 'Bronze, Silver, Gold, checked at every step: I love building this!'] // à vérifier : volumes ou nombre de sources ?
   ],
   'm-g': [
     ['Des clients comparaient des IA médicales sans critères communs.', 'Clients compared medical AIs with no shared criteria.'],
-    ['Les aider à choisir avec de vrais critères, pas à l’instinct.', 'Help them choose with real criteria, not instinct.'],
-    ['Cadrage, critères d’évaluation, benchmarks et grilles de notation.', 'Framing, evaluation criteria, benchmarks and scoring grids.'],
-    ['Des recommandations argumentées, claires pour chaque public. Très enrichissant !', 'Well-argued recommendations, clear for every audience. Very rewarding!']
+    ['Je devais les aider à choisir avec de vrais critères, pas à l’instinct.', 'I had to help them choose with real criteria, not instinct.'],
+    ['J’ai défini les critères, mené les benchmarks et rempli les grilles de notation.', 'I defined the criteria, ran the benchmarks and filled in the scoring grids.'],
+    ['Des recos solides, bien expliquées. Aider à bien choisir, c’était très enrichissant !', 'Solid, well-explained recommendations. Helping people choose well was very rewarding!']
   ],
 
   // ---- Projets ----
   'p-datasentinel': [
-    ['Un pipeline peut tourner au vert… et sortir des chiffres faux !', 'A pipeline can go green… and still output wrong numbers!'],
-    ['Rendre ces pièges visibles, traçables et faciles à traiter.', 'Make those traps visible, traceable and easy to handle.'],
-    ['Règles qualité et quarantaine en PySpark / Delta, lineage, incidents MTTD / MTTR, et un agent enquêteur.', 'Quality rules and quarantine in PySpark / Delta, lineage, MTTD / MTTR incidents, and a detective agent.'],
-    ['87 tests et une CI : chaque anomalie piégée est retrouvée, et rejouer ne casse rien !', '87 tests and CI: every planted anomaly is caught, and reruns break nothing!']
+    ['Tu savais qu’un pipeline peut tourner au vert… et sortir des chiffres faux ?', 'Did you know a pipeline can go green… and still output wrong numbers?'],
+    ['Avec DataSentinel, je voulais rendre ces pièges visibles et traçables.', 'With DataSentinel, I wanted to make those traps visible and traceable.'],
+    ['J’ai codé règles qualité et quarantaine en PySpark / Delta, le lineage, le suivi d’incidents et un agent enquêteur.', 'I built quality rules and quarantine in PySpark / Delta, lineage, incident tracking and a detective agent.'],
+    ['87 tests plus tard, chaque anomalie piégée est retrouvée. La DataOps, j’adore !', '87 tests later, every planted anomaly gets caught. I love DataOps!']
   ],
   'p-fhir': [
-    ['Des mesures de tension arrivent en continu, au format FHIR.', 'Blood-pressure readings stream in nonstop, as FHIR.'],
-    ['Repérer les alertes en temps réel, au milieu des mesures normales.', 'Catch alerts in real time among the normal readings.'],
-    ['Python, routage Kafka, alertes dans Elasticsearch et Kibana, le tout sous Docker.', 'Python, Kafka routing, alerts in Elasticsearch and Kibana, all on Docker.'],
-    ['Les normales filent aux archives, les 4 cas d’alerte s’affichent dans Kibana !', 'Normal readings go to the archive, the 4 alert cases pop up in Kibana!']
+    ['Imagine des mesures de tension qui arrivent en continu, au format FHIR.', 'Picture blood-pressure readings streaming in nonstop, as FHIR.'],
+    ['En binôme, on devait repérer les alertes en temps réel.', 'As a pair, we had to catch alerts in real time.'],
+    ['On a monté le producteur et le consommateur Python, le routage Kafka, et Elasticsearch avec Kibana.', 'We built the Python producer and consumer, Kafka routing, and Elasticsearch with Kibana.'],
+    ['Les 4 cas d’alerte s’affichent dans Kibana. Mon premier vrai pipeline streaming !', 'The 4 alert cases pop up in Kibana. My first real streaming pipeline!'] // à vérifier : premier pipeline streaming ?
   ],
   'p-classicmodels': [
-    ['Un grossiste de maquettes veut booster ses ventes.', 'A scale-model wholesaler wants to boost sales.'],
-    ['Trouver ce qui rapporte vraiment : produits, clients, pays, saisons.', 'Find what really pays: products, customers, countries, seasons.'],
-    ['Plein de SQL (jointures, CA par commande), puis un dashboard Power BI.', 'Lots of SQL (joins, revenue per order), then a Power BI dashboard.'],
-    ['Les marchés stars repérés (USA, Espagne) et des recos concrètes à la clé !', 'Star markets found (USA, Spain) and concrete recommendations to boot!']
+    ['Un grossiste de maquettes voulait booster ses ventes.', 'A scale-model wholesaler wanted to boost sales.'],
+    ['Mon job : trouver ce qui rapporte vraiment, produits, clients, pays, saisons.', 'My job: find what really pays off, products, customers, countries, seasons.'],
+    ['J’ai sorti beaucoup de SQL, puis un dashboard Power BI.', 'I wrote a lot of SQL, then a Power BI dashboard.'],
+    ['Les marchés stars sont sortis (USA, Espagne), avec des recos concrètes. Le SQL, mon langage préféré !', 'Star markets came out (USA, Spain), with concrete recommendations. SQL, my favourite language!']
   ],
   'p-roadsafe': [
-    ['Chicago, 2024 : 112 056 accidents de la route.', 'Chicago, 2024: 112,056 road crashes.'],
-    ['Comprendre ce qui les rend plus fréquents, et surtout plus graves.', 'Understand what makes them more frequent, and above all more severe.'],
-    ['Collecte API, qualité tracée par flags, tests statistiques, régression logistique, carte Folium.', 'API collection, flag-based quality, statistical tests, logistic regression, Folium map.'],
-    ['Avec un piéton, un accident est environ 8 fois plus souvent grave. Tout est sur Streamlit !', 'With a pedestrian involved, a crash is about 8 times more likely to be severe. All on Streamlit!']
+    ['Chicago, 2024 : 112 056 accidents de la route. Ça fait réfléchir…', 'Chicago, 2024: 112,056 road crashes. Food for thought…'],
+    ['Je voulais comprendre ce qui les rend plus graves.', 'I wanted to understand what makes them more severe.'],
+    ['Collecte par API, qualité tracée, tests statistiques, régression logistique et carte.', 'API collection, traceable quality, statistical tests, logistic regression and a map.'],
+    ['Avec un piéton, c’est environ 8 fois plus souvent grave. Et j’ai appris à raisonner en taux, pas en volumes !', 'With a pedestrian, it’s about 8 times more often severe. And I learned to think in rates, not volumes!']
   ],
   'p-dansmarue': [
     ['Paris, 2025 : environ 225 000 signalements citoyens !', 'Paris, 2025: about 225,000 citizen reports!'],
-    ['Savoir où, quoi, et par quoi commencer.', 'Know where, what, and where to start.'],
-    ['Rapport Power BI : carte par arrondissement, types d’anomalies, tendance mensuelle, canaux.', 'Power BI report: map by district, issue types, monthly trend, channels.'],
-    ['Les points chauds sautent aux yeux : de quoi organiser les tournées terrain.', 'Hotspots jump out: enough to plan field rounds.']
+    ['L’idée : savoir où, quoi, et par quoi commencer.', 'The idea: know where, what, and where to start.'],
+    ['J’ai construit un rapport Power BI avec carte par arrondissement, types d’anomalies et tendance mensuelle.', 'I built a Power BI report with a district map, issue types and a monthly trend.'],
+    ['Les points chauds sautent aux yeux. Power BI, mon fidèle compagnon !', 'Hotspots jump right out. Power BI, my trusty sidekick!']
   ],
   'p-arbres': [
-    ['Des données de plantation d’arbres perdues dans un fichier Excel.', 'Tree-planting data lost in an Excel file.'],
-    ['Les rendre lisibles pour suivre la reforestation.', 'Make it readable to follow reforestation.'],
-    ['Un rapport Power BI : une vue de synthèse et des filtres pour fouiller.', 'A Power BI report: a summary view and slicers to dig in.'],
-    ['Les projets qui font pousser le plus d’arbres se repèrent en un clic !', 'The projects growing the most trees stand out in one click!']
+    ['Des données de plantation d’arbres perdues dans un fichier Excel…', 'Tree-planting data lost in an Excel file…'],
+    ['Il fallait les rendre lisibles pour suivre la reforestation.', 'It had to become readable to follow reforestation.'],
+    ['J’ai monté un rapport Power BI avec une vue de synthèse et des filtres pour fouiller.', 'I built a Power BI report with a summary view and slicers to dig in.'],
+    ['Les projets qui plantent le plus se repèrent en un clic. Des données qui font pousser des arbres !', 'The biggest planting projects stand out in one click. Data that grows trees!']
   ],
   'p-loreal': [
-    ['L’Oréal, 2019-2023 : cinq exercices, Covid compris.', 'L’Oréal, 2019-2023: five years, Covid included.'],
-    ['Décortiquer sa performance financière.', 'Break down its financial performance.'],
-    ['États financiers, emplois-ressources et ratios (ROE, ROA, gearing, liquidité), en binôme.', 'Statements, sources and uses of funds, ratios (ROE, ROA, gearing, liquidity), as a pair.'],
-    ['Une lecture claire du choc Covid et du rebond qui a suivi.', 'A clear read of the Covid shock and the rebound that followed.']
+    ['L’Oréal, de 2019 à 2023 : cinq exercices, Covid compris.', 'L’Oréal, 2019 to 2023: five years, Covid included.'],
+    ['En binôme, on a décortiqué sa performance financière.', 'As a pair, we broke down its financial performance.'],
+    ['États financiers, emplois-ressources et ratios : ROE, ROA, gearing, liquidité.', 'Statements, sources and uses of funds, and ratios: ROE, ROA, gearing, liquidity.'],
+    ['Une lecture claire du choc Covid et du rebond. La finance raconte aussi des histoires !', 'A clear read of the Covid shock and the rebound. Finance tells stories too!']
   ],
   'p-pixelmind': [
-    ['Deux images satellites, des bâtiments qui apparaissent… ou disparaissent !', 'Two satellite images, buildings that appear… or vanish!'],
-    ['Détecter ces changements, puis les expliquer de façon traçable.', 'Detect those changes, then explain them traceably.'],
-    ['Manifeste qualité LEVIR-CD, baselines, API, RAG avec citations, agents LangGraph et revue humaine.', 'LEVIR-CD quality manifest, baselines, API, cited RAG, LangGraph agents and human review.'],
-    ['Une v0.1 de démo, et l’entraînement U-Net arrive au prochain sprint !', 'A v0.1 demo, and U-Net training lands next sprint!']
+    ['Deux images satellites, et des bâtiments qui apparaissent… ou disparaissent !', 'Two satellite images, and buildings that appear… or vanish!'],
+    ['Avec Pixelmind, je veux détecter ces changements et les expliquer.', 'With Pixelmind, I want to detect those changes and explain them.'],
+    ['Pour l’instant : qualité des données, baselines, API, RAG avec citations et agents LangGraph.', 'So far: data quality, baselines, API, cited RAG and LangGraph agents.'],
+    ['C’est une v0.1, et l’entraînement U-Net arrive au prochain sprint. Affaire à suivre !', 'It’s a v0.1, and U-Net training lands next sprint. Stay tuned!']
   ],
   'p-transformers': [
     ['Les Transformers sont partout… mais qui sait vraiment comment ils marchent ?', 'Transformers are everywhere… but who really knows how they work?'],
-    ['Relier la théorie de l’attention à un vrai résumé en français.', 'Link attention theory to a real French summary.'],
-    ['BARThez pré-entraîné et exploration de la cross-attention, en binôme.', 'Pretrained BARThez and cross-attention exploration, as a pair.'],
-    ['Des résumés notés par ROUGE, BERTScore et taux de compression. La boîte noire s’ouvre !', 'Summaries scored with ROUGE, BERTScore and compression ratio. The black box opens up!']
+    ['En binôme, on a voulu relier la théorie de l’attention à un vrai résumé en français.', 'As a pair, we linked attention theory to a real French summary.'],
+    ['On a fait tourner BARThez et observé sa cross-attention.', 'We ran BARThez and watched its cross-attention.'],
+    ['Résumés notés par ROUGE et BERTScore : la boîte noire s’entrouvre !', 'Summaries scored with ROUGE and BERTScore: the black box opens up!']
   ],
   'p-films': [
     ['Un grand catalogue de films, avec synopsis, budgets et recettes.', 'A big film catalogue, with synopses, budgets and revenue.'],
-    ['Découvrir les thèmes des synopsis et ce qui va avec le box-office.', 'Uncover synopsis themes and what goes with box-office success.'],
-    ['Word2Vec skip-gram, PCA / t-SNE, K-Means, puis régression linéaire et Random Forest.', 'Word2Vec skip-gram, PCA / t-SNE, K-Means, then linear regression and Random Forest.'],
-    ['Des univers thématiques bien nets, et un modèle sur le log des recettes. Moteur !', 'Clear-cut thematic worlds, and a model on log revenue. Action!']
+    ['Je voulais découvrir les thèmes des synopsis et ce qui va avec le box-office.', 'I wanted to uncover synopsis themes and what goes with box-office success.'],
+    ['J’ai entraîné un Word2Vec, puis PCA, t-SNE, K-Means et des modèles de régression.', 'I trained a Word2Vec, then PCA, t-SNE, K-Means and regression models.'],
+    ['Des univers thématiques bien nets en sont sortis. Silence, on analyse !', 'Clear-cut thematic worlds came out. Quiet on set, we’re analysing!']
   ],
   'p-segmentation': [
-    ['Une banque veut mieux connaître ses demandeurs de prêt.', 'A bank wants to know its loan applicants better.'],
-    ['Faire apparaître des profils de risque et de comportement.', 'Bring out risk and behaviour profiles.'],
-    ['Variables financières créées (DTI, capacité d’épargne), ACP puis clustering.', 'Financial features built (DTI, savings capacity), PCA, then clustering.'],
-    ['Des segments prêts à servir pour cibler les offres et ajuster l’octroi.', 'Ready-to-use segments to target offers and adjust lending.']
+    ['Une banque voulait mieux connaître ses demandeurs de prêt.', 'A bank wanted to know its loan applicants better.'],
+    ['Il fallait faire apparaître des profils de risque et de comportement.', 'Risk and behaviour profiles had to emerge.'],
+    ['J’ai créé des variables financières (DTI, capacité d’épargne), puis ACP et clustering.', 'I built financial features (DTI, savings capacity), then PCA and clustering.'],
+    ['Des segments prêts à servir pour cibler les offres. Chaque client a son profil !', 'Ready-to-use segments to target offers. Every customer has a profile!']
   ],
   'p-emotional': [
-    ['Lire une émotion sur un visage, en direct depuis la webcam !', 'Read an emotion on a face, live from the webcam!'],
-    ['Construire l’app pas à pas, en maîtrisant chaque notion.', 'Build the app step by step, mastering each concept.'],
-    ['Détection de visage et traitement d’images avec OpenCV et NumPy.', 'Face detection and image processing with OpenCV and NumPy.'],
-    ['En cours : chaque brique est validée avant d’entrer dans l’app. Souriez !', 'In progress: each block is validated before it goes in. Smile!']
+    ['Et si la webcam pouvait lire une émotion sur un visage ?', 'What if the webcam could read an emotion on a face?'],
+    ['Avec Emotional Lab, je construis ça pas à pas.', 'With Emotional Lab, I’m building that step by step.'],
+    ['Détection de visage et traitement d’images avec OpenCV et NumPy, une brique à la fois.', 'Face detection and image processing with OpenCV and NumPy, one block at a time.'],
+    ['C’est en cours, et j’apprends chaque notion avant de l’intégrer. Souriez !', 'It’s in progress, and I learn each concept before adding it. Smile!']
   ],
   'p-flashcards': [
     ['SQL, DAX, M, PySpark, Scala… ça s’entretient tous les jours !', 'SQL, DAX, M, PySpark, Scala… they need daily practice!'],
-    ['Avoir un outil de révision au quotidien, même hors ligne.', 'Have a daily revision tool, even offline.'],
-    ['Une PWA sans dépendance, avec répétition espacée SM-2.', 'A dependency-free PWA with SM-2 spaced repetition.'],
-    ['592 cartes, du débutant au pro, et je m’en sers tous les jours !', '592 cards, beginner to pro, and I use it every day!'] // à vérifier : usage quotidien
+    ['Je voulais un outil de révision au quotidien, même hors ligne.', 'I wanted a daily revision tool, even offline.'],
+    ['Alors j’ai codé une PWA sans dépendance, avec répétition espacée SM-2.', 'So I built a dependency-free PWA with SM-2 spaced repetition.'],
+    ['592 cartes du débutant au pro, et je m’en sers tous les jours !', '592 cards from beginner to pro, and I use it every day!'] // à vérifier : usage quotidien
   ],
   'p-pagerank': [
     ['PageRank classe les pages web… mais comment, concrètement ?', 'PageRank ranks web pages… but how, exactly?'],
-    ['Passer de la théorie à un vrai site.', 'Go from theory to a real website.'],
-    ['Graphe aléatoire, puis crawl en douceur d’un site universitaire avec NetworkX.', 'Random graph, then a gentle crawl of a university site with NetworkX.'],
+    ['Je voulais passer de la théorie à un vrai site.', 'I wanted to go from theory to a real website.'],
+    ['Graphe aléatoire d’abord, puis crawl en douceur d’un site universitaire avec NetworkX.', 'A random graph first, then a gentle crawl of a university site with NetworkX.'],
     ['21 pages, 199 liens : les pages du menu raflent la mise, comme prévu !', '21 pages, 199 links: menu pages take the lead, as expected!']
   ],
   'p-huffman': [
     ['Combien d’information un texte porte-t-il vraiment ?', 'How much information does a text really carry?'],
-    ['La mesurer, puis compresser au plus près de la limite.', 'Measure it, then compress as close to the limit as possible.'],
+    ['Je voulais la mesurer, puis compresser au plus près de la limite.', 'I wanted to measure it, then compress as close to the limit as possible.'],
     ['Entropie de Shannon, puis codage de Huffman avec une file de priorité.', 'Shannon entropy, then Huffman coding with a priority queue.'],
     ['4,59 bits par caractère pour une entropie de 4,58 : on frôle la borne !', '4.59 bits per character against an entropy of 4.58: right at the bound!']
   ],
   'p-crypto': [
     ['La cryptographie à clé publique protège nos messages tous les jours.', 'Public-key cryptography protects our messages every day.'],
-    ['La comprendre en la codant soi-même.', 'Understand it by coding it yourself.'],
+    ['Pour vraiment la comprendre, je l’ai codée moi-même.', 'To truly understand it, I coded it myself.'],
     ['Diffie-Hellman, RSA et ECDSA en Python pur, sans bibliothèque crypto.', 'Diffie-Hellman, RSA and ECDSA in pure Python, no crypto library.'],
-    ['Les trois briques marchent de bout en bout. Pour apprendre, pas pour la banque !', 'All three work end to end. For learning, not for your bank!']
+    ['Les trois marchent de bout en bout. Pour apprendre, pas pour la banque !', 'All three work end to end. For learning, not for your bank!']
   ]
 };

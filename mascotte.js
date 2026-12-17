@@ -104,7 +104,7 @@
     for (var j = 0; j < BY_TEXT.length; j++) if (t.indexOf(BY_TEXT[j][0]) === 0) return BY_TEXT[j];
     return null;
   }
-  // Commentaires STAR (star.js) : expériences par début de titre, missions par id
+  // Récits (star.js) : expériences par début de titre, missions par id
   var STAR = window.STAR || {};
   function starFor(node){
     var m = node.closest('.mission');
@@ -119,8 +119,8 @@
     var a = L[i];
     if (a && a.type === 'proj') { projStar(); return; }
     if (a && a.star) {
-      if (!seen[i]) { seen[i] = true; sayseq(a.star); }
-      else if (Math.random() < 0.25) sayseq(a.star.slice(3), null, 3);   // en repassant : parfois le résultat seul
+      if (!seen[i]) { seen[i] = true; sayseq(a.star); return; }
+      if (a.say && Math.random() < 0.25) say(a.say[1], a.say[2], 2800);   // en repassant : parfois sa petite phrase d'avant
       return;
     }
     if (!a || !a.say) return;
@@ -389,8 +389,8 @@
     clearTimeout(bubTimer);
     bubTimer = setTimeout(function(){ el.classList.remove('talk'); }, ms || 1800);
   }
-  // Méthode STAR : 4 bulles à la suite, chacune le temps de la lire. Un projet commenté retient le défilement auto.
-  var STAR_LBL = [['Situation : ', 'Situation: '], ['Tâche : ', 'Task: '], ['Action : ', 'Action: '], ['Résultat : ', 'Result: ']];
+  // Récit en 4 bulles à la suite (contexte, objectif, action, résultat), chacune le temps de la lire.
+  // Un projet commenté retient le défilement auto.
   var seq = { timer: null, id: null, on: false };
   var docsEl = document.querySelector('.docs');
   function stopseq(){
@@ -399,17 +399,17 @@
     seq.id = null;
     if (docsEl) delete docsEl.dataset.hold;
   }
-  function sayseq(parts, id, from){
+  function sayseq(parts, id){
     stopseq();
     seq.on = true;
     seq.id = id || null;
     if (id && docsEl) docsEl.dataset.hold = '1';
-    var i = 0, k = from || 0;
+    var i = 0;
     (function next(){
       if (i >= parts.length) { stopseq(); return; }
-      var p = parts[i++], l = STAR_LBL[k++] || ['', ''];
+      var p = parts[i++];
       var ms = Math.min(6500, Math.max(2800, 900 + p[en() ? 1 : 0].length * 50));
-      say(l[0] + p[0], l[1] + p[1], ms, true);
+      say(p[0], p[1], ms, true);
       seq.timer = setTimeout(next, ms + 300);
     })();
   }
