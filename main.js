@@ -69,6 +69,7 @@
         }
       });
       if (opts.hash && history.replaceState) history.replaceState(null, '', '#' + id);
+      document.dispatchEvent(new CustomEvent('proj:show', { detail: id }));   // le petit bonhomme commente le projet
     };
     var step = function(d, focus, isAuto){
       var v = visible(), i = v.findIndex(function(t){ return t.getAttribute('aria-controls') === current; });
@@ -94,6 +95,7 @@
         var f = b.dataset.f;
         fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         tabs.forEach(function(t){ t.hidden = !(f === 'all' || t.dataset.cat.split(' ').indexOf(f) > -1); });
+        docs.querySelectorAll('.pg').forEach(function(h){ h.hidden = !(f === 'all' || h.dataset.cat === f); });
         var v = visible();
         if (v.length && v.every(function(t){ return t.getAttribute('aria-controls') !== current; })) show(v[0].getAttribute('aria-controls'), { replay: true });
       });
@@ -121,7 +123,10 @@
       if (!auto.on || !auto.inView || auto.hover || document.hidden) return;
       void docs.offsetWidth;            // relance la barre de progression
       docs.classList.add('ticking');
-      auto.timer = setTimeout(function(){ step(1, false, true); schedule(); }, DELAY);
+      auto.timer = setTimeout(function tick(){
+        if (docs.dataset.hold) { auto.timer = setTimeout(tick, 500); return; }   // le petit bonhomme finit sa phrase
+        step(1, false, true); schedule();
+      }, DELAY);
     };
     var stopAuto = function(){ if (!auto.on) return; auto.on = false; schedule(); autoLabel(); };
     if (autoBtn) {

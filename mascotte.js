@@ -63,7 +63,7 @@
       sec.querySelectorAll('.xp h3, .mission h3, .tool h3, .card h3').forEach(function(h){ add(h, 'text'); });
       add(sec.querySelector('.docs-main'), 'proj');
     });
-    L.forEach(function(a){ a.top = a.el.getBoundingClientRect().top + scrollY; a.say = remark(a.el); });
+    L.forEach(function(a){ a.top = a.el.getBoundingClientRect().top + scrollY; a.say = remark(a.el); a.star = starFor(a.el); });
     L.sort(function(a, b){ return a.top - b.top; });
     if (keep) { cur = -1; L.forEach(function(a, i){ if (a.el === keep) cur = i; }); }
   }
@@ -104,9 +104,25 @@
     for (var j = 0; j < BY_TEXT.length; j++) if (t.indexOf(BY_TEXT[j][0]) === 0) return BY_TEXT[j];
     return null;
   }
+  // Commentaires STAR (star.js) : expériences par début de titre, missions par id
+  var STAR = window.STAR || {};
+  function starFor(node){
+    var m = node.closest('.mission');
+    if (m) return STAR[m.id] || null;
+    if (!node.matches('.xp h3')) return null;
+    var t = node.textContent.trim();
+    for (var k in STAR) if (t.indexOf(k) === 0) return STAR[k];
+    return null;
+  }
   var seen = {};
   function comment(i){
     var a = L[i];
+    if (a && a.type === 'proj') { projStar(); return; }
+    if (a && a.star) {
+      if (!seen[i]) { seen[i] = true; sayseq(a.star); }
+      else if (Math.random() < 0.25) sayseq(a.star.slice(3), null, 3);   // en repassant : parfois le résultat seul
+      return;
+    }
     if (!a || !a.say) return;
     if (seen[i] && Math.random() > 0.25) return;    // la première fois toujours, ensuite de temps en temps
     seen[i] = true;
@@ -244,6 +260,7 @@
     clearTimeout(sleepTimer);
     if (reduce || state === 'sleep') return;
     sleepTimer = setTimeout(function(){
+      if (seq.on || el.classList.contains('talk')) { armSleep(); return; }   // pas de sieste en pleine phrase
       if (state === 'sit') { state = 'sleep'; idle(); }
       else if (state === 'stand') {
         state = 'busy';
@@ -265,6 +282,7 @@
     var from = cur;
     var behind = from !== FREE && !useRope && Math.abs(wanted() - from) > 2;   // en retard : sauts plus courts
     var abseil = false;
+    stopseq();
     clearTimeout(idleTimer); clearTimeout(sleepTimer);
     var wasSeated = seated();
     state = 'jump';
@@ -359,16 +377,52 @@
 
   // ---- Bulles et réactions -----------------------------------------------------------
   var bubTimer = null;
-  function say(fr, enTxt, ms){
+  function say(fr, enTxt, ms, inSeq){
+    if (!inSeq) stopseq();
+    bub.classList.toggle('star', !!inSeq);
     bub.textContent = en() ? enTxt : fr;
-    bub.style.setProperty('--bx', '0px');
     el.classList.add('talk');
-    var r = bub.getBoundingClientRect(), dx = 0;
-    if (r.left < 8) dx = 8 - r.left; else if (r.right > innerWidth - 8) dx = innerWidth - 8 - r.right;
+    // bords mesurés sans la transformation de la bulle (en pleine transition, getBoundingClientRect ment)
+    var left = el.getBoundingClientRect().left + bub.offsetLeft - bub.offsetWidth / 2, right = left + bub.offsetWidth, dx = 0;
+    if (left < 8) dx = 8 - left; else if (right > innerWidth - 8) dx = innerWidth - 8 - right;
     bub.style.setProperty('--bx', Math.round(dx) + 'px');
     clearTimeout(bubTimer);
     bubTimer = setTimeout(function(){ el.classList.remove('talk'); }, ms || 1800);
   }
+  // Méthode STAR : 4 bulles à la suite, chacune le temps de la lire. Un projet commenté retient le défilement auto.
+  var STAR_LBL = [['Situation : ', 'Situation: '], ['Tâche : ', 'Task: '], ['Action : ', 'Action: '], ['Résultat : ', 'Result: ']];
+  var seq = { timer: null, id: null, on: false };
+  var docsEl = document.querySelector('.docs');
+  function stopseq(){
+    clearTimeout(seq.timer);
+    seq.on = false;
+    seq.id = null;
+    if (docsEl) delete docsEl.dataset.hold;
+  }
+  function sayseq(parts, id, from){
+    stopseq();
+    seq.on = true;
+    seq.id = id || null;
+    if (id && docsEl) docsEl.dataset.hold = '1';
+    var i = 0, k = from || 0;
+    (function next(){
+      if (i >= parts.length) { stopseq(); return; }
+      var p = parts[i++], l = STAR_LBL[k++] || ['', ''];
+      var ms = Math.min(6500, Math.max(2800, 900 + p[en() ? 1 : 0].length * 50));
+      say(l[0] + p[0], l[1] + p[1], ms, true);
+      seq.timer = setTimeout(next, ms + 300);
+    })();
+  }
+  function projStar(id){
+    if (!id) { var c = document.querySelector('.proj.cur'); id = c && c.id; }
+    if (!id || seq.id === id) return;
+    if (STAR[id]) sayseq(STAR[id], id); else stopseq();
+  }
+  document.addEventListener('proj:show', function(e){
+    if (!started || !L[cur] || L[cur].type !== 'proj' || state === 'jump' || state === 'drag') return;
+    projStar(e.detail);
+  });
+
   function react(name, o){
     o = o || {};
     if (state === 'jump') return;
@@ -412,6 +466,7 @@
     if (!started) return;
     started = false;
     clearTimeout(anim.timer); clearTimeout(idleTimer); clearTimeout(sleepTimer);
+    stopseq();
     if (el.parentNode) el.parentNode.removeChild(el);
   }
   addEventListener('scroll', onScrollRaf, { passive: true });
@@ -441,6 +496,7 @@
       grab.moved = true;
       clearTimeout(idleTimer); clearTimeout(sleepTimer);
       state = 'drag';
+      stopseq();
       el.classList.add('drag', 'top');
       spr.classList.remove('flip');
       play('porte', { loop: true });

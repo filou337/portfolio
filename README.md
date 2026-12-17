@@ -25,7 +25,7 @@ Consultant Data / Data Engineer — Azure Data Factory, Databricks, PySpark, Pow
 | `assets/mascotte-jour.png`, `assets/mascotte-nuit.png` | Planches d'animation de la mascotte (cases de 16 × 16, une ligne par animation) |
 | `game.js` | Easter egg « Pipeline Runner » (lien « Jouer » du pied de page) : sauter les lignes corrompues, ramasser les cubes Bronze, Silver, Gold |
 | `robots.txt`, `sitemap.xml` | Indexation par les moteurs de recherche |
-| `Portfolio_Philippe_ROUMBO.pdf` | Version PDF du site (11 pages A4, générée depuis la page avec Chrome) |
+| `Portfolio_Philippe_ROUMBO.pdf` | Version PDF du site (12 pages A4, générée depuis la page avec Chrome) |
 | `qr_portfolio.svg`, `qr_portfolio.png` | QR code renvoyant vers le portfolio (encre sur papier) |
 | `CV_…_FR.pdf` / `LM_…_FR.pdf` | CV et lettre de motivation en français (envoyés par e-mail) |
 | `CV_…_EN.pdf` / `Cover_Letter_…_EN.pdf` | Resume et cover letter en anglais (envoyés par e-mail) |
